@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[node name="DoorMarks" type="Node3D"]
+
+[node name="D" type="Marker3D" parent="."]
+position = Vector3(0, 0, 7.65)
+
+[node name="EyeD" type="Marker3D" parent="."]
+position = Vector3(0, 1.61, 7.65)
+rotation = Vector3(-0.106, 0, 0)
+
+[node name="Threshold" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4.5)
+
+[node name="A" type="Marker3D" parent="."]
+position = Vector3(0.2, 0, 3.45)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="SyncWrist_R" type="Marker3D" parent="."]
+position = Vector3(-0.105, 1.15, 3.75)
+
+[node name="Grip_R" type="Marker3D" parent="."]
+position = Vector3(-0.105, 1.23, 3.89)
+
+[node name="T" type="Marker3D" parent="."]
+position = Vector3(0.34, 0.035, 7.05)
+
+[node name="W" type="Marker3D" parent="."]
+position = Vector3(1.29, 2.36, 4.635)
+
+[node name="P" type="Marker3D" parent="."]
+position = Vector3(0.32, 0, 5.62)
