@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 21:08:37"
+recorded_at: "2026-12-18 21:44:48"
 domain: "work"
 type: "proposal"
 client: "codex"
@@ -12,13 +12,34 @@ superseded_by: null
 
 # 《天衣·昨日》｜舒然建模交接
 
-[24 项建模表](assets.csv) · [正殿 GLB](../../../03-assets/library/hangchi/tianyi-hall-reference/v001/Hall.glb) · [出处、尺寸与限制](../../../03-assets/library/hangchi/tianyi-hall-reference/v001/ASSET.md) · [飞书口令](FEISHU.md) · [雪玉 V5 原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/ee44e964343ed65a4e7b42c96607452c149bce08/02-docs/xueyu/tianyi-yesterday-v5.md)
+[24 项逐件规格](assets.csv) · [5 张采风图与补图办法](PHOTOS.md) · [门槛定位图](layout.svg) · [正殿 GLB](../../../03-assets/library/hangchi/tianyi-hall-reference/v001/Hall.glb) · [出处、尺寸与限制](../../../03-assets/library/hangchi/tianyi-hall-reference/v001/ASSET.md) · [飞书口令](FEISHU.md) · [雪玉 V5 原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/ee44e964343ed65a4e7b42c96607452c149bce08/02-docs/xueyu/tianyi-yesterday-v5.md)
 
 > **首批只交 A01–A05 与 D04。** 先做右手和衣袖、三针护腕、裂铃、一具逆光撑门人、金色回演手和门洞。玩家、深色人影和金影共用腕骨。绳先占位。从门外敲两下，中间故意停顿，深色人影必须跟着停。金影撤掉后，握绳的手仍在。第二批再交剩下的 P0，接落梁和现代接纸。先不精修整殿。
 
 **本次交接分支为 `task/hangchi/tianyi-ue`。** 若 develop 仍停在 D-001，按航驰给出的这份交接做可独立提交的源件，无需切换本地分支。团队联调以合入后的接口为准。
 
 **给建模 Agent**　先读团队 develop 最新公告、决策、个人协议和[资产清单](assets.csv)。在 `feature/models` 先交 P0。报出资产 ID、源文件、尺寸、轴心、挂点、可动件和未验项。先交 06-game/models 和 06-game/props 内的源资产。UE 子路径未获范围脚本放行时交航驰导入。独立预览，保留队友改动，不改主关卡。缺素材就列出最需要的两张采风照片和拍摄角度向航驰要，其他部件继续做。
+
+## 首批交付，先锁接口
+
+[雪玉的 PR #3](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/3) 后续另附第六稿。航驰确认本轮按第五稿，保留先前资产编号。交付资料为联调建议。所有尺寸单位为厘米，均可在灰盒阶段校准。
+
+| 顺序 | 件号 | 现在可做 | 交付检查 |
+|---|---|---|---|
+| 先做 | A01 | 右手长 19，前臂 27，可换袖，腕围暂按 17。拇指能压线头，四指可握 | 同一根腕骨挂 `SyncWrist_R`、`Bell_R`，掌心 `Grip_R`。绑定姿势和举腕、回握动作分开 |
+| 并行 | A02、A03 | 7 宽护腕，白线三针，最短一针歪。红线能松。铜铃直径 5，裂口、吊耳和铃舌分件 | 先挂在标尺手腕上。从腕背、掌侧各看一次。铃舌绕 `ClapperPivot` 摆动，线尾可独立松开 |
+| 联看 | A04、A05 | 175 高撑门人只做暗轮廓。A05 只交金线遮罩，复用 A01 网格和骨骼 | 近手和人影各用同一套骨架的实例。回演手用独立时间轴。撤掉回演实例，暗手仍在，停顿跟随实时输入 |
+| 对位 | D04 | 净口 280 × 220，框深暂按 30，左右框、门顶和齐地门槛分件 | 以门槛顶面中心作零点。只交开口与框体，保留 100 标尺，不合并门挡或封住开口 |
+
+在 [逐件清单](assets.csv) 按 `batch` 取首批、次批、营救或细修。P0 共 13 件，其中首批 6 件，次批 7 件。P1 共 8 件。P2 共 3 件。**A05、D05 交遮罩，UE 材质由航驰接。** 表中每行给出尺寸、材质、轴心、挂点、骨骼、可动结构、验收动作、当前源件路径和后续 UE 目录。编号跨批次保持不变。
+
+### 哪些可以沿用
+
+| 类别 | 现有依据 | 动作 |
+|---|---|---|
+| 已有可迁移 | [Hall.glb](../../../03-assets/library/hangchi/tianyi-hall-reference/v001/Hall.glb) 和 [旧工程 12 张地面图](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/fd96b454326583ee6534eb8a709077826761073e/06-game/world/materials) | 殿壳用于比对尺度，石材图供航驰试搭。空阶和柱础参考 [05、03](PHOTOS.md)。这些参考与现有源件无需舒然重复提交 |
+| 需精修 | D04、A08、A09、A11 | 沿用旧壳或石材依据，分离门、月牙石、可动梁、可隐上部，重置转轴和碰撞。先等 D 到 A 视线过关 |
+| 新建 | 其余 20 项，含衍生材质与姿态 | 旧版旅人没有手指骨，旧铜环为固定转轴。新作需要腕部特写和沿绳滑环。A05、D03 等可在本批内部复用，勿重做三套手 |
 
 ## 按可试玩顺序交
 
@@ -33,6 +54,6 @@ superseded_by: null
 ## 暂定尺度与交付
 
 - UE 厘米，+X 朝北入殿，+Y 朝东即面向殿时的右侧，+Z 向上。角色朝 +X，殿正面朝 −X。门槛中央为 (0,0,0)，A (60,90,0)、B (420,−180,0)、C (420,260,0)、D (−350,0,0) 同高。门洞净宽暂定 280 cm、净高 220 cm。D 到 A 的视线在门槛右侧 77 cm 通过，离右门框约 63 cm。前两轮的布与斜架遮挡件要延伸到门边，B、C 本体在 A 后面。坐标是玩法参考位，模型独立落地或按轴心导出。用 175 cm 人形、100 cm 标尺核对。
-- 源资产放 `06-game/models/` 或 `06-game/props/`。UE 工程在 `06-game/integration/Tianyi/`，舒然只写其下 `Content/Tianyi/Models/` 与 `Content/Tianyi/Props/`。静物交 GLB 或 FBX，骨骼动画优先 FBX。给一张带标尺预览及材质说明。单文件上限 20 MiB，大件先按功能拆分。未导入 UE 就标未验。
+- 源资产放 `06-game/models/` 或 `06-game/props/`。源件放入清单 `source_path` 标明的独立编号目录，如 `06-game/models/Tianyi/A01/`、`06-game/props/Tianyi/A03/`。另在 `03-assets/library/shuran/<资产短名>/v001/ASSET.md` 登记来源。UE 目标在 `06-game/integration/Tianyi/`，等目录规则进入 develop 后舒然才写其下 `Content/Tianyi/Models/` 与 `Content/Tianyi/Props/`。静物交 GLB 或 FBX，骨骼动画优先 FBX。给一张带标尺预览及材质说明。单文件上限 20 MiB，大件先按功能拆分。未导入 UE 就标未验。
 - 已试导的正殿只能参考几何，程序材质未带出。先复用壳体，拆出门、梁、屋面和柱础，避免重做全景。与航驰确认门洞和 D→A 视线后再细修。李敏核对工艺、服饰、构件出处。优先补拍殿前正侧视角、柱础与石阶交界、木构连接处，以及带尺度的织具参考。仅在允许拍摄的区域取材。
-- 大纲和 UE5 方向已定。清单里的厘米数、挂点、资产名和批次均为联调建议，未作历史尺寸或完成记录。门挡、绳架、月牙缺角等依剧情设计。衮服只做光影展示。公开仓仅放已获授权资产与出处卡，不放采风原片、私链、个人路径或未获许可的文物图片。
+- 大纲和 UE5 方向已定。清单里的厘米数、挂点、资产名和批次均为联调建议，未作历史尺寸或完成记录。门挡、绳架、月牙缺角等依剧情设计。衮服只做光影展示。公开仓仅放已获授权资产与出处卡。现场参考见 [图册与检索词](PHOTOS.md)，缺图写明编号、部位、角度向航驰要。不要发布人像、私链、个人路径或未获许可的文物图片。
