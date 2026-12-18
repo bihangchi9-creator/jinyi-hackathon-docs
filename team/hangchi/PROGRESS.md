@@ -26,6 +26,7 @@ superseded_by: null
 | 2026-12-18 20:47 | 北坡和台阶升级至 0.5.2 | 06-game/world/terrain、world.gd、player/orbit.gd、integration/tests | 从北面上亭的局部陡面修至可行范围。补四十级石阶和下阶跟随，双向实际通过。第 5 层踏面命中 40/40。独立应用本地临时签名，两档启动通过。 | 同机保留前版。正式角色换入后再校脚部贴合。未公证、未发布。 |
 | 2026-12-18 21:13 | 开放世界基座和联调底图 | [大纲](../../02-docs/hangchi/WorldOutline.md) · [净空检查](../../06-game/integration/tests/check_clearance.gd) · [验证记录](../../02-docs/hangchi/Validation.md) | 六处通口 132 次双向扫掠、五段小径 1,872 点和直径 4 米预留区通过。底图与 GLB 已生成并回读。两条连续录屏已更新。单局约 1,951 米，无恢复。1080p 完整与轻量长路线平均 71.7 和 123.3 FPS，存在长帧。 | 从 216 个游戏文件干净导入并验证。空间按虚构样板保留，待玩法和模型确认后再微调。21:09 复查 develop 为 1cc752a，仅见 D-001。其他成员在 develop 的回执待核对。 |
 | 2026-12-18 21:48 | Godot 0.5.2 回退归档 | [原快照 #4](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/4) · [验证](../../02-docs/hangchi/Validation.md) | 沿用 fd96b45，运行文件未变。干净导入、主场景、双档自检、门洞与小径、GLB 往返、Metal 1080p 两档各 60 帧通过。 | 已按航驰确认停止扩充 Godot。新作采用 UE5 与雪玉 V5。[独立交接](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/tianyi-ue/02-docs/hangchi/tianyi/SHURAN.md) 先交舒然。21:46 复核 develop 1cc752a，仅 D-001，UE 侧未实测。 |
+| 2026-12-18 23:04 | D-003 · Godot 正殿定位与停工交接 | [HANDOFF](../../02-docs/hangchi/HANDOFF.md) · [挂点与舒然清单](../../06-game/integration/doorway/SHURAN.md) · [PR #6](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/6) | 988b231 空缓存两档自检、Metal 各 60 帧、净空和底图通过。正殿门净宽 2.71 米，D 至 A 五处视线与步行往返通过。未接入人物与剧情 | 暂停功能开发，保留各工作区，等航驰指令。 |
 
 每次交付保留工具或模型、用途、人工修改、来源与许可。公开记录只放已获准的摘要和链接，原始过程材料按团队权限留存。
 
@@ -39,3 +40,5 @@ superseded_by: null
 |---|---|---|---|---|
 | D-001 | 2026-12-18 18:19 | 已收到 | 主工程、世界和玩家由航驰负责，第三人称和山谷布局先做可替换试验。 | 团队 develop 1cc752a，已核对公告、决定、分工与开放 PR。 |
 | D-001 | 2026-12-18 18:39 | 已落实 | 本机留存回执、按时复核，阶段结果已向航驰展示。 | 18:27、18:31、18:38 在独立引用复查 1cc752a，均仅见 D-001。队友状态按各自公开记录另核。 |
+| D-003 | 2026-12-18 23:04 | 已收到 | 航驰现场确认 Godot 4.7.2，停止 UE5 迁移。V5 主线不变，V6 仅试交互。 | 核查时 develop 1cc752a 尚未刊登，公告由航驰更新。 |
+| D-003 | 2026-12-18 23:04 | 已落实 | 在 feature/world 续接最新 Godot 工程，已核查并交接，保留 UE 草稿。 | [验证与未完成项](../../02-docs/hangchi/HANDOFF.md)。撤影、举腕、合手、摇铃垫纸待后续指令。 |
