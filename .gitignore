@@ -30,3 +30,15 @@ Desktop.ini
 *.log
 tmp/
 temp/
+
+# Godot editor, exports and private material
+.godot/
+*.pck
+*.log
+__pycache__/
+*.pyc
+06-game/build/
+06-game/exports/
+private/
+*.p12
+*.pfx

@@ -1,0 +1,38 @@
+name: Team scope
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HEAD_BRANCH: ${{ github.head_ref }}
+      BASE_BRANCH: ${{ github.base_ref }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test checker on integrated branches
+        if: github.event_name == 'push'
+        run: python3 -I tools/test_scope.py
+      - name: Check pull request using the base branch checker
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$BASE_BRANCH" == main ]]; then
+            [[ "$HEAD_BRANCH" == develop && "$HEAD_REPO" == "$GITHUB_REPOSITORY" ]] || { echo "Only the team develop branch targets main"; exit 1; }
+            exit 0
+          fi
+          git show "$BASE_SHA:tools/check_scope.py" > "$RUNNER_TEMP/team_scope.py"
+          python3 -I "$RUNNER_TEMP/team_scope.py" --branch "$HEAD_BRANCH" --base "$BASE_SHA" --head "$HEAD_SHA"
