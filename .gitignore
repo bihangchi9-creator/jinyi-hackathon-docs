@@ -1,0 +1,32 @@
+# macOS / Windows
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Office / Design temporary lock files
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+.~lock.*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary & cache files
+*.tmp
+*.bak
+*.log
+tmp/
+temp/
