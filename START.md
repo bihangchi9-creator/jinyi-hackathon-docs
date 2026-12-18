@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 18:01:55"
+recorded_at: "2026-12-18 21:44:21"
 domain: "work"
 type: "component"
 client: "codex"
@@ -14,21 +14,23 @@ superseded_by: null
 
 **新会话复制自己名字下的口令。已有会话用[接续口令](#已开工接续口令)。** 人在不同电脑也能配合。只讨论方案可直接读取仓库，无需推送权限。要看其他人正在交什么，打开[联调分支](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/develop)、[未合并 PR](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pulls) 和[资产库](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/develop/03-assets/library)。
 
+**接手《天衣·昨日》**　先读[项目总览](PROJECT_STATUS.md)和[本分支公告](BROADCAST.md)。方向按 D-002，V6 操作待联调。若 develop 仍为 D-001，同时只读[文档评审版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/PROJECT_STATUS.md)。保留个人分支和暂存区。
+
 ### 航驰 · [我的任务](team/hangchi/TASKS.md)
 
-> 我是航驰。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/world`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/hangchi/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。搭一个可走区域，先把出生点、镜头、地标插槽和尺度交给队友。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是航驰。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/world`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/hangchi/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。按 D-002 确认 D 到 A 的回望视线。核对已有模型后，给舒然当轮清单、挂点与验收画面。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 雪玉 · [我的任务](team/xueyu/TASKS.md)
 
-> 我是雪玉。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/gameplay`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/xueyu/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。先和我聊采风，拿两种玩法比较，选一条真实规则做成能失败和重试的小关。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是雪玉。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/gameplay`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/xueyu/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。沿用 V5 叙事，拿 V6 试撤影、同步和局部重试，记录需航驰确认的改动。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 舒然 · [我的任务](team/shuran/TASKS.md)
 
-> 我是舒然。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/models`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/shuran/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。从采风资料选一个构件，先交可替换粗模、尺寸、原点和物理接口，联调后再精修。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是舒然。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/models`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/shuran/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。先对照已有模型和世界 Agent 最新清单，优先试腕部和门洞。双钩间距待联调，缺参考直接说明拍摄角度。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 李敏 · [我的任务](team/limin/TASKS.md)
 
-> 我是李敏。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/audio`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/limin/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。找一条有出处的做法，给出声音与细节设计、公开权限和一个可触发的音效样件。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是李敏。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/audio`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/limin/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。核对定陵、织造与护陵身份的出处和授权，先交裂铃声和触发说明。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ## 已开工接续口令
 

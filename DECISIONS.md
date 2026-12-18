@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 18:01:55"
+recorded_at: "2026-12-18 21:44:21"
 domain: "work"
 type: "component"
 client: "codex"
@@ -15,6 +15,17 @@ superseded_by: null
 [查看团队 develop 最新版本](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md) · [变更公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md) · [项目状态](PROJECT_STATUS.md)
 
 航驰在团队确认后登记，按编号递增，新记录放最上面。每次更新同时发一条同编号公告。尚未拍板的方案放在个人目录。此页保留历史，变更旧决定时用新编号明确替代哪一条、涉及哪些范围，未替代部分继续有效。
+
+## D-002 · 《天衣·昨日》采用 UE5 和 V5 故事大纲
+
+| 字段 | 本次确认范围 |
+|---|---|
+| 依据与生效 | 2026-12-18 北京时间，航驰现场确认迁移与大纲。方向按现场确认执行，仓库统一回执自本条合入 develop 后开始 |
+| 已定 | 单人第一人称 3D，守陵人在同一扇门前三轮回望，送两人出门，在今天以铃声完成守护。UE5 用于新作，保留 Godot 回退点 |
+| 暂未定 | V6 详细操作、位置、尺寸、判定、最终美术、UE 小版本及正式赛题登记。以[项目总览](PROJECT_STATUS.md)区分建议和实测 |
+| 影响 | 航驰管世界、集成与建模清单，雪玉管玩法与叙事，舒然管精模，李敏管史料与声音。四人仍用原角色分支 |
+| 替代范围 | 替代新作暂用 Godot 的技术试验约定。保留 D-001 同步机制、旧 Demo、历史原型和素材权限 |
+| 建议验收 | 航驰组织 D → A 静音试验，确认撤掉金影后还能任意举腕并走近合手。再接今天的摇铃垫纸 |
 
 ## D-001 · 现场协作与回执
 
