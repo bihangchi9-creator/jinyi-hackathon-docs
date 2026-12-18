@@ -42,3 +42,21 @@ __pycache__/
 private/
 *.p12
 *.pfx
+
+# Unreal build products and editor state
+/06-game/integration/Tianyi/Binaries/
+/06-game/integration/Tianyi/DerivedDataCache/
+/06-game/integration/Tianyi/Intermediate/
+/06-game/integration/Tianyi/Saved/
+/06-game/integration/Tianyi/.vs/
+/06-game/integration/Tianyi/*.xcworkspace/
+/06-game/integration/Tianyi/*.xcodeproj/
+/06-game/integration/Tianyi/*.sln
+/06-game/integration/Tianyi/Plugins/*/Binaries/
+/06-game/integration/Tianyi/Plugins/*/Intermediate/
+
+# UE module source only. macOS also matches Private against the private/ rule.
+!/06-game/integration/Tianyi/Source/Tianyi/Private/
+/06-game/integration/Tianyi/Source/Tianyi/Private/*
+!/06-game/integration/Tianyi/Source/Tianyi/Private/*.cpp
+!/06-game/integration/Tianyi/Source/Tianyi/Private/*.h
