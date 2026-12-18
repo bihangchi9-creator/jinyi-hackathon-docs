@@ -1,0 +1,5 @@
+.godot/
+dev/
+build/
+*.log
+.DS_Store
