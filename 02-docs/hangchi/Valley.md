@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 20:40:00"
+recorded_at: "2026-12-18 21:48:18"
 domain: "work"
 type: "proposal"
 client: "codex"
@@ -11,6 +11,8 @@ superseded_by: null
 ---
 
 # 松风入阙 · 山谷与联调手册
+
+> 本页只描述 Godot 0.5.2 归档。新作采用 [UE5 门槛定位图](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/tianyi-ue/02-docs/hangchi/tianyi/layout.svg)，厘米制第一人称，旧山谷的坐标、镜头与任务示例不自动沿用。
 
 此处是根据现场观察设计的虚构空间。山势、道路、月门、画廊、桥亭、门殿的组合与尺寸均为游戏试验。原片只在本地观察。请勿据此推断任何陵寝的实测布局、建筑年代或礼制。正式题材、任务、交互规则由团队另行确认。
 

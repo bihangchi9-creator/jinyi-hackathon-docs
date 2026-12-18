@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 20:54:00"
+recorded_at: "2026-12-18 21:48:18"
 domain: "work"
 type: "proposal"
 client: "codex"
@@ -11,6 +11,8 @@ superseded_by: null
 ---
 
 # 松风入阙 · 开放世界大纲
+
+> 本页只描述 Godot 0.5.2 归档。新作采用 [UE5 门槛定位图](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/tianyi-ue/02-docs/hangchi/tianyi/layout.svg)，厘米制第一人称，旧山谷的坐标、镜头与任务示例不自动沿用。
 
 **从树影里认出金顶，穿过门洞走进殿内，再上山看清整座谷地。** 玩家始终能改道或回头。正式题材确定后，保留这条空间关系，按需替换建筑、人物和器物。
 

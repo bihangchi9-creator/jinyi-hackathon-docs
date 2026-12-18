@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 20:40:00"
+recorded_at: "2026-12-18 21:48:18"
 domain: "work"
 type: "component"
 client: "codex"
@@ -12,7 +12,19 @@ superseded_by: null
 
 # 松风入阙
 
-一个可自由行走的明代建筑与山谷空间原型。建筑组合、服饰、器物与路线用于试验，正式题材、玩法与声音待接入。采风照片只用于观察比例和色彩。
+**Godot 4.7.2 回退版本 · 0.5.2**　航驰已确认新作《天衣·昨日》采用 UE5 和 V5 第一人称大纲。[UE5 交接分支](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/task/hangchi/tianyi-ue) 单独评审。以下独立工程保留可行走世界、三套天光、人物与临时交互，不再扩充旧版。建筑组合为创作试验。
+
+### 需要回看旧版时
+
+在仓库根目录使用下列命令创建独立检出，保留当前工作区、暂存区及新作工程。选择尚不存在的目录。固定的 [PR #4 快照](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/4) 与本次归档使用同一套运行文件。后续提交仅补齐验证与交接记录。
+
+```sh
+git worktree add --detach ../jinyi-godot-052 fd96b454326583ee6534eb8a709077826761073e
+godot --headless --path ../jinyi-godot-052/06-game --import
+godot --path ../jinyi-godot-052/06-game
+```
+
+复现两档游戏、自检和碰撞检查见[验证记录](../02-docs/hangchi/Validation.md)。不依赖 UE5、编辑器缓存或本地录屏。
 
 ## 进入山谷
 
@@ -49,6 +61,6 @@ godot --path 06-game
 
 双击 [生成空间底图.command](integration/layout/生成空间底图.command)，在 Godot 编辑器打开 `res://integration/layout/private/ValleyPlan.scn`。这是可隐藏各层的等比例布置参照，另可导出 GLB。具体用法见[开放世界大纲](../02-docs/hangchi/WorldOutline.md)。
 
-## 分工
+## 旧版分工与接口
 
 航驰维护 world、player、integration、根入口与配置。雪玉维护 gameplay 与 ui，舒然维护 models 与 props，李敏维护 audio 与 details。主场景上将各自的独立 PackedScene 赋给对应导出项即可测试。依赖为空时可独立运行。已有的独立试验仍在 [05-demo](../05-demo/tonggong/README.md)。

@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 19:45:00"
+recorded_at: "2026-12-18 21:48:18"
 domain: "work"
 type: "proposal"
 client: "codex"
@@ -14,7 +14,11 @@ superseded_by: null
 
 [进入工程](../../06-game/README.md) · [空间和接口](Valley.md) · [实测与限制](Validation.md) · [全部资产卡](../../03-assets/library/hangchi/)
 
-“松风入阙”是用来区分本地试验版本的暂名。原型只确定可行走空间、临时外观和交互通路。赛题所需的史实规则、人物身份、器物依据以及一件事的完整起止都待团队决定。铜环行程只供检查联调，走完路线不计比赛通关。
+“松风入阙”是用来区分本地试验版本的暂名。原型只确定可行走空间、临时外观和交互通路。本记录反映 Godot 原型的制作期。归档时新作已转 UE5，以下替换建议仅适用于旧版。铜环行程只供检查联调，走完路线不计比赛通关。
+
+## 归档与可复用部分
+
+[固定的运行版本](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/fd96b454326583ee6534eb8a709077826761073e/06-game) 保留 `world/architecture` 程序构件、`world/sky` 三套天光、`world/terrain` 地形和植被生成、`player` 人物与相机、`integration/layout` 布置图和 GLB 导出脚本。原版 .tscn 和 GDScript 继续由 Godot 运行。UE5 拆件与重建分工见[新作建模交接](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/tianyi-ue/02-docs/hangchi/tianyi/SHURAN.md)。
 
 ## 从现场照片到场景
 
