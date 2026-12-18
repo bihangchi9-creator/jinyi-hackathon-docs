@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://models/warden/Warden.tscn" id="1"]
+[ext_resource type="Script" path="res://models/warden/DoorPose.gd" id="2"]
+
+[node name="DoorPose" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Figure" parent="." instance=ExtResource("1")]
+scale = Vector3(0.95557, 0.95557, 0.95557)
+
+[node name="SyncWrist_R" type="Marker3D" parent="."]
+position = Vector3(0.305, 1.15, -0.3)
+
+[node name="Bell_R" type="Marker3D" parent="SyncWrist_R"]
+
+[node name="Grip_R" type="Marker3D" parent="."]
+position = Vector3(0.305, 1.23, -0.44)
