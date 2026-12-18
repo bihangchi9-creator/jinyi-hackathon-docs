@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:48:09"
+recorded_at: "2026-12-18 18:01:30"
 domain: "work"
 type: "component"
 client: "codex"
@@ -19,6 +19,12 @@ superseded_by: null
 1. 先读[全队协议](../../AGENTS.md)、[当前决策](../../PROJECT_STATUS.md)、[工程约定](../../02-docs/CONTRACT.md)，再看[个人进度](PROGRESS.md)和[首轮任务](TASKS.md)。分工已确认，选题以团队最新决策为准。
 2. 核对当前分支和未提交改动。主工作分支为 `feature/audio`，同一分支只保留一个写入者。额外并行任务从最新 `develop` 新建 `task/limin/<slug>`，独立工作目录，提前划分文件。PR 目标为 `develop`。
 3. 先说清本轮要交什么、会改哪些文件、如何验证，再从未完成的最小任务开始。保留 `05-demo/tonggong/` 原样。
+
+## 公告与回执
+
+- 开工、每阶段结束和交付前，按[接入指南](../../START.md)只读团队仓 `develop` 最新的[公告](../../BROADCAST.md)和[决策](../../DECISIONS.md)。长任务能定时就每 10 分钟只读检查一次，不能定时就说明限制，保留上述三个检查点。
+- 只处理影响本人的生效公告。遇到冲突，暂停受影响的部分，保留本地改动，说明冲突并继续无关任务。
+- 个人主写入者按决策编号在 [PROGRESS.md](PROGRESS.md) 追加回执。支线把编号、影响和验证结果交给主写入者，避免并发改表。
 
 ## 你能改哪里
 
