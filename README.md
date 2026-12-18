@@ -6,7 +6,7 @@
 
 在明十三陵景陵的数字沙盘上，和六百年前的石匠一起归安旧石。请先敲三下木垫，记住自己的节奏。
 
-[下载 macOS 试玩版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/releases/download/guian-demo-v1/Guian-macOS.zip) · [实机演示](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/releases/download/guian-demo-v1/Guian-gameplay.mp4) · [Godot 工程与操作指南](05-demo/tonggong/) · [实机截图](03-assets/guian-gameplay.jpg)
+[下载 macOS 试玩版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/releases/download/guian-demo-v1/Guian-macOS.zip) · [Godot 工程与操作指南](05-demo/tonggong/) · [实机截图](03-assets/guian-gameplay.jpg)
 
 ## 目录结构
 
