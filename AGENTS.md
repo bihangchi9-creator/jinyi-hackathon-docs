@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:49:39"
+recorded_at: "2026-12-18 18:01:55"
 domain: "work"
 type: "component"
 client: "codex"
@@ -28,6 +28,12 @@ superseded_by: null
 | [李敏](team/limin/AGENTS.md) | feature/audio | audio、details |
 
 成员另可写 `team/<成员英文名>/`、`02-docs/<成员英文名>/`、`03-assets/library/<成员英文名>/`、`00-inbox/<成员英文名>/`、`04-pitch/<成员英文名>/`。共用根文档、项目设置、检查工具及合并由航驰维护。现有 `05-demo/` 保留原状。新增文档沿用同目录元数据，草案用 proposed，只有团队确认的结论写入决策。
+
+## 接收团队变更
+
+按 [START.md 的变更接收方法](START.md#变更接收方法)只读团队 `develop` 上的[公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md)与[决策](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md)。开工、阶段结束和交付前查，能定时的长任务每 10 分钟查。保留当前分支、本地改动与暂存区。查不到就说明未核实，不得静默按旧决定继续冲突工作。
+
+全局变更当面通知全员，模块变更只找受影响人，内部微调记个人进度。航驰在同一份变更内发布同编号决定和公告。个人主写者按编号在自己的进度表回执。收到和落实分开记录，遇阻写明依赖。联调时航驰核对回执，未见回执标待核对。
 
 ## 避免冲突
 
