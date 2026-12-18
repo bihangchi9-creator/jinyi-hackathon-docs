@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 21:44:21"
+recorded_at: "2026-12-18 22:57:15"
 domain: "work"
 type: "component"
 client: "codex"
@@ -16,7 +16,22 @@ superseded_by: null
 
 航驰维护，最新在上。按编号逐条查漏，先看有没有替代或撤回。只在自己的进度里回执，别在本页接龙。
 
-## D-002 · 全员 · 《天衣·昨日》采用 UE5 和 V5 故事大纲
+## D-003 · 紧急 · 全员切回 Godot 4.7.2 Standard
+
+**航驰于 12 月 18 日晚现场确认，立即执行。** D-002 的 UE5 选型和配套导入规则停用。V5 故事、第一人称、分工、源模型和采风资料保留。V6 仍供联调。无需等安装，也无需回退已有文件。
+
+[四人接续口令](02-docs/hangchi/godot/PROMPTS.md) · [项目总览](PROJECT_STATUS.md) · [工程入口](02-docs/CONTRACT.md) · [舒然米制清单](02-docs/hangchi/godot/assets.csv) · [决定原文](DECISIONS.md)
+
+| 人员 | 立即接续 |
+|---|---|
+| 航驰 | 从 [#6](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/6) 对应的 feature/world 最新工作继续，已有 #4。负责第一人称、输入、门槛、D 看 A 的视线和当轮清单 |
+| 舒然 | 复用源件，先试 A01–05 和 D04。米制 GLB，金影交遮罩。门洞与钩距可调 |
+| 雪玉 | GDScript 与独立场景。先试近身撤影、举腕同步、合手、摇铃垫纸。与航驰排除空格跳跃冲突 |
+| 李敏 | 复用现有音频和证据，先交裂铃、木楔和垫纸声及静音替代 |
+
+本条合入前，develop 可能仍停在 D-001。现场直接读 [#5](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/5) 的公告，保留各自分支和暂存区。请主写者按实际情况回执 D-003。未见回执不推断已读。#7 只留作资料参考，不整支合入。
+
+## D-002 · 历史记录 · 引擎条款已由 D-003 替代
 
 航驰于 12 月 18 日现场确认方向。[读项目总览](PROJECT_STATUS.md) · [决定与边界](DECISIONS.md)。交接期间可按现场决定做独立工作，公告合入 develop 后按 D-001 核对回执。合入前，只有读取本次文档分支或 PR 才能看到本条。
 

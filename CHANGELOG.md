@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 21:44:21"
+recorded_at: "2026-12-18 22:57:15"
 domain: "work"
 type: "component"
 client: "codex"
@@ -11,6 +11,10 @@ superseded_by: null
 ---
 
 # 团队变更记录
+
+## 2026-12-18 · D-003 · 恢复 Godot 4.7.2
+
+航驰确认停止等待 UE5。以 #6 世界作为接续基线，保留 #4 与 #7。同步首页、公告、决定、开工提示、工程约定和[项目总览](PROJECT_STATUS.md)，补[四人提示词](02-docs/hangchi/godot/PROMPTS.md)与[舒然米制表](02-docs/hangchi/godot/assets.csv)。此次未修改运行文件，也未验收新关卡。
 
 ## 2026-12-18 · D-002 · 确认《天衣·昨日》大纲与 UE5 方向
 

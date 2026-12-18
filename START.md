@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 21:44:21"
+recorded_at: "2026-12-18 22:57:15"
 domain: "work"
 type: "component"
 client: "codex"
@@ -12,33 +12,35 @@ superseded_by: null
 
 # 四人快速开工
 
+**D-003 · 直接发给当前 Agent**　[四人完整提示词和群消息](02-docs/hangchi/godot/PROMPTS.md) · [舒然米制清单](02-docs/hangchi/godot/assets.csv) · [Godot 工程 #6](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/6)。先按现场决定接续，保留手上的改动。
+
 **新会话复制自己名字下的口令。已有会话用[接续口令](#已开工接续口令)。** 人在不同电脑也能配合。只讨论方案可直接读取仓库，无需推送权限。要看其他人正在交什么，打开[联调分支](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/develop)、[未合并 PR](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pulls) 和[资产库](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/develop/03-assets/library)。
 
-**接手《天衣·昨日》**　先读[项目总览](PROJECT_STATUS.md)和[本分支公告](BROADCAST.md)。方向按 D-002，V6 操作待联调。若 develop 仍为 D-001，同时只读[文档评审版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/PROJECT_STATUS.md)。保留个人分支和暂存区。
+**接手《天衣·昨日》**　先读[项目总览](PROJECT_STATUS.md)和[本分支公告](BROADCAST.md)。方向按 D-003 回到 Godot 4.7.2，V6 操作待联调。若 develop 仍为 D-001，同时只读[文档评审版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/PROJECT_STATUS.md)。保留个人分支和暂存区。
 
 ### 航驰 · [我的任务](team/hangchi/TASKS.md)
 
-> 我是航驰。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/world`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/hangchi/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。按 D-002 确认 D 到 A 的回望视线。核对已有模型后，给舒然当轮清单、挂点与验收画面。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是航驰。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/world`。现场 D-003 已改回 Godot 4.7.2。先只读 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md 及同分支的 02-docs/CONTRACT.md，再读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/hangchi/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。按 D-003 从 #6 继续，确认 D 到 A 的回望视线。核对已有模型后，给舒然当轮清单、挂点与验收画面。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 雪玉 · [我的任务](team/xueyu/TASKS.md)
 
-> 我是雪玉。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/gameplay`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/xueyu/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。沿用 V5 叙事，拿 V6 试撤影、同步和局部重试，记录需航驰确认的改动。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是雪玉。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/gameplay`。现场 D-003 已改回 Godot 4.7.2。先只读 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md 及同分支的 02-docs/CONTRACT.md，再读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/xueyu/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。沿用 V5 叙事，拿 V6 试撤影、同步和局部重试，记录需航驰确认的改动。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 舒然 · [我的任务](team/shuran/TASKS.md)
 
-> 我是舒然。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/models`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/shuran/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。先对照已有模型和世界 Agent 最新清单，优先试腕部和门洞。双钩间距待联调，缺参考直接说明拍摄角度。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是舒然。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/models`。现场 D-003 已改回 Godot 4.7.2。先只读 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md 及同分支的 02-docs/CONTRACT.md，再读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/shuran/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。先对照已有模型和世界 Agent 最新清单，优先试腕部和门洞。双钩间距待联调，缺参考直接说明拍摄角度。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ### 李敏 · [我的任务](team/limin/TASKS.md)
 
-> 我是李敏。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/audio`。读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/limin/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。核对定陵、织造与护陵身份的出处和授权，先交裂铃声和触发说明。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
+> 我是李敏。请接手 https://github.com/bihangchi9-creator/jinyi-hackathon-docs 的 `feature/audio`。现场 D-003 已改回 Godot 4.7.2。先只读 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md 及同分支的 02-docs/CONTRACT.md，再读团队 develop 的 START.md、AGENTS.md、BROADCAST.md、DECISIONS.md、PROJECT_STATUS.md、02-docs/CONTRACT.md 和 team/limin/ 下的个人协议、任务、进度。保留本地改动，先核对权限、分支和文件归属。核对定陵、织造与护陵身份的出处和授权，先交裂铃声和触发说明。按接入指南查公告并回执，开工前告诉我适用编号、改哪里、怎么验、等谁配合。只在我的范围工作，未获授权不要对外发布。
 
 ## 已开工接续口令
 
-> 我已在做当前任务，保留我现在的分支和所有本地改动。读取 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/START.md 的变更接收方法，核对团队 develop 最新 BROADCAST.md、DECISIONS.md 和我的个人进度。身份不明时只问我负责哪一项。告诉我漏了哪些生效编号、影响哪部分、下一步做什么。只在本人进度表追加必要回执，支线交主写者汇总。长任务能定时则每 10 分钟只读检查，否则明确说明。不要自动合并、推送或覆盖文件。
+> D-003 已确认切回 Godot 4.7.2，先查 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md 和 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/02-docs/hangchi/godot/PROMPTS.md 。我已在做当前任务，保留我现在的分支和所有本地改动。读取 https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/START.md 的变更接收方法，核对团队 develop 最新 BROADCAST.md、DECISIONS.md 和我的个人进度。身份不明时只问我负责哪一项。告诉我漏了哪些生效编号、影响哪部分、下一步做什么。只在本人进度表追加必要回执，支线交主写者汇总。长任务能定时则每 10 分钟只读检查，否则明确说明。不要自动合并、推送或覆盖文件。
 
 ## 变更接收方法
 
-**看[实时公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md)和[决定原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md)。** 用团队仓 `develop`，即使你正在用个人 Fork。无需等代码合并到自己的分支。
+**D-003 合并前先读[现场公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/task/hangchi/project-brief/BROADCAST.md)，再看[实时公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md)和[决定原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md)。** 用团队仓 `develop`，即使你正在用个人 Fork。无需等代码合并到自己的分支。
 
 1. **何时看**　开工时、每个阶段结束时、交付前都要查。长任务在当前会话有定时能力时每 10 分钟查一次。同一成员只由主写 Agent 负责轮询。未开启定时就说清楚，碰头时由成员手动触发。文档无法唤醒已关掉的 Agent。
 2. **怎么判断**　按编号查漏，先核对撤回、替代和生效时间，再判断是否涉及本人。没有变化不打扰。命中时报告「编号、影响文件、可继续项、需谁确认」。遇到冲突先停相关部分，其余继续。网络失败就报“本轮未核对”，不要假定没有变化。

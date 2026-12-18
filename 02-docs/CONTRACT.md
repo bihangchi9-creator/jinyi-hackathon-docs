@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 21:44:21"
+recorded_at: "2026-12-18 22:57:15"
 domain: "work"
 type: "component"
 client: "codex"
@@ -10,31 +10,44 @@ status: "active"
 superseded_by: null
 ---
 
-# 3D 工程与第一次联调
+# D-003 · Godot 4.7.2 Standard 工程交接
 
-现有独立 Demo 在 `05-demo/tonggong/`。新作只在 `06-game/` 内组装。本次按 D-002 接入。航驰在这里维护变更记录，成员在 PR 提变更建议。
+**开发入口是 [feature/world 的 06-game](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/feature/world/06-game)。** 入口文件为 [project.godot](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe/06-game/project.godot)，启动场景为 [Main.tscn](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe/06-game/Main.tscn)。如果只看文档分支，或 develop 尚未纳入 #6，就不会看到这一版完整工程。不要在空目录新建同名项目。
 
-## D-002 · 新作采用 UE5
+- [#6](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/6) 的 `96bea8a` 已包含 [#4](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/4) 的 `fd96b45`。保留最新代码与本地改动。旧工程说明中的“仅供回退”由 D-003 替代。#7 旧引擎工程暂停，只复用已授权的参考图、源模型和动作设计。
+- 玩法按[项目总览](../PROJECT_STATUS.md)。工程名《松风入阙》是现有世界原型。独立试玩《归安·隔世同工》留在 `05-demo/`。新作《天衣·昨日》仍需实际串关。
+- 统一以米为单位，Y 向上，−Z 入殿，+X 向右。按实际门槛校准局部原点，不能把旧坐标直接用到山谷世界。以 1 米标尺和 1.75 米人形验证。静物根缩放归一，骨骼导出保留绑定，活动件分轴。见[舒然交接](hangchi/godot/SHURAN.md)。
 
-先读[项目总览](../PROJECT_STATUS.md)。新作用同一扇门内外四处点位验证回望、织造与木架联动。V6 的米制场景和建模稿的厘米制场景还未统一，按功能对齐，由航驰和雪玉确认几何与操作距离。模型先交独立源件、标尺、轴心和活动范围。共享地图由航驰集成，具体 UE 工程路径与接口由世界 Agent 随工程交接。
+## 已有接口与分工
 
-## 以下仅适用于 Godot 快照的旧接口
+以 [integration/main.gd](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe/06-game/integration/main.gd) 和 [contact.gd](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe/06-game/integration/contact.gd) 为核验依据。以下路径相对 `06-game/`。插槽可用不代表队友模块已交付。
 
-快照使用 Godot 4.7.2 Standard，单位为米，Y 向上，正面朝 -Z。用 1.75 米角色检查比例。根节点缩放归一，静物原点落地，可动物体另标转轴或握点。以下均为**约定交付路径**，文件没出现就视为尚未交付。
-
-| 责任人 | 入口或模块 | 输入与交付 |
+| 负责人 | 目录与接入方式 | 本轮动作 |
 |---|---|---|
-| 航驰 | `world/World.tscn`、`player/Player.tscn` | 先交 Spawn、LandmarkSlot、PlayArea 三个 Marker3D 及地面碰撞。统一读取按键、玩家距离和遮挡，只有一台活动玩家相机。 |
-| 舒然 | `models/`、`props/` | 交 GLB 或独立场景及比例对照。物件对交互动作做物理响应，输出自身真实位置、方向、接触等状态。玩家根节点由航驰维护。 |
-| 雪玉 | `gameplay/Trial.tscn`、`ui/` | 按实际状态判断是否满足任务规则，控制阶段、重试、NPC 行为和反馈。不要越过距离检测用按钮直接通关。 |
-| 李敏 | `audio/`、`details/` | 根据物件位置与事件触发音效，附循环、停止、音量及来源说明。交可单独加载的细节模块。 |
-| 航驰 | `Main.tscn`、`project.godot`、`integration/` | 挂载以上模块，维护 Input Map、共享事件、碰撞层与全局设置。其他人只提接口需求。 |
+| 航驰 | `world/`、`player/`、`integration/`、工程入口与配置。现有 World、Player、Modules、Contact、Feedback | 复用 [Hall](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe/06-game/world/architecture/Hall.tscn)，接第一人称、门槛、统一输入、真实射线和碰撞。主场景只有一个写入者 |
+| 舒然 | `models/`、`props/`。独立 GLB 或包装场景，向航驰提供握点、转轴、动作区间和标尺 | 首批 A01–05、D04。可操作节点由航驰注册。遮罩和腕骨复用，门洞可调 |
+| 雪玉 | `gameplay/`、`ui/`。独立 PackedScene 交给航驰挂到 `trial_scene`，可选 `bind_world(main, play_area, player)` | GDScript 处理阶段、重试、提示，读 `state_changed(id, value)` 与物件实际接触。按需要发 `resolved(id, success)`，防止重复结算 |
+| 李敏 | `audio/`、`details/`。交独立场景，航驰通过 `audio_scene`、`detail_scene` 接入 | 复用已存在的脚步事件。为铃、木楔和纸确定触发、取消与停止，新的事件名由双方对齐 |
 
-## Godot 首轮联调用例（历史技术试验）
+## 容易撞车的三处
 
-先拿一个可转动物件试接。动作名暂定 `interact`，航驰负责把按下、持续值和松开传给场内物件。舒然交物件场景及 `state_changed(id, value)`，其中 id 是稳定物件名，value 在 0 到 1 之间。雪玉以物件状态作判定，成功时发出 `resolved(id, success)`。李敏在对应物件位置播放声音，持续输入不能重复触发完成声。以上名称只用作首轮约定，接口变动由调用双方在同一个 PR 里写清。
+1. **输入。** 0.5.2 用 E 操作样件、空格跳跃、V 切视角。V6 建议左键回拨、空格举腕，尚未定案。由航驰统一处理，第一人称剧情中不能一次按键同时跳跃和摇铃。
+2. **距离。** 现有 Contact 从胸口计算近身距离，上限 1.55 米，并检查视线。门外 D 需要看见门内 A。可在 D 试近处绳尾 T 驱动远端撤影，不直接把所有物件改为远距可抓。对位、木楔承重、人物跨门都要实测。
+3. **取消。** 现有目标实现 `operate(phase, value, dt)`，阶段为 pressed、held、released。当前 `clear()` 也会发 released。新增互动前，先区分失焦、暂停、离开范围和主动松手。取消不能算正确回梭或放手结算。旧铜环仅验证旋转，滑环与双挂点另接。
 
-各自模块可以用测试场景和占位物验证。缺资源时不要引用未合入的硬编码节点路径。跨模块引用由主场景连线，依赖写明合并顺序。不要提交 Godot 缓存。按项目需要同时交源文件、导入配置和 UID。
+## 独立复现原型
+
+仅在需要单独验证基线时用以下命令。选一个不存在的兄弟目录。不切换或清空正在开发的工作区。
+
+```bash
+git fetch --no-tags --no-write-fetch-head https://github.com/bihangchi9-creator/jinyi-hackathon-docs.git refs/heads/feature/world:refs/jinyi/world-review &&
+git worktree add --detach ../jinyi-world-review 96bea8a980aa1dd4ecc787eb14e1a1b6a352eabe &&
+godot --headless --path ../jinyi-world-review/06-game --import &&
+godot --headless --path ../jinyi-world-review/06-game --script res://integration/tests/check_world.gd --quit-after 300 &&
+godot --path ../jinyi-world-review/06-game
+```
+
+旧版检查只覆盖世界基线。新作须另用真实键鼠验证撤影后暗手仍在、任意停顿同步、走近合手、今天垫纸以及错误输入可重试。按[现场清单](../01-admin/CHECKLIST.md)保留测试版本与证据。只提交本次源文件、必要导入记录和 UID，不提交 .godot 缓存。
 
 ## 合并与回退
 
