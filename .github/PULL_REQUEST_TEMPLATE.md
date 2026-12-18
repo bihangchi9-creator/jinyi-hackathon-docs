@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:49:39"
+recorded_at: "2026-12-18 18:01:55"
 domain: "work"
 type: "component"
 client: "codex"
@@ -13,6 +13,7 @@ superseded_by: null
 # 交给谁接
 
 - 成员及本轮成果
+- 本轮涉及的生效决定编号、个人回执状态及剩余阻塞（无关联写无）
 - 入口路径、事件或资产 ID
 - 接手人、所需动作和依赖 PR
 - 实测步骤、结果、失败与重试、未验项

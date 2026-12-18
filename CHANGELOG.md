@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:49:39"
+recorded_at: "2026-12-18 18:01:55"
 domain: "work"
 type: "component"
 client: "codex"
@@ -11,6 +11,11 @@ superseded_by: null
 ---
 
 # 团队变更记录
+
+## 2026-12-18 · 已开工的 Agent 接收变更
+
+- 增加[变更接收方法](START.md#变更接收方法)、[公告](BROADCAST.md)和[决策](DECISIONS.md)，统一开工、阶段结束、交付前三个检查点。
+- 新增四人回执表和 PR 交接项。D-001 只确认同步方式，未代填队友回执，未调整玩法、风格和代码。
 
 ## 2026-12-18 · 建立四人协作入口
 

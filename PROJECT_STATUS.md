@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:49:39"
+recorded_at: "2026-12-18 18:01:55"
 domain: "work"
 type: "component"
 client: "codex"
@@ -17,6 +17,7 @@ superseded_by: null
 | 状态 | 事项 |
 |---|---|
 | 已确认 | 单人可自由移动、与环境发生真实互动的 3D 世界。航驰负责风格、世界和玩家。雪玉负责内容与玩法。舒然负责精模与物件表现。李敏负责资料、声音及细节。 |
+| 协作已确认 | [D-001 实时公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md) · [决定原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md)。主写者按编号追加个人回执，航驰在碰头时核对。 |
 | 已有成果 | [《归安·隔世同工》](05-demo/tonggong/README.md) 是独立 Demo。已有试玩包保留，不能据此宣称新作已完成。 |
 | 待团队确认 | 四题中选择哪一题、唯一主线、真实规则、最终场地、第一或第三人称、最终美术方案。此前的借殿、同工等仅供试验。 |
 | 下一次联调建议 | 航驰给出生点、可行走路线和尺寸，舒然给一个能操作的粗模，李敏给一条依据和一个声响，雪玉给一次成功和失败的条件。以真实输入试一遍，允许失败后重试。 |

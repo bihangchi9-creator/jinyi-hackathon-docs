@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 17:49:39"
+recorded_at: "2026-12-18 18:01:55"
 domain: "work"
 type: "component"
 client: "codex"
@@ -13,6 +13,8 @@ superseded_by: null
 # 文脉新生 · 四人游戏工作台
 
 **[把这页发到群里，复制本人那一行口令](START.md)**　｜　[当前决策](PROJECT_STATUS.md)　｜　[共用资产](03-assets/README.md)　｜　[联调版](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/develop)　｜　[待合并](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pulls)
+
+**已经在做了？** [把接续口令交给当前 Agent](START.md#已开工接续口令) · [实时公告与回执入口](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md) · [决定原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md)。现场改方向先口头同步，按编号记在各自进度里。读公告无需切分支。
 
 ## 现在谁做什么
 
