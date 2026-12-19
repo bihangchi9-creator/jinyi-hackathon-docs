@@ -1,8 +1,12 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
+#include "res://world/architecture/eaves.gdshaderinc"
+global uniform vec4 morning_shower;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform int finish;
+instance uniform float memory_y = 4096.0;
+instance uniform vec3 memory_origin=vec3(0.);
 varying vec3 position_ws;
 varying vec3 n_ws;
 
@@ -101,6 +105,26 @@ void fragment() {
 	vec2 q = axis.y > 0.7 ? p.xz : (axis.x > axis.z ? p.zy : p.xy);
 	float age = texture(grain,q*0.097).r;
 	float rough = texture(grain,q*0.81).r;
+	// First the weight-bearing posts, then brackets. Each pitched roof
+	// returns in runs from the middle bay towards the eaves. A horizontal
+	// cut through a slope would leave the corners floating in empty sky.
+	float reveal = 4096.;
+	if (memory_y < 100.) {
+		vec3 r=p-memory_origin;
+		float h=r.y;
+		float span=abs(r.x);
+		float body=h+smoothstep(.034,2.,h)*(.071*span+.139*sin(r.x*.85));
+		float lower=6.67+.134*span+.35*(h-6.92)+.331*max(abs(r.z)-7.46,0.);
+		float upper=10.17+.366*span+.352*max(0.,h-10.)+.672*max(abs(r.z)-5.32,0.);
+		float need=mix(body,lower,smoothstep(5.91,7.13,h));
+		need=mix(need,upper,smoothstep(9.24,10.139,h));
+		float crest=memory_y-memory_origin.y;
+		float wave=.139*sin(r.x*.579+r.z*.33)+.128*sin(.673*r.z+h*.66);
+		float mottled=texture(grain,vec2(r.x*.34+r.z*.17,h*.367-r.z*.23)).r;
+		float fibre=texture(grain,vec2(r.x*.66+r.z*.32,4.1*h+r.z*.87)).r;
+		reveal=crest-need+wave+.431*(mottled-.5)+.106*(fibre-.5);
+	}
+	if (reveal < 0.) discard;
 	float fine = texture(grain,q*4.75).r;
 	float occlusion = 1.0;
 	float height = 0.00085 * (fine + rough);
@@ -221,8 +245,30 @@ void fragment() {
 		gloss = .37;
 		height = .002*pattern;
 	}
+	if (morning_shower.z>.001 && (finish==6 || finish==0) && n_ws.y>.65) {
+		float wet=morning_shower.z*skylight(p.xz-morning_shower.xy);
+		float pores=smoothstep(.14,.637,.94-age*.55-rough*.339-fine*.1);
+		float slick=wet*(.35+.65*pores);
+		base*=1.-.478*slick;
+		gloss=mix(gloss,.154+.107*fine,slick);
+		// Distant rings are narrower than a pixel. Fade them before
+		// their crests can shimmer at the far end of the stairs.
+		vec2 tile=p.xz*3.78;
+		vec2 block=floor(tile);
+		float seed=hash21(block);
+		float wave=fract(morning_shower.w*(.91+seed*.66)+seed*55.);
+		vec2 center=vec2(seed,hash21(block+9.))*.29+.355;
+		float radius=length(fract(tile)-center);
+		float lip=1.-smoothstep(.0,.035,abs(radius-.325*wave));
+		height+=.00082*lip*wet*(1.-wave)*(1.-smoothstep(.018,.129,length(fwidth(tile))));
+	}
 	NORMAL = relief(NORMAL,VERTEX,height);
 	ALBEDO = base*occlusion;
+	if (reveal<.71) {
+		float rim=1.-smoothstep(.015,.27,reveal);
+		float after=1.-smoothstep(.09,.71,reveal);
+		EMISSION+=vec3(1.16,.597,.223)*(.28+1.16*rough)*(.81*rim+.116*after);
+	}
 	ROUGHNESS = gloss;
 	METALLIC = metal;
 }

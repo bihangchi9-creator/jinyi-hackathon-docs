@@ -54,13 +54,14 @@ func _send(phase: StringName, value: float, dt: float) -> void:
 	if not is_instance_valid(active):
 		return
 	var receiver := active
-	if phase == &"released":
+	if phase in [&"released",&"canceled"]:
 		active = null
 	receiver.operate(phase,value,dt)
 	operation.emit(receiver,phase,value)
 
 func clear() -> void:
-	_send(&"released",0.,0.)
+	# Lost sight, changed target, pause and recovery cannot commit a release.
+	_send(&"canceled",0.,0.)
 	if focus:
 		if focus.has_method("highlight"):
 			focus.highlight(false)

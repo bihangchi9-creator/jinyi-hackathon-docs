@@ -1,9 +1,13 @@
-; 松风入阙 · 可替换的山谷试验场
+; 余烬 · --valley 保留山谷自由探索
 config_version=5
 
 [application]
-config/name="松风入阙"
-config/icon="res://integration/valley.svg"
+config/name="余烬"
+config/version="1.6.5"
+; Retain the established, per-user slot after the title change.
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/天衣·昨日之火"
+config/icon="res://integration/tianyi.svg"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
@@ -20,6 +24,7 @@ window/vsync/vsync_mode=1
 3d_physics/layer_3="Props"
 3d_physics/layer_4="Camera surfaces"
 3d_physics/layer_5="Foot placement"
+3d_physics/layer_6="Paper"
 
 [physics]
 common/physics_ticks_per_second=60
@@ -35,7 +40,34 @@ lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
 textures/default_filters/anisotropic_filtering_level=3
 textures/vram_compression/import_etc2_astc=true
 
+[shader_globals]
+
+morning_shower={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
+recollection_time={
+"type": "float",
+"value": -1.0
+}
+
 [input]
+
+rewind={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":1), Object(InputEventKey,"physical_keycode":74)]
+}
+
+wrist={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":32), Object(InputEventMouseButton,"button_index":2)]
+}
+
+observe={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":70)]
+}
 
 move_forward={
 "deadzone": 0.2,

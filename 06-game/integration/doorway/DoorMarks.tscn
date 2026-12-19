@@ -30,3 +30,15 @@ position = Vector3(1.29, 2.36, 4.635)
 
 [node name="P" type="Marker3D" parent="."]
 position = Vector3(0.32, 0, 5.62)
+
+[node name="B" type="Marker3D" parent="."]
+position = Vector3(-3.74, 0, -0.65)
+rotation = Vector3(0, 0.38, 0)
+
+[node name="C" type="Marker3D" parent="."]
+position = Vector3(3.78, 0, -0.55)
+rotation = Vector3(0, -0.38, 0)
+
+[node name="Winch" type="Marker3D" parent="."]
+position = Vector3(0.94, 0, 3.95)
+rotation = Vector3(0, 3.14159265, 0)

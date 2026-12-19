@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://player/controller.gd" id="1"]
 [ext_resource type="Script" path="res://player/orbit.gd" id="2"]
-[ext_resource type="PackedScene" path="res://player/traveller/Traveller.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://player/keeper/Keeper.tscn" id="3"]
+[ext_resource type="Script" path="res://player/warden_motion.gd" id="4"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.32
@@ -22,6 +23,7 @@ position = Vector3(0, 0.875, 0)
 shape = SubResource("Capsule")
 
 [node name="Visual" parent="." instance=ExtResource("3")]
+script = ExtResource("4")
 
 [node name="Orbit" type="Node3D" parent="."]
 top_level = true

@@ -4,6 +4,10 @@ const F = preload("res://world/architecture/fabric.gd")
 const Roofs = preload("res://world/architecture/roofs.gd")
 const Wood = preload("res://world/architecture/joinery.gd")
 
+# Remains an ordinary opaque bay for the valley and the earlier scenes.
+# Only the case replaces this one screen with its reversible paper.
+var rear_screen: StaticBody3D
+
 func _ready() -> void:
 	var g := F.new(self)
 	Roofs.hip(g,7.0,15.72,9.95,2.27,10.45,5.43)
@@ -15,7 +19,7 @@ func _ready() -> void:
 		var n := 7 if along_x else 5
 		g.local(Vector3.ZERO,side*PI*.5)
 		_gallery(g,step,depth,n)
-		_joinery(g,step,4.5 if along_x else 9.5,n-2)
+		_joinery(g,step,4.5 if along_x else 9.5,n-2,side==0)
 	g.local()
 	g.block(F.LACQUER,Vector3(0,8.95,0),Vector3(21.0,2.15,11.04),F.DARK)
 	g.block(F.POLYCHROME,Vector3(0,10.37,0),Vector3(23.53,.61,13.9),F.BLUE)
@@ -31,8 +35,6 @@ func _gallery(g: F,step: float,depth: float,n: int) -> void:
 		Wood.transom(g,Vector3(x+step*.5,5.20,depth),step,1.0)
 		Wood.bracket(g,Vector3(x,5.53,depth),1.027)
 		Wood.bracket(g,Vector3(x+step*.5,5.53,depth),.976)
-		if i > 0 and i < n-1 and i%2 == 1:
-			Wood.lantern(g,Vector3(x+.5*step,4.96,depth),1.25)
 	g.box(F.LACQUER,Vector3(0,6.55,depth+.84),Vector3(length+2.04,.31,.52),F.DARK)
 	g.box(F.POLYCHROME,Vector3(0,6.49,depth-1.49),Vector3(length+.56,.26,3.14),F.BLUE)
 	for i in n+1:
@@ -40,7 +42,7 @@ func _gallery(g: F,step: float,depth: float,n: int) -> void:
 		g.box(F.LACQUER,Vector3(x,5.96,depth-1.5),Vector3(.37,.49,3.35),F.RED)
 		g.box(F.POLYCHROME,Vector3(x,6.27,depth-1.50),Vector3(.44,.184,3.38),F.TEAL)
 
-func _joinery(g: F,step: float,depth: float,n: int) -> void:
+func _joinery(g: F,step: float,depth: float,n: int,rear: bool) -> void:
 	var length := step*n
 	for i in n:
 		var x := (float(i)-.5*n)*step
@@ -50,14 +52,25 @@ func _joinery(g: F,step: float,depth: float,n: int) -> void:
 		Wood.transom(g,Vector3(centre,7.75,depth),step,1.05)
 		g.box(F.LACQUER,Vector3(centre,5.87,depth),Vector3(step,1.51,.32),F.DARK)
 		var opened := absf(centre)<.1 or (n==5 and absf(centre)<4.0)
-		if not opened:
+		if rear and i==n-1:
+			rear_screen = StaticBody3D.new()
+			rear_screen.name="RearScreen"
+			add_child(rear_screen)
+			var screen := F.new(rear_screen)
+			screen.solid(Vector3(centre,2.34,depth),Vector3(step,4.68,.33))
+			_screen(screen,centre,depth,step-.68)
+			screen.flush()
+		elif not opened:
 			g.solid(Vector3(centre,2.34,depth),Vector3(step,4.68,.33))
 			_screen(g,centre,depth,step-.68)
 		else:
 			for s in [-1.0,1.0]:
-				var at := Vector3(centre+s*(.5*step-.45),2.22,depth-.436)
+				# Keep both sides of the freestanding ancestral table accessible.
+				# The north centre leaves also fold out onto the gallery.
+				var swing := 1. if n==5 and (not rear or absf(centre)<.1) else -1.
+				var at := Vector3(centre+s*(.5*step-.45),2.22,depth+.436*swing)
 				g.block(F.LACQUER,at,Vector3(.19,4.44,.972),F.RED)
-				g.box(F.BRASS,at+Vector3(0,-.56,-.51),Vector3(.17,.406,.052),F.GOLD)
+				g.box(F.BRASS,at+Vector3(0,-.56,.51*swing),Vector3(.17,.406,.052),F.GOLD)
 		Wood.bracket(g,Vector3(x,9.45,depth+.838),.997)
 		Wood.bracket(g,Vector3(centre,9.45,depth+.838),.997)
 	g.box(F.LACQUER,Vector3(0,10.533,depth+1.76),Vector3(length+3.71,.22,.47),F.RED)

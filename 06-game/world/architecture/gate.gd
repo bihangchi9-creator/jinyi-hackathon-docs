@@ -56,6 +56,50 @@ func _passage(g: F,x: float,r: float,h: float,d: float,top: float) -> void:
 			g.box(F.STONE,Vector3(s*(r+.107),.552,d*fac),Vector3(.24,1.118,.105),F.WHITE)
 	g.local()
 	_arch(g,x,r,h,d,top)
+	_reveal(g,x,r,h,d)
+
+# Relief of the brick vault. Model successive courses so the morning
+# light reaches the inner arris from the open side of the gate.
+func _reveal(g:F,x:float,r:float,h:float,d:float) -> void:
+	const COUNT:=24
+	const CAPPING:=Color("854236")
+	const RED_WASH:=Color("aa5441")
+	var centre:=Vector3(x,h,0.)
+	var surface:RefCounted=g.parts[F.PLASTER]
+	for face in 2:
+		g.local(centre,face*PI)
+		for side:float in [-1.,1.]:
+			var foot:=Vector3(side*(r+.152),.0,d)
+			# The plinth continues in stone up to the impost. The
+			# outside lip stands proud of the plaster, clear of the leaf.
+			g.box(F.STONE,foot+Vector3(0.,1.119-h,.018),Vector3(.347,.095,.151),F.WHITE)
+			g.box(F.PLASTER,foot+Vector3(0.,(1.17-h)*.5,.029),Vector3(.301,h-1.17,.066),RED_WASH)
+			for j in 6:
+				var height:=(h-1.17)/6.
+				var pos:=foot+Vector3(-side*.016,-height*(j+.5),.061)
+				g.box(F.PLASTER,pos,Vector3(.24,height-.008,.056),CAPPING.lightened(.021+.013*sin(j*4.15)))
+			g.box(F.PLASTER,foot+Vector3(.026*side,-.041,.015),Vector3(.357,.069,.198),CAPPING)
+			g.box(F.PLASTER,foot+Vector3(.021*side,.0,.017),Vector3(.372,.031,.214),RED_WASH)
+		for i in COUNT:
+			var a:=PI*i/COUNT+.0012
+			var b:=PI*(i+1)/COUNT-.0012
+			var radius_a:=Vector3(cos(a),sin(a),0.)
+			var radius_b:=Vector3(cos(b),sin(b),0.)
+			var face_z:=.087+.005*sin(i*3.137+1.11)
+			var brick:=CAPPING.lightened(.037+.021*sin(i*63.06))
+			var profile:=PackedVector2Array([Vector2(.0,-.04),Vector2(.0,.061),
+				Vector2(.026,face_z),Vector2(.24,face_z),Vector2(.257,.062),
+				Vector2(.257,.045),Vector2(.302,.045),Vector2(.317,-.005)])
+			for j in profile.size()-1:
+				var l:=profile[j]
+				var k:=profile[j+1]
+				var u:=radius_a*(r+l.x)+Vector3.BACK*(d+l.y)
+				var v:=radius_a*(r+k.x)+Vector3.BACK*(d+k.y)
+				var w:=radius_b*(r+k.x)+Vector3.BACK*(d+k.y)
+				var t:=radius_b*(r+l.x)+Vector3.BACK*(d+l.y)
+				var tint:=brick if j<5 else RED_WASH
+				surface.quad(g.at(u),g.at(v),g.at(w),g.at(t),tint,Vector2(u.distance_to(v),u.distance_to(t)))
+	g.local()
 
 func _arch(g: F,x: float,r: float,h: float,d: float,top: float) -> void:
 	var n := 24

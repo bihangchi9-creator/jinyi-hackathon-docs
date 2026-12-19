@@ -79,8 +79,6 @@ func _arcade(g: F) -> void:
 			_bench(g,u)
 		for side in [-1.,1.]:
 			g.beam(F.HARDWOOD,Vector3(u+side*1.67,2.57,3.22),Vector3(u+side*1.12,2.995,3.22),.148,.124,CHESTNUT)
-		if i%2==0:
-			Wood.lantern(g,Vector3(u,3.49,3.713),.695)
 	g.box(F.HARDWOOD,Vector3(0,3.53,1.83),Vector3(width+.32,.128,3.02),F.DARK)
 	g.solid(Vector3(0,3.464,1.952),Vector3(width+.28,.375,3.3))
 	g.box(F.PAVING,Vector3(0,-.026,1.93),Vector3(width+.45,.118,3.88),Color("827663"))

@@ -12,6 +12,7 @@ var hour := 1
 var inside := 0.0
 var economy := false
 var exposure := 1.0
+var close_near := 0.
 
 func _ready() -> void:
 	environment = Environment.new()
@@ -85,5 +86,28 @@ func set_economy(on: bool) -> void:
 	environment.volumetric_fog_enabled = not on
 	environment.ssao_enabled = not on
 	environment.fog_density = HOURS[hour][9]*(1.46 if on else 1.)
-	$Sun.directional_shadow_max_distance = 66. if on else 100.
-	RenderingServer.directional_shadow_atlas_set_size(2048 if on else 4096,true)
+	_shadow_layout()
+
+# The two locked tabletop views and the west bay have opaque backdrops.
+# Render the same nearest split with the same texel density. There is no
+# distant landscape behind them. Roaming and exterior shots need all four.
+func close_view(near_plane: float) -> void:
+	if close_near==near_plane:
+		return
+	close_near=near_plane
+	_shadow_layout()
+
+func _shadow_layout() -> void:
+	var sun: DirectionalLight3D = $Sun
+	if close_near>0. and not economy:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun.directional_shadow_max_distance = lerpf(close_near,100.,sun.directional_shadow_split_1)
+		RenderingServer.directional_shadow_atlas_set_size(2048,true)
+	else:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		sun.directional_shadow_max_distance = 66. if economy else 100.
+		RenderingServer.directional_shadow_atlas_set_size(2048 if economy else 4096,true)
+
+func _exit_tree() -> void:
+	if close_near>0. and not economy:
+		RenderingServer.directional_shadow_atlas_set_size(4096,true)

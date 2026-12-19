@@ -26,7 +26,7 @@ static func height(x: float, z: float) -> float:
 	h = lerpf(4.0, h, smoothstep(0.5,12.5,yard))
 	var pond := basin(x,z)
 	if z<64. and pond < 1.42:
-		var bed := WATER-0.48+0.16*wav+smoothstep(0.64,1.05,pond)*0.75
+		var bed := WATER-1.7*(1.-smoothstep(.21,.87,pond))-0.48+0.16*wav+smoothstep(0.64,1.05,pond)*0.75
 		var bank := lerpf(maxf(h,1.88),h,smoothstep(1.14,1.42,pond))
 		h = lerpf(bed,bank,smoothstep(1.0,1.35,pond))
 	if absf(z-30.) < 4.0:
@@ -46,7 +46,7 @@ static func height(x: float, z: float) -> float:
 		var fold := sin(.089*x+.053*z+.8*sweep)*1.93
 		h += scarp*(16.1+fold+cos(z*.126-x*.033))
 	if z>64. and pond<1.49:
-		var shore := WATER-.49+.12*wav+smoothstep(.61,1.07,pond)*.87
+		var shore := WATER-1.51*(1.-smoothstep(.19,.89,pond))-.49+.12*wav+smoothstep(.61,1.07,pond)*.87
 		h = lerpf(shore,h,smoothstep(.96,1.49,pond))
 	# Ease out of the pool on a traversable shoulder rather than the eroded lip.
 	if x< -13. and x> -30. and z>69. and z<86.:

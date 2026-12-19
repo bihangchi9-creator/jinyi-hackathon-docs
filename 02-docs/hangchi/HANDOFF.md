@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 23:04:35"
+recorded_at: "2026-12-19 23:26:12"
 domain: "work"
 type: "log"
 client: "codex"
@@ -10,7 +10,56 @@ status: "active"
 superseded_by: null
 ---
 
-# 《天衣·昨日》世界与主工程交接
+# 《余烬》世界与主工程交接
+
+## 当前主线 · 1.6.5
+
+航驰确认以雪玉的 embers 故事为基础，采用动态五晨。用 Godot 4.7.2 Standard 启动 `06-game`，由 Main 装载 [Case.tscn](../../06-game/integration/embers/Case.tscn)。日程在 `grounds/day.gd`，共用的朱红火章在 `brocade/fire.svg`。主线靠行动推进，留影、答题和衣样收集均无通关要求。每次回溯由 `ui/returning.gd` 按实际经历回顾。第五晨保留自由漫游和主动松手，今日遗址起自动演到结局。
+
+首晨织机只辨红线，次晨接梭。自由游览无此限制。山林寻章在 album/chapters.gd，按章名另存。林间和殿内路线在同一张图上衔接。攀树沿树干主枝取样，东湖和山泉有深水区。第四回走进脚印折返处即可。片尾在 archive/coda.gd。工程改名《余烬》，沿用旧存档目录。片尾第六张现场照片仅在航驰本地包使用。次晨第一次等候时提水人在西门招呼，直到玩家看见火情才从茶案南侧通过。
+
+[操作](../../06-game/README.md) · [实机验收](EmbersQA.md) · [新增素材](../../03-assets/library/hangchi/mornings/v001/ASSET.md)。使用 `-- --no-save` 隔离试玩。玩家全身与第四晨的 Threshold 使用舒然新守陵人网格，沿用 V2.1 骨架。第一人称仅显示 v1.1 手部，保留 16 骨与原抓握点。个人进度见航驰记录。下方内容供回看旧工程。
+
+## 0.9.0 与更早版本的交接存档
+
+**当时的制作依据**　 航驰确认 Godot 4.7.2 Standard 和雪玉 [9bf1ce3 的 embers](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/9bf1ce3827364338981caa3f7591a091067d2f80/06-game/gameplay/test/embers) 为本次制作依据。2026-12-19 新增的 [582aea1 的 double](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/582aea1259d33a077d967a257be0c85cd3e1ec1e/06-game/gameplay/test/double) 是不同试玩。继续保留六张关键留影、织针定门和三问复验。勿把它改成五图与木楔，勿恢复旧三轮救人。
+
+**当前入口**　从仓库根目录执行 `godot --path 06-game`。主场景默认挂载 [Case.tscn](../../06-game/integration/embers/Case.tscn)，串起瓷响、红衣、飞火、身份、复原和遗址归档。游戏内提问与古籍均由 Godot 绘制，照片来自玩家相机。调试加 `-- --no-save`，隔离正式存档。完整操作见[README](../../06-game/README.md)。[测试记录](EmbersQA.md)和[当前交件清单](EmbersTeam.md)优先于下方归档。
+
+**本轮界面交接**　0.9.0 沿用三问、六张关键留影和原有存档格式。保留可恢复的 0.8.7 A 与开工前未提交的移灯操作。第一问要试着亲手端走供灯，早放看归位，Esc 看撤回，成功后按 E 看西帷退火再松手。案卷左页选图，右页分两笔落字。按 C 比两张，Z 放大，N 查手记。只在可复验的现场提供「回到这一帧」。当前版本为本机候选，待真人独立首玩。
+
+[界面入口](../../06-game/integration/embers/surface.gd)负责真实控件命中、键鼠选择、画面切换和显示偏好。[绘制组件](../../06-game/integration/embers/ui/brush.gd)统一字体、基线、色彩和 1920 × 1080 安全区。用同一个坐标变换绘制和反算命中。新增文字请跑 [type.gd](../../06-game/integration/tests/type.gd)，查[字体许可](../../03-assets/library/hangchi/source-han/v001/ASSET.md)和[印记、织物与纸张原件](../../03-assets/library/hangchi/embers-interface/v001/ASSET.md)。场景时间、留影和证据判断仍由原案件逻辑维护。
+
+**第十四轮交接（归档）**　0.8.7 A 的第一问停在 8 秒，按 V 和方向键绕看东架。供灯尚整，架上应只见木尺和承木。回到清晨，先问工匠或先查东架均可。按 E 进入「瓷响之后」的回忆，在断口找与供灯相同的金线釉片。退出后断木应收起，人仍在原位。再看织女交领，观察她举布、压火和回拨。最后在案卷里对照换位前后的底片，画面不应拉伸。详见[同机位与实测记录](EmbersQA.md)。
+
+**第十三轮交接（归档）**　0.8.6 A 已通过独立复验。先看首晨题字从左上木柱淡出，织女发髻与下方对白应完整可见。再将第一问停在西帷已燃而供灯完好的一刻。拍照后选「再看一眼」，按 V 走进现场，横移后再拍。书中应显示新的构图，编号不变。原位同刻仍复用底片，举证通过后锁定。两包以独立测试档做过续玩和回退，见[实测与风险](EmbersQA.md)。
+
+**第十二轮交接**　0.8.5 A 保留 0.8.4 A 整包和源码作为回退。默认使用舒然的[门内守陵人](../../03-assets/library/hangchi/threshold-watch/v001/ASSET.md)，第一人称、右手、三针和裂铃沿用原件。需要比对时附加 `-- --no-save --original-watch`。确认人影、合手、停留、反拨、转身，尤其留意右肩与袖口。今日的孩子走六步后指向乙页。
+
+**第九轮交接**　0.8.4 的织架和西窗固定镜头只绘制最近一级日照阴影，走入现场需恢复全景。尾声的黄袖、指尖与头部朝向乙页火纹，题字让出纸面。第二问与第三问驳回不再暗示两项都错。该版使用旧人影。
+
+**第六轮交接**　0.8.3 候选继续使用原青瓷供灯。光、碎片、衣料和人物按 [stage.gd](../../06-game/integration/embers/stage.gd) 的记忆时刻采样。西帷先燃，供灯在另一个时刻才碎。换位或移灯时保留这个因果。冻结后绕行只改变观察者。开场射线追随实际布面，压下后改测地面的火章中心。
+
+织机、掌压和记录台甲页共用[织物焦缺](../../06-game/integration/embers/kesi/singe.gdshaderinc)和同一块染色底图。烧损只依据织物局部坐标与受热进度。最后一梭复原样、记录台乙页保留完整右侧火舌。名册附近只保留三针夹页。新旧档案对照与交付前检查见 [EmbersQA](EmbersQA.md)。0.8.1、0.8.2 A 的本机恢复版保留。
+
+| 位置 | 维护职责 |
+|---|---|
+| [case.gd](../../06-game/integration/embers/case.gd) 与 [inquiry.gd](../../06-game/integration/embers/inquiry.gd) | 唯一输入分派、状态转换、现场识别和按住松手 |
+| [ledger.gd](../../06-game/integration/embers/ledger.gd) 与 [surface.gd](../../06-game/integration/embers/surface.gd) | 证据有效性、归档、求助和现场显示 |
+| [stage.gd](../../06-game/integration/embers/stage.gd) 与 [rewind.gd](../../06-game/integration/embers/rewind.gd) | 角色与建筑装配、引擎相机、可逆火场 |
+| [kiln.gd](../../06-game/integration/embers/kiln.gd)、[west.gd](../../06-game/integration/embers/west.gd)、[workshop.gd](../../06-game/integration/embers/workshop.gd) | 灯盏、窗格、物理过梁、缂丝 |
+| [remnants.gd](../../06-game/integration/embers/remnants.gd)、[tomorrow.gd](../../06-game/integration/embers/tomorrow.gd) | 足迹、值守簿、守陵人、复原图和护绳 |
+| [kesi](../../06-game/integration/embers/kesi)、[手与腕带](../../03-assets/library/hangchi/keeper-hand/v001/ASSET.md) | 横机、色梭与火章，第一人称 16 骨手和同源补布。旧竖架只用于旧排演 |
+
+**第五轮交接**　保留本地 0.8.1 源码和独立包。新主线稳定性验收要同时跑即时绘制和物理步后绘制。早期版本按键后立即强制绘制能拍到正确画面，连续游玩时却可能切回步行相机。现由 case.gd 在快门到读回期间暂停玩家的物理跟随，shutter.gd 对七次快门检查位置、光轴和视场角。验收还要看三本案卷里的实际图像。不得将第一批试导出当成交付包。
+
+**工作区与恢复**　开发只在 feature/world 的授权路径进行。原山谷可加 `-- --valley`，旧排演可加 `-- --rehearsal`。本地存有迁移前源码和已通关版本的独立压缩快照，含未提交源码与资源。若要恢复，在空目录校验并解包副本，不覆盖工作区。未经航驰另行授权，未推送、未合并。
+
+---
+
+# 历史归档 · 2026-12-18 23:04 的接手状态
+
+以下记录仅复现当时的山谷和早期空间试验。等待指令、旧挂点优先顺序及旧入口描述均已过期。
 
 **D-003 生效。用 Godot 4.7.2 Standard，停止 UE5 迁移，暂停扩大地图。** 以航驰现场决定为准。旧版 README、空间大纲和迁移 PR 中关于 UE5 的开发方向已过时。团队公告由航驰更新，本次只记录工程状态。
 

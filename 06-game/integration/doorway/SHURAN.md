@@ -12,6 +12,8 @@ superseded_by: null
 
 # 舒然 · 正殿这一轮先交什么
 
+> 本页归档自早期排演。当前以[《昨日之火》交件清单](../../../02-docs/hangchi/EmbersTeam.md)为准，勿按旧救人流程新增资产。
+
 **D-003｜Godot 4.7.2 Standard**　先拿已做的右手、护腕、铃和深色人影试位。源文件、拓扑、贴图、骨架能沿用的全部沿用。只有旧格式也先发路径和预览，可加一个挂点适配场景，别为改引擎重绑骨架。先给低模试合手，再精修。停做 UE 导入、整殿和新地图。
 
 - 航驰在 [feature/world](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/feature/world/06-game/integration/doorway) 提供[实机挂点场景](DoorMarks.tscn)、正殿、金影材质和输入。舒然在 [feature/models](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/tree/feature/models) 原目录交 GLB 或独立 TSCN，PR 到 develop，注明源版本、许可、比例对照和未验项。表中目录是新件建议，已有路径不搬家。

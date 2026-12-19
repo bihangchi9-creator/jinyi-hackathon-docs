@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
+#include "res://world/sky/memory.gdshaderinc"
 uniform bool airborne = false;
 void vertex() {
 	vec3 p = MODEL_MATRIX[3].xyz;
@@ -7,8 +8,8 @@ void vertex() {
 	float scale = 1.-smoothstep(19.,33.,dist);
 	if (airborne) {
 		float seed = fract(dot(p.xz,vec2(.1347,.387)));
-		float t = fract(TIME*(.049+seed*.04)+seed*13.9);
-		float angle = seed*9.1+TIME*(2.51+seed*1.61);
+		float t = fract(field_time(TIME)*(.049+seed*.04)+seed*13.9);
+		float angle = seed*9.1+field_time(TIME)*(2.51+seed*1.61);
 		float swing = angle+.45*sin(angle*2.23);
 		mat2 r = mat2(vec2(cos(swing),sin(swing)),vec2(-sin(swing),cos(swing)));
 		VERTEX.xy = r*VERTEX.xy;

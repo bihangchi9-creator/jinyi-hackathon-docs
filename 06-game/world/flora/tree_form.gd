@@ -16,6 +16,7 @@ var _trunk := PackedVector3Array()
 var _base_radius := .58
 var _profile := PackedFloat32Array()
 var _grain := 0.
+var _spine:=PackedVector4Array()
 
 func build(index: int, bark: ShaderMaterial, leaves: ShaderMaterial) -> ArrayMesh:
 	var overhang := 0
@@ -40,6 +41,7 @@ func build(index: int, bark: ShaderMaterial, leaves: ShaderMaterial) -> ArrayMes
 	if overhang:
 		_bough(overhang)
 	var result := ArrayMesh.new()
+	result.set_meta(&"leader",_spine)
 	_wood.add_surface(result, bark)
 	_green.add_surface(result, leaves)
 	return result
@@ -160,6 +162,11 @@ func _leader(start: Vector3, angle: float, fraction: float, count: int, primary:
 		var profile := _profile.duplicate()
 		entire.append_array(path.slice(1))
 		profile.append_array(thick.slice(1))
+		# Reuse the exact bends and radii of this trunk for the ascent.
+		# These samples are shared by every occurrence of the mesh.
+		for k in entire.size():
+			var point:=entire[k]
+			_spine.append(Vector4(point.x,point.y,point.z,profile[k]))
 		_wood.wood(entire,profile,32,_twist,.82,_grain,0)
 	else:
 		thick[0] *= .60

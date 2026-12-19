@@ -1,0 +1,14 @@
+余烬
+正文与字幕使用未修改的思源字体。片名以志莽行书的两个字形排版转曲，未分发该字体文件。SIL Open Font License 1.1 及版权声明见同目录下的许可文件。
+
+Zhi Mang Xing · The Zhi Mang Xing Project Authors · ZhiMangXing-OFL.txt
+https://github.com/google/fonts/tree/main/ofl/zhimangxing
+SHA-256  644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969
+
+Source Han Serif CN Medium 2.003 · Adobe · Serif-LICENSE.txt
+https://github.com/adobe-fonts/source-han-serif/tree/7889f11bf31170b5d092a083b357c8c8130f89e0/SubsetOTF/CN
+SHA-256  f7906890686d17e122980efd2d6097d1caefed76312994baeaf220819e818f3a
+
+Source Han Sans CN Medium 2.005 · Adobe · Sans-LICENSE.txt
+https://github.com/adobe-fonts/source-han-sans/tree/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/CN
+SHA-256  a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01

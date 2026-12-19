@@ -85,6 +85,7 @@ func _check_steps(world: Node3D, space: PhysicsDirectSpaceState3D) -> void:
 
 func _run() -> void:
 	var game := MAIN.instantiate()
+	game.story_mode = false
 	root.add_child(game)
 	for frame in 18:
 		await physics_frame
@@ -139,6 +140,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var second := MAIN.instantiate()
+	second.story_mode = false
 	second.prop_scene = null
 	second.character_scene = _scene(Node3D.new())
 	second.landmark_scene = _scene(Node3D.new())

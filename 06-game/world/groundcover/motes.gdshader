@@ -1,10 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_never, specular_disabled;
+#include "res://world/sky/memory.gdshaderinc"
 varying float visibility;
 void vertex(){
 	vec3 anchor = MODEL_MATRIX[3].xyz;
-	float t = TIME*.52+anchor.z*14.;
-	vec3 travel = vec3(.24*TIME+.15*sin(t*.6),.22*cos(t),-.083*TIME+.16*sin(t+.64));
+	float t = field_time(TIME)*.52+anchor.z*14.;
+	vec3 travel = vec3(.24*field_time(TIME)+.15*sin(t*.6),.22*cos(t),-.083*field_time(TIME)+.16*sin(t+.64));
 	vec3 delta = mod(anchor+travel-CAMERA_POSITION_WORLD+6.5,13.)-6.5;
 	float d = length(delta);
 	float size = .006+.006*fract(anchor.z*.64);

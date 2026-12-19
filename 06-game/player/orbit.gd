@@ -6,6 +6,10 @@ const SENSITIVITY := 0.00225
 var yaw := 0.0
 var pitch := -0.071
 var first_person := false
+var story := false
+var steering := false
+var turn_id := 0
+var lens := 67.0
 var distance := 4.34
 var arm := 4.34
 var aim := Vector3.ZERO
@@ -27,14 +31,22 @@ func _ready() -> void:
 	query.collision_mask = EYE_MASK
 
 func _unhandled_input(event: InputEvent) -> void:
+	if steering:
+		return
 	if event.is_action_pressed("viewpoint"):
-		first_person = not first_person
+		if not story:
+			first_person = not first_person
 		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventMouseMotion:
-		yaw = wrapf(yaw-event.screen_relative.x*SENSITIVITY,-PI,PI)
-		pitch = clampf(pitch-event.screen_relative.y*SENSITIVITY,-1.23,1.03)
+		if event.screen_relative.length_squared()>1.:
+			turn_id += 1
+		var rate: float = SENSITIVITY * ($Eye.fov/67.0 if story else 1.0)
+		yaw = wrapf(yaw-event.screen_relative.x*rate,-PI,PI)
+		pitch = clampf(pitch-event.screen_relative.y*rate,-1.48 if story else -1.23,1.15 if story else 1.03)
+	if story:
+		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			distance = minf(5.8, distance+0.35)
@@ -58,9 +70,23 @@ func reset(at: Vector3) -> void:
 	global_position = aim
 	$Eye.position = Vector3(0.58,0,arm)
 	key_rate = Vector2.ZERO
-	first_person = false
+	first_person = story
 	framing = 0.0
 	$Eye.basis = Basis.IDENTITY
+	if story:
+		set_sight(0.,-.106)
+
+func set_sight(heading: float, tilt: float) -> void:
+	yaw = heading
+	pitch = tilt
+	key_rate = Vector2.ZERO
+	arm = 0.
+	aim = get_parent().global_position+Vector3.UP*1.61
+	global_transform = Transform3D(Basis.from_euler(Vector3(pitch,yaw,0)),aim)
+	$Eye.transform = Transform3D.IDENTITY
+	$Eye.fov = lens
+	$Eye.near = .035
+	reset_physics_interpolation()
 
 # Read the approach and the ground under the trailing arm. Ignore drops,
 # ledges and vertical obstacles. The player's input angles stay independent.
@@ -96,14 +122,24 @@ func _descent(dt: float, at: Vector3, normal: Vector3, boom: float) -> float:
 
 func follow(dt: float, at: Vector3, speed: float, floor_normal: Vector3) -> void:
 	var direction := Input.get_vector("look_left","look_right","look_up","look_down")
+	if steering:
+		direction = Vector2.ZERO
+		key_rate = Vector2.ZERO
+	if not direction.is_zero_approx():
+		turn_id += 1
 	key_rate = key_rate.move_toward(direction,dt*5.5)
 	yaw = wrapf(yaw-key_rate.x*1.81*dt,-PI,PI)
-	pitch = clampf(pitch-key_rate.y*1.04*dt,-1.23,1.03)
-	var focus := at+Vector3.UP*(1.61 if first_person else 1.49)
+	pitch = clampf(pitch-key_rate.y*1.04*dt,-1.48 if story else -1.23,1.15 if story else 1.03)
+	var focus := at+Vector3.UP*(1.61 if first_person or story else 1.49)
 	aim = aim.lerp(focus,1.0-exp(-18.0*dt))
 	aim.x = focus.x
 	aim.z = focus.z
 	global_position = aim
+	if story:
+		# The eye is inside the capsule. Never run the trailing camera sweep here.
+		global_basis = Basis.from_euler(Vector3(pitch,yaw,0))
+		$Eye.fov = lerpf($Eye.fov,lens,1.-exp(-8.*dt))
+		return
 	var boom := distance+smoothstep(3.1,6.4,speed)*0.32
 	var tilt := _descent(dt,at,floor_normal,boom)
 	basis = Basis.from_euler(Vector3(maxf(-1.23,pitch-tilt),yaw,0))
@@ -115,7 +151,8 @@ func follow(dt: float, at: Vector3, speed: float, floor_normal: Vector3) -> void
 		requested = 1.0-smoothstep(.55,2.6,speed)
 	framing = lerpf(framing,requested,1.0-exp(-4.72*dt))
 	var inspection := global_basis.z*1.78+global_basis.x*shoulder*1.72+Vector3.UP*.45
-	var offset := lerpf(.58,2.33,smoothstep(.22,.99,pitch))
+	var visiting:bool=get_parent().story
+	var offset := lerpf(.39 if visiting else .58,2.33,smoothstep(.22,.99,pitch))
 	query.motion = (global_basis.z*boom+global_basis.x*offset).lerp(inspection,framing)
 	# Limit the sweep just above the water. A submerged third-person eye would
 	# otherwise see the underside of the refraction shader while looking up.
@@ -144,5 +181,5 @@ func follow(dt: float, at: Vector3, speed: float, floor_normal: Vector3) -> void
 		if absf(sight.y)<.97:
 			gaze = gaze.slerp(Basis.looking_at(sight),framing)
 	$Eye.global_basis = gaze
-	var field := 67.0 if first_person else 53.0
+	var field := 67.0 if first_person else (64. if visiting else 53.0)
 	$Eye.fov = lerpf($Eye.fov,field+smoothstep(3.4,6.4,speed)*4,1.0-exp(-5.0*dt))

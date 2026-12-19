@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
+#include "res://world/sky/memory.gdshaderinc"
 uniform vec3 walker;
 uniform float cutoff = 42.;
 uniform float flex = 1.;
@@ -12,8 +13,8 @@ void vertex() {
 	float fade = 1.-smoothstep(cutoff*.64,cutoff,dist);
 	vec3 axis = vec3(.92,0.,-.33);
 	float w = dot(p,axis);
-	float zone = sin(w*.39 - TIME*1.7 + sin(p.z*.48))*.5+.5;
-	float gust = (.34+zone*.66)*(.50 + .36*sin(w*1.85 - TIME*3.) + .17*sin(w*5.9 - TIME*4.7));
+	float zone = sin(w*.39 - field_time(TIME)*1.7 + sin(p.z*.48))*.5+.5;
+	float gust = (.34+zone*.66)*(.50 + .36*sin(w*1.85 - field_time(TIME)*3.) + .17*sin(w*5.9 - field_time(TIME)*4.7));
 	float weight = UV.y*UV.y;
 	vec3 to_blade = pt-walker;
 	float bend = (1.-smoothstep(.0,.78,length(to_blade.xz)))*(1.-smoothstep(.27,1.,abs(p.y-walker.y)));

@@ -76,7 +76,7 @@ func operate(phase: StringName, strength: float, dt: float) -> void:
 				state_changed.emit(ID,value)
 			if value >= 1. or value <= 0.:
 				turning = false
-		&"released":
+		&"released",&"canceled":
 			turning = false
 
 func _process(dt: float) -> void:

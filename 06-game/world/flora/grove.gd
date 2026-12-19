@@ -20,6 +20,10 @@ const AVENUE := [
 var _roots := PackedVector3Array()
 var _forms: Array[ArrayMesh] = []
 var _rng := RandomNumberGenerator.new()
+var green := ShaderMaterial.new()
+
+func set_season(phase: float) -> void:
+	green.set_shader_parameter("season",phase)
 
 func tree_positions() -> PackedVector3Array:
 	return _roots.duplicate()
@@ -31,7 +35,6 @@ func _ready() -> void:
 	bark.set_shader_parameter("bark", preload("res://world/flora/texture/metasequoia_bark_diff_1k.jpg"))
 	bark.set_shader_parameter("bark_normal", preload("res://world/flora/texture/metasequoia_bark_nor_gl_1k.jpg"))
 	bark.set_shader_parameter("bark_arm", preload("res://world/flora/texture/metasequoia_bark_arm_1k.jpg"))
-	var green := ShaderMaterial.new()
 	green.shader = SPRAYS
 	green.set_shader_parameter("sprays",preload("res://world/flora/texture/sprays.png"))
 	for variant in 9:
@@ -42,7 +45,7 @@ func _ready() -> void:
 	# Keep the forest seed independent from the four trees planted in stone wells.
 	for i in Land.WELLS.size():
 		var p: Vector2 = Land.WELLS[i]
-		_place(p.x,p.y,[6,3,5,6][i],[.59,.61,.72,.86][i])
+		_place(p.x,p.y,[6,3,5,6][i],[.824,.61,.72,.86][i])
 
 func _forest() -> void:
 	for i in 2600:
@@ -120,6 +123,17 @@ func _place(x: float, z: float, variant: int, size: float) -> void:
 	cylinder.radius = size * (.39 if variant in [5,6] else .56)
 	cylinder.height = 4.14*size+.56
 	trunk.shape = cylinder
+	trunk.set_meta(&"leader_mesh",variant)
+	trunk.set_meta(&"leader_basis",basis_tree)
 	trunk.position = root+Vector3.UP*(cylinder.height*.5-.51)
 	add_child(trunk)
 	_roots.append(root)
+
+func leader(stem:CollisionShape3D) -> PackedVector4Array:
+	var curve:PackedVector4Array=_forms[stem.get_meta(&"leader_mesh")].get_meta(&"leader")
+	var axes:Basis=stem.get_meta(&"leader_basis")
+	var points:=PackedVector4Array()
+	for sample in curve:
+		var at:=axes*Vector3(sample.x,sample.y,sample.z)
+		points.append(Vector4(at.x,at.y,at.z,sample.w*axes.x.length()))
+	return points
