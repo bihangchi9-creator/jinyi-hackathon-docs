@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>天衣 · 昨日之火 · 一针两世 | 定陵祾恩殿</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>昨日未烬 · 定陵祾恩殿失火疑案</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}body{background:#0a1219;margin:0;overflow:hidden;color:#fff5df;font:15px/1.6 "PingFang SC","Microsoft Yahei",sans-serif}canvas,#ui,#cover,#shade,#flow,#pause{position:fixed;inset:0;width:100%;height:100%}#ui,#fx,#shade{pointer-events:none}
 #ui{text-shadow:0 2px 6px #001019,0 1px 14px #001019}
@@ -99,11 +99,28 @@ small{color:#f1cf8f;font-size:12px;letter-spacing:.28em}#cover p{color:#f8e9d0;f
 @media(max-width:830px){.variant b{font-size:14px}.variant{font-size:11px;top:14%;padding:5px 7px}#pairtime{top:3%;font-size:12px}#strip #controls button{font-size:12px;padding:6px 8px}body:has(#twins:not([hidden])) #sound{display:none}}
 @media(max-width:650px){#pairtime{top:22%}.variant{letter-spacing:0}.variant b{font-size:12px}#strip p{font-size:12px}#strip #controls{gap:3px}}
 
+#route{display:block;pointer-events:auto;margin-top:10px;padding:7px 14px;font-size:14px;color:#a5ede7;border:1px solid #8ce3df93;background:#09262ae6}
+#route:hover{background:#124649}#hint,#bhint{color:#aeefe8;border-color:#86cfc9ad;background:#08282de0}
+#mission:has(#route:not([hidden])){background:linear-gradient(100deg,#041621ed,#0b1824a8 79%,transparent);max-width:47vw}
+#whisper{line-height:1.6;margin-top:3px;font-size:14px}
+#hintbox *{touch-action:pan-y}
+#hintbox article{margin:2vh 0;max-height:94vh;overflow-y:auto}
+#hintbox p{margin:9px 0 16px;color:#d9e5df;line-height:1.85}
+#specific{border-top:1px solid #d7bd8d59;margin-top:20px;padding-top:15px;color:#efc987;font-size:14px}
+#specific p{margin:6px 0 10px;color:#f6dba7}
+#specific button{padding:6px 10px}
+.lesson{display:block;margin:14px 0;padding:12px 15px;border-left:2px solid #8cded6;background:#97eada0c;line-height:1.85;color:#b6f1ed}
+#strip #why{font-size:15px}
+#strip #timebar{height:27px}
+@media(max-width:900px){#whisper,#route{font-size:12px}#route{padding:5px 8px}#mission{max-width:45vw}#strip #why{font-size:13px}}
+@media(max-width:650px){#dock:has(#book[hidden]){display:flex;top:2vh;bottom:auto}#dock #sound{display:none}#mission:has(#route:not([hidden])){max-width:72vw}#hintbox article{padding:15px}}
+#cover h1{font-size:clamp(48px,min(8.2vw,13vh),126px);letter-spacing:.115em;font-weight:650}
+#cover h1 b{vertical-align:baseline;font-size:1em;font-weight:inherit;padding:0;color:#e9af69;text-shadow:0 1px 26px #ae381f99}
 </style><body>
 <canvas id="world"></canvas><canvas id="fx"></canvas>
-<div id="ui" hidden><div id="mission"><small id="chapter"></small><div id="task"></div><div id="whisper"></div></div><div id="locs"></div><div id="words"></div><div id="action"></div><div id="meter"></div><div id="keys">WASD 行走　·　拖动环顾　·　E 调查　·　Tab 案卷　·　F 方位　·　Esc 暂停</div></div>
+<div id="ui" hidden><div id="mission"><small id="chapter"></small><div id="task"></div><div id="whisper"></div><button id="route" hidden onclick="route()"></button></div><div id="locs"></div><div id="words"></div><div id="action"></div><div id="meter"></div><div id="keys">WASD 行走　·　拖动环顾　·　E 调查　·　Tab 案卷　·　F 方位　·　Esc 暂停</div></div>
 <div id="twins" hidden><div id="seam"></div><div class="variant actual"><span id="original">当夜</span> <b id="baseline">原来的记忆</b></div><div class="variant whatif"><span id="altered">假如</span> <b id="changed"></b></div><div id="pairtime"></div></div><div id="shade"></div><div id="curtain"></div>
-<div id="cover"><div><small>昌平　／　定陵祾恩殿　　一针两世</small><h1>天衣<b>·</b>昨日之火</h1><p class="serif">有人说，是那名红衣女子点了火。<br>如果那一夜，她没有伸手呢？</p><div class="row"><button class="prime" id="new">入殿查案　→</button><button id="cont" hidden>续接案卷</button><button id="rules">玩法</button></div><footer>一针定格　／　两段时间并行　／　整局三次求助　　　虚构案件，非史实复原</footer></div></div>
+<div id="cover"><div><small>昌平　／　定陵祾恩殿　　失火疑案</small><h1>昨日未<b>烬</b></h1><p class="serif">你是定陵的守陵人。那一夜，祾恩殿起了大火。<br>有人说，点火的是一名红衣织女。<br>你却一次次回到那天清晨。你能查清火从何来吗？</p><div class="row"><button class="prime" id="new">入殿查案　→</button><button id="cont" hidden>续接案卷</button><button id="rules">玩法</button></div><footer>随时按 H 查看免费指引　／　另有三次解谜提示　　　虚构案件，非史实复原</footer></div></div>
 <div id="dock" class="dock"><button id="hint" hidden onclick="help()"></button><button id="sound">声音 开</button><button id="map" hidden>方位 F</button><button id="book" hidden></button><button id="menu">暂停</button></div>
 <div id="touch" class="row" hidden><button id="walk">前进</button><button id="press" class="prime">调查 E</button></div>
 <aside id="pinframe" hidden></aside><div id="hintbox" hidden></div><div id="strip" hidden></div>
@@ -828,7 +845,7 @@ function save(){try{localStorage.setItem(cacheKey,JSON.stringify(Dossier))}catch
 function saved(){try{let r=JSON.parse(localStorage.getItem(cacheKey));if(r&&r.n>0&&r.got?.length===6)return r}catch{}}
 const westOpen=()=>Dossier.verified[0]&&Dossier.verified[1],solved=()=>Dossier.verified.every(Boolean),count=()=>Dossier.pictures.length
 const phases=['先后','红衣','飞火']
-let sealing=false,heldAt=null,playing=false,alternate=false
+let beamStarted=false,sealing=false,heldAt=null,playing=false,alternate=false
 const comparing=()=>at('oil','trial')||at('gesture')&&heldAt!==null
 const replayTime=()=>curve(.46,4.62,age)
 const actTime=()=>at('trial')?replayTime():shotTime
@@ -897,13 +914,14 @@ function enter(s){
  if(s==='search'){futureMode=false;bridged=pinned=false;lift=0;seconds=45;charge=7
   }
  if(s==='identity'){face(loc(Dossier.steps&&Dossier.book?'self':Dossier.steps?'book':'steps'));bridged=false;say('案子已经查清。为什么，我还困在昨天？',4.3)}
- if(s==='opening'){say('「守陵的！快看，那红衣女子碰了帷幕！」',3);note(140,28,3,.47)}
+ if(s==='opening'){say('「守陵的！快看，那织女碰了帷幕！」',3);note(140,28,3,.47)}
  if(s==='fall'){spawn(pathX,-4.36,V(pathX,1.8,-6.6));seconds=45;charge=7;lift=0;pinned=false;say('门被撞开了。梁还横在路上。',2.7);knock()}
  if(s==='beam'){
+ beamStarted=false
  face(V(pathX,1.32,-6.55))
  if(Dossier.wedge){pinned=true;tone(733);say('木楔咬住了门。织针可以单独提梁。',2.2)}
  }
- if(s==='west'&&!bridged){bridged=true;say('门顶住了。看看窗边，起火前五秒发生了什么？',2.9);face(loc('window'))}
+ if(s==='west'&&!bridged){bridged=true;say('这里可以慢慢查了。窗纸上和地上都有痕迹。',2.9);face(loc('window'))}
  if(s==='kill'){keys.clear();note(194,28,1.86,.64);jolt=.5}
  if(s==='restore'){futureMode=false;finalK=0;returning=false;fade=1;spawn(0,15.45,V(0,1.1,.4));say('两个人走了出去。我的脚印，停在梁下。',4.3)}
  if(s==='letgo'){chime();note(630,61,1.83,.27,.03,0,true)}
@@ -913,6 +931,7 @@ function enter(s){
   else{face(loc('guard'));say('风把围绳吹落了。趁人还没走近，系好它。',3.2)}}
  if(s==='end'){Dossier.modern=3;save();tone(784);finalPage()}
  updateUI()
+ if(at('identity','today'))caseBridge()
 }
 function newRun(load=false){
  closeAll();negative=null;insertAt=null;caseN=0;selected=[];parts=[0,0];bad="";sealing=false;Dossier=(load&&saved())||fresh();setupAudio();futureMode=false;fade=0;finalK=0;flash=0;reason='';textile(Dossier.got[3]?2:0,1);loomN=Dossier.got[3]?2:0
@@ -937,6 +956,7 @@ function actSite(k){
  if(k==='lamp'&&chapter()){let p=lookup(Dossier.proofs[0][0]);return page('已核实　／　供灯','灯碎之前',p?'<img style="width:100%" src="'+p.src+'">帷幕下先有了余烬，后来灯才碎裂。':'西帷已先起火。',[['离开',closeAll]])}
  if(k==='loom'){
  remember('gesture')
+ if(Dossier.got[3]&&!Dossier.verified[1])return inspect('gesture')
  return page('织架　／　两段记忆','残样旁有焦痕','衣样和西帷用的是同一段织边，连那三针补线都一样。若能补齐残样，也许能看清她当时做了什么。',[[ '回看帷幕',()=>{closeAll();inspect('gesture')}],[Dossier.got[3]?'看复原样':'看织物',()=>{closeAll();inspect('cloth')}],['离开',closeAll]])}
 
  if(k==='block'){
@@ -944,8 +964,8 @@ function actSite(k){
  return inspect('block')
  }
  if(k==='gate'){
- if(!westOpen())return page('西间　／　门闩卡死','只能等横梁撞开门','门闩卡住了。我得先弄清织女做了什么，才能回到梁坠下的那一刻。',[['查阅案卷',openBook],['离开',closeAll]])
- return page('西间　／　重入火场','横梁砸开了门，也封死了路',(Dossier.wedge?'木楔会自动定门。':'门和梁会一起倒流。Q 用织针定门。')+'按住 E 倒流，W 前进。过梁限时 45 秒，穿过后可以慢慢调查。',[['进入火场',()=>{closeAll();enter('fall')}],['再查一查',closeAll]])
+ if(!westOpen())return page('西间　／　门闩卡死','得等横梁撞开门','门闩卡住了。我得先弄清织女做了什么，才能回到梁坠下的那一刻。',[['查阅案卷',openBook],['离开',closeAll]])
+ return page('西间　／　重入火场','横梁砸开了门，也封死了路',(Dossier.wedge?'木楔会自动定门。':'梁落下后，先按一次 Q 把门定住。')+'等梁落稳，再一起按住 E 和 W，走到另一边再松手。<br>也可按住右下角的过梁按钮。开始操作后限时 45 秒，过梁后不限时。',[['进入火场',()=>{closeAll();enter('fall')}],['再查一查',closeAll]])
  }
 
  if(k==='steps'||k==='book'){
@@ -960,10 +980,11 @@ function actSite(k){
 function replay(t){closeAll();trial=t;enter('trial');reverseChime()}
 function openScene(){
  if(solved()){enter('identity');return}
- if(!chapter()){inspect('oil');return}
+ if(!chapter()){inspect('oil');caseBridge();return}
  enter('search')
  face(loc(westOpen()?'gate':'loom'))
- say(westOpen()?'织针还在。若能定住门，就能从梁下穿过。':'茶又洒了。那声「是她」，这次我听得很清楚。',3.7)
+ caseBridge()
+ say(westOpen()?'织针还在。若能定住门，就能从梁下穿过。':'织架上有一块烧损的衣样。',3.7)
 }
 function home(){closeAll();futureMode=false;fade=0;finalK=0;enter('title');$('cont').hidden=!saved()}
 
@@ -996,7 +1017,7 @@ function tick(dt){
  }
  if(at('opening')){
  if(age>2.85&&!sim){sim=1;knock();say('一声脆响。供案上的灯碎了。',2.35)}
- if(age>5.35){writeNote('初见　有人指认红衣女子。她伸手碰过帷幕，可那时地上已泛着红光。');die('主梁断裂　·　我死在了这一天')}
+ if(age>5.35){writeNote('初见　有人指认红衣女子。她伸手碰过帷幕，可那时地上已泛着红光。');die('主梁落下，我眼前一黑。')}
  }
  if(at('kill')){
  if(age>1.53&&!sim){sim=1;thunder();jolt=1}
@@ -1034,7 +1055,8 @@ function tick(dt){
  if(age>3.16)enter('beam')
  }
  if(at('beam')){
- seconds-=dt
+ if(grip)beamStarted=true
+ if(beamStarted)seconds-=dt
  if(seconds<=0){die('浓烟吞没了西间　·　案卷已保留');return}
  }
  if(at('beam')){
@@ -1217,8 +1239,8 @@ function page(tag,title,body,actions){
  actions.forEach(([t,f],i)=>btn($('options'),t,f,i===0?'prime':''))
 }
 function pauseMenu(){
- page('昨日之火　／　'+(at('title')?'操作说明':'记忆暂停'),'看见的，未必是起因',
- '第一问直接拖动时间轴定格。之后用 WASD 走动，拖动鼠标看四周，走近按 E，F 看方位。<br>留影按 Enter，Tab 翻案卷。修复织样后，Q 定住织女，拖动时间或按空格播放。两边共享时钟，只有右边的人会停下。时间轴上的金点是拍过的时刻。<br>第三问发现两个机位后，可按 R 同刻换位，验证时按 Q 关窗。过梁后计时停止。<br>操作说明和回梭辅助免费。H 只在主动领取解谜提示时扣次数。<br><small>定陵遗址、十二章与缂丝工艺为灵感，案件虚构。</small>',
+ page('昨日未烬　／　'+(at('title')?'操作说明':'记忆暂停'),'看见的，未必是起因',
+ '先跟随守陵人经历失火。醒来后，往左拖动时间轴回看当晚。之后用 WASD 走动，拖动鼠标看四周，走近按 E，F 看方位。<br>留影按 Enter，Tab 翻案卷。修复织样后，Q 定住织女，拖动时间或按空格播放。两边共享时钟，只有右边的人会停下。时间轴上的金点是拍过的时刻。<br>第三问发现两个机位后，可按 R 同刻换位，验证时按 Q 关窗。过梁后计时停止。<br>操作说明和回梭辅助免费。H 随时查看当前目标和操作。另有三次解谜提示，主动领取才扣次数。<br><small>定陵遗址、十二章与缂丝工艺为灵感，案件虚构。</small>',
  [['继续',closeAll],['回梭辅助 '+(assistant?'开':'关'),()=>{assistant=!assistant;pauseMenu()}],['画质 '+(quality===1?'自动':quality===.66?'流畅':'高清'),()=>{quality=quality===1?.66:quality===.66?.99:1;rendered=false;resize();pauseMenu()}],...(at('title')?[]:[['回标题 · 保留案卷',home]])])
 }
 function finalPage(){
@@ -1238,27 +1260,141 @@ let helpBack=''
 function hideHelp(){halt(helpBack)}
 function help(){
  if(modal==='help')return hideHelp()
- if(!['','book'].includes(modal)||!(free()||film()||at('beam')))return
+ if(!['','book'].includes(modal)||!(free()||film()||at('beam','tie','restore')))return
  helpBack=modal;halt('help');drawHints()
 }
-function drawHints(){
- let d=Dossier,i=at('identity','cuff')?3:futureMode?4:Math.min(2,chapter())
- let group=[
- ['左右两边共用同一个时钟。注意供案上和帷幕脚下的变化。','试着找一帧，一件事已经发生，另一件还没发生。','把滑块拖到正中。帷下已有余烬，供灯却完好。'],
- ['帷边的图案和架上残样的下摆能接起来。','青底上的三座山在重复。补好断纬，拿到织针。','在她伸手前定住她，继续播放。哪边的下摆先焦黑？'],
- ['西间里有一高一低两处痕迹。低处的焦片在窗边的地上。','把落在地上的亮点倒放到窗格另一侧。注意窗纸破损和帷幕着火之间还有一小段空隙。','取一张穿窗前的轨迹、一张窗焦而帷幕未燃的画面。干预必须早于穿窗。'],
- ['回到南门附近看看，门房里还留着一份记录。','看看脚印在哪里消失，然后转过身。','把右手袖口倒回针脚能够看清的时刻。'],
- ['记录台在石阶中央。','你亲手补过最后一梭。','护栏在右边。']
- ][i]
- let next=group.find(t=>!d.hints.includes(t)),box=$('hintbox')
- box.innerHTML='<article><small>求助　／　全局剩余 '+(3-d.hints.length)+' 次</small><h2>'+[...phases,'门槛','今日'][i]+'</h2><p>翻阅旧提示免费。重生与续玩保留剩余次数。</p>'+d.hints.map((t,j)=>'<p>0'+(j+1)+'　'+t+'</p>').join('')+'<div class="row" id="helpRow"></div></article>'
- if(next&&d.hints.length<3)btn($('helpRow'),'取一条提示　−1',()=>{d.hints.push(next);save();tone(560);el('hint','求助 H · '+(3-d.hints.length));el('bhint','求助 H · '+(3-d.hints.length));drawHints()},'prime').id='takeHint'
- btn($('helpRow'),'返回',hideHelp).id='backHint'
+
+// One objective at a time. Routing helps with orientation, never supplies a deduction.
+function nextSite(){
+ if(at('search'))return westOpen()?'gate':'loom'
+ if(at('west'))return !album(2).some(p=>p.k==='paper')?'window':!album(2).some(p=>p.k==='track')?'chip':'board'
+ if(at('identity'))return !Dossier.steps?'steps':!Dossier.book?'book':'self'
+ if(at('today'))return 'archive'
+ if(at('protect'))return 'guard'
+ return ''
 }
+const placeNames={loom:'织架',gate:'西间门口',window:'窗格',chip:'地上的焦片',board:'案卷',steps:'门槛的脚印',book:'门房值守簿',self:'门槛边的人影',archive:'记录台',guard:'护绳'}
+function route(){
+ let k=nextSite()
+ if(!k)return
+ if(k==='board'){openBook();return}
+ if(!nav&&bestSite()===k){actSite(k);return}
+ navigate(k)
+}
+function routeText(){
+ let k=nextSite(),b=$('route')
+ b.hidden=!k
+ if(!k)return
+ b.disabled=!!nav
+ el('route',nav?'正在走近 · WASD 可取消':k==='board'?'打开案卷，提交推理　Tab':bestSite()===k?'调查'+placeNames[k]+'　E':'带我去'+placeNames[k]+'　→')
+}
+function situation(){
+ if(at('identity','cuff'))return ['余案　·　门槛','火源查清了，我却又听见了昨天的雨声。三个人进殿，有几个人出来？']
+ if(at('restore'))return ['终章　·　松手','你已知道谁留在梁下。最后一次回溯，看看记忆中的祾恩殿。']
+ if(futureMode)return ['今日　·　定陵遗址','记忆能让大殿重现片刻。回到今天，留下记录，守住还在的东西。']
+ return [
+  ['第一问　·　先后','你是定陵的守陵人。昨夜大殿起火，众人指认织女。现在你回到了失火前，先查另一种可能，供灯摔碎引起了火吗？'],
+  ['第二问　·　织女','供灯已经排除。有人看见织女伸手碰过西帷。她碰了什么，做完这个动作又发生了什么？'],
+  ['第三问　·　飞火','织女拉起了帷幕，地上的余烬却早已出现。回到更早的西间，查清火星从哪边来。']
+ ][Math.min(2,chapter())]
+}
+function instruction(inBook=false){
+ let dest=nextSite()
+ if(inBook&&chapter()===2)return '每处选一张，金框表示已选。先看照片的时间，再填「最先受损」和「光点来路」。要换时刻，点照片上的「查看」再回到那一帧。'
+ if(dest==='board')return '两处都已拍到。按 Tab 打开案卷，选好两张照片，填写两项判断。'
+ if(dest)return ({
+  loom:Dossier.got[3]?'去织架，选「回看帷幕」，用织针验证织女的动作。':'去织架，看看她碰过的帷幕和架上的衣样。东架的断木是可选线索。',
+  gate:'去西间。门和梁会一起倒流，用织针把门留在原地。东架的木楔也能帮忙。',
+  window:'靠近窗格按 E。回放窗纸刚刚破损的瞬间，按「留影」保存。',
+  chip:'找窗边地上冒着细小火星的焦片。从那里观察火星，留下能说明来路的照片。',
+  steps:'检查门槛的三行脚印，沿鞋尖的方向看。',book:'去门房读值守簿，记住夹页里的补线。',self:'回到门槛，检查人影和自己袖口的针脚。',
+  archive:'走到石阶前的记录台，给补好的织样选择档案说明。',guard:'去右边的柱础旁，系好垂落的护绳。'
+ })[dest]
+ if(sealing)return '点时间轴上的金色刻度回到拍照那一秒。选好时刻，按 Q 关窗。关晚了可以重试。'
+ if(at('gesture')){
+  if(!Dossier.got[3])return '按空格看一遍，留意帷幕底边。点「检查织架残样」去找相同的纹样。'
+  if(heldAt===null)return '拖动时间轴，选她还没有碰到帷幕的那一刻，按 Q。左边照常播放，右边只有她停住。'
+  return heldAt>=.635?'这次落针晚了。按 Q 拔针，往左拖到她伸手前，再按一次 Q。':'等播放到最后，比较两边下摆的高度和颜色。点「用这一刻作证」判断她在做什么。'
+ }
+ if(at('cloth'))return Dossier.got[3]?'织针可以把一个人定在过去。点「带织针回西帷」试一试。':'把滑块往左拖，直到焦黑的地方消退。点「辨认残样」，看衣摆缺口两边重复的纹样。'
+ if(at('beam'))return pinned?'门已固定。一起按住 E 和 W，穿过梁再松手。也可以按住右下角的过梁按钮。':'先松开所有按键，再按 Q 固定门。随后一起按住 E 和 W，直到走过横梁。'
+ return ({
+  oil:'左边看桌上的灯，右边看帷幕脚下。把下方圆点从右往左拖，找到只有一边发生变化的画面，点「定格这一刻」。',
+  block:'这是可选调查。拖滑块旋转断木，看见异色痕迹时检查这一面。也可以直接离开。',
+  motif:'从三个章纹中选一个，补上衣摆缺口。比较两侧重复的轮廓。',thread:'按住 E 让梭尖向左走，看到金环变实就松开。开启辅助时，梭尖会自己停在环里。',
+  paper:'回放窗格，找到窗纸刚破、旁边帷幕还完好的时刻，点「留影」。',
+  track:'往左回溯，找出火星还没有穿过窗格的时刻，点「留影」。发现两处后按 R 可在同一秒换视角。',
+  cuff:'把滑块拖向左端，比较两只袖口的白线，再点「对照」。',restore:'按住 E 让梁瓦归位。等画面提示松开，再松手。',tie:'按住 E，护绳绷紧后松手。提前松开可以再来。'
+ })[state]||'按 H 返回现场，按 Esc 暂停。'
+}
+function caseBridge(){
+ const label=at('oil')?'oil':at('search')?(westOpen()?'gate':'loom'):at('identity')?'self':at('today')?'today':''
+ if(!label||Dossier.read?.includes(label))return
+ Dossier.read??=[];Dossier.read.push(label);save()
+ const [tag]=situation()
+ const [title,story,how,start]={
+  oil:['我怎么又回到了昨天？','又是那句话，又是那只摔碎的茶碗。昨夜梁从头顶砸下来，一睁眼，我又站在了殿里。<br>有人指认织女放火。可我也听见供灯摔碎的声音。','左右是同一秒的两个地方。左看供灯，右看帷幕下的余烬。往左拖动时间轴，找出哪件事先发生。','回看失火时的 16 秒'],
+  loom:['她伸手，是为了什么？','移走供灯，余烬依然出现。昨天又重来了一次，第一张照片还在我的案卷里。<br>织女说，她给西边的帷幕补过三针。','去织架比对衣样和帷幕的织边。可以自由走动，也可以点左上角的「带我去」。到达后按 E 调查。','去找织女留下的线索'],
+  gate:['火星从哪儿来？','如果织女没有拉起帷幕，下摆早就烧着了。她在阻止火势蔓延。<br>我想起火光亮起前，西间传来一声窗纸撕裂的轻响。','去西间，先通过倒下的横梁。随后在窗格和地面各留一张照片，推断火星的来路。','查一查西间'],
+  self:['火源查清了，为什么还是昨天？','我试过关上窗，记忆里的火星确实进不来了。可不管怎么重演，醒来时，茶碗还是会碎。','去门槛看脚印，再去门房查值守簿。那天，到底谁没走出大殿？','回到门槛'],
+  today:['这一次，天亮了','手松开时，大殿也随记忆消散。脚下是今天的定陵遗址。','把复原的织样交到记录台，看看遗址旁还有什么需要你照看。','走上石阶']
+ }[label]
+ page(tag,title,story+'<span class="lesson">'+how+'</span>',[[start,closeAll]])
+ $('options').firstChild.id='understand'
+}
+
+
+function drawHints(){
+ let d=Dossier,[tag,story]=situation(),inBook=helpBack==='book'
+ let example=at('oil')?'把时间轴拉到 8 秒附近，对比供灯是否完整、帷幕下有没有发亮的余烬。':
+ at('block')?'把木头转到 180°，检查背面的青釉。':
+ at('identity','cuff')?'看第三行脚印，再把袖口拉回到最左端。比对末针的方向，想一想自己是谁。':
+ at('restore')?'等最后一片瓦归位，按提示松手。':
+ futureMode?at('today')?'补过的山纹属于复原示意。':'绳子的进度条满了才松手。':
+ chapter()===1?d.got[3]?'定在第 5 秒附近，等回放结束。想一想，少了她的动作，哪一边反而焦黑了？':'回到织物烧损之前，观察织边重复的三座山峰。选山纹，按住 E 等金环闭合。':
+ at('beam','search')?'按 Q 后再同时按 E 和 W。也可先去东架找断木的背面，得到能自动定门的木楔。':
+ sealing?'关窗必须比穿窗早。试试回到 1 秒附近，再按 Q。':
+ '先拍地面视角约 1 秒，再拍窗格约 2.6 秒。沿光点的正放方向看，它先经过窗纸还是内帷？'
+ const box=$('hintbox'),remaining=3-d.hints.length
+ box.innerHTML='<article><small>'+tag+'　／　免费指引</small><h2>我现在该做什么？</h2><p>'+story+'</p><div class="lesson">'+instruction(inBook)+'</div><div class="row" id="helpRow"></div><div id="specific"><strong>解谜提示　剩余 '+remaining+' / 3</strong><p>仅领取新提示会扣次数。查看指引和已领提示不限次。</p></div></article>'
+ const actions=$('helpRow'),specific=$('specific')
+ btn(actions,'返回继续　H',hideHelp,'prime').id='backHint'
+ if(free()&&!inBook&&nextSite()!=='board')btn(actions,'带我去'+placeNames[nextSite()],()=>{hideHelp();navigate(nextSite())}).id='guideWalk'
+ if(remaining&&!d.hints.includes(example)){
+  btn(specific,'查看本步解谜提示　−1',()=>{if(d.hints.length>=3||d.hints.includes(example))return;d.hints.push(example);save();drawHints()},'').id='takeHint'
+ }
+ for(let t of [...d.hints].reverse()){
+  let note=document.createElement('p');note.textContent=(t===example?'本步　':'已领　')+t;specific.append(note)
+ }
+}
+function guideTime(){
+ let pick=$('capture')
+ if(!pick||!$('timebar')||sealing)return
+ let f=shotTime
+ let status=at('oil')?(f<.244?'两边还没动静。往右拖，让时间往前走。':f>=.715?'把圆点往左拖，找出只有一边发生变化的时刻。':'先停在这里。左边的灯还在吗？右边的帷幕底下有什么？'):
+ at('cloth')?(f<=.32?'能看清衣摆了。点「辨认残样」，补上中间的缺口。':'把圆点向左拖，让衣摆上的焦痕退去。'):
+ at('cuff')?(f<.35?'比较两只袖口最后一针的方向，再点「对照」。':'往左拖，直到两只袖口的针脚都能看清。'):
+ at('track')?(f<.42?'留意光点和窗纸的位置。按「留影」保存来路。':'往左拖，沿光点的轨迹找它穿窗前的位置。'):
+ at('paper')?(f<.42?'窗纸还完好，向右拖一点。':f>=.68?'时间太晚了。往左拖到窗纸刚破的瞬间。':'这里能看清第一处破损。点「留影」保存。'):''
+ if(status)el('why',status)
+ if(at('gesture')&&heldAt!==null&&f>=.83)el('why',heldAt>=.635?'她已经抬手了。按 Q 拔针，往左拖到动作前，再按 Q。':'比较左右两边的下摆。看出差别后，点「用这一刻作证」。')
+}
+function captureWest(){
+ if(at('paper')&&(shotTime<.42||shotTime>=.68)||at('track')&&shotTime>=.42){
+  tone(155);guideTime();el('why','先别拍。'+$('why').textContent);return
+ }
+ recordFrame()
+ const done=propose(2).length===2
+ el('why',done?'两张照片都已存好。点「案卷」，填写你的判断。':at('paper')?'窗格已拍好。点「离开」去找地上的焦片。':'来路已拍好。点「离开」去查看窗格。')
+ if(!done&&hasLens(lensPair[state]))el('why','已拍好。按 R 换到另一处，继续拖动时间轴找第二张。')
+ if(!done){$('exitShot').className='prime';$('capture').className=''}
+}
+
+
 const questions=[
  ['瓷响与火光','在同一帧里看清供灯和西帷。','移去供灯，西帷脚下仍有余烬。'],
  ['她碰了帷幕，后来呢？','在织架上找到她补过的纹样，再回到西帷验证她做了什么。','她拉起帷幕，下摆离开了余烬。'],
- ['第一颗火星从哪里来？','在两个位置各留一张，证明光点穿过前的位置和穿过后最先受损的地方。','在火星到达前关上挡板，窗内没有起火。']
+ ['第一颗火星从哪里来？','拍下火星穿窗前的位置和窗纸破损的瞬间。用这两张照片推断来路。','在火星到达前关上挡板，窗内没有起火。']
 ]
 const claims=[null,
  null,
@@ -1287,7 +1423,7 @@ function openBook(){
 function drawBook(){
  let d=Dossier,c=$('cards'),l=$('links'),r=$('reason'),i=caseN,q=questions[i],done=d.verified[i],pick=done?d.proofs[i]:selected
  el('volume','昨日 · 第 '+d.n+' 次　 ／　 已核实 '+chapter()+' 问')
- el('bhint','求助 H · '+(3-d.hints.length))
+ el('bhint','怎么做 H')
  c.replaceChildren();l.replaceChildren();r.replaceChildren()
  phases.forEach((x,j)=>{let lock=j>chapter(),b=btn(l,'0'+(j+1)+'　'+(lock?'未解锁':x)+(d.verified[j]?'　✓':''),()=>{caseN=j;drawBook()},i===j?'prime':'');b.disabled=lock;b.dataset.case=j})
  r.innerHTML='<strong>'+q[0]+'</strong><p>'+(done?q[2]:q[1])+'</p>'
@@ -1344,7 +1480,8 @@ function submitProof(){
  if(by('track').f>=.42)return deny('地面留影太晚，看不出来路。点地面照片的「查看」，回到这一帧往前找。')
  if(by('paper').f<.42||by('paper').f>=.68)return deny(by('paper').f<.42?'这一刻窗纸还完好。回到窗格照片，找出第一处破损。':'窗格留影太晚了。往前拖到只出现一处破损的时刻。')
  if(parts.includes(0))return deny('两项推断都要填。')
- if(parts.some((v,k)=>v!==claims[i][2][k]))return deny('两项推断与留影有矛盾。注意倒放与正放的方向相反。')
+ if(parts[0]!==1)return deny('第一项还要看看窗格照片，哪一处已经破损了？')
+ if(parts[1]!==2)return deny('第二项再想想。按时间从小到大看照片，光点是往哪里走的？')
  Dossier.proofs[i]=selected.slice();save()
 
  page('复验　／　西间','只改变一个条件','回到西间的五秒里。窗格左边有一扇木挡板。试试移走内帷，或选一刻合上挡板。哪一种能让火星进不了屋？',[['移走内帷',()=>{negative=null;replay('bare')}],['选择关窗时机',beginSeal],['回案卷',openBook]])
@@ -1357,14 +1494,14 @@ function settleOil(){
  tone(152);el('why',shotTime>=.715?'太迟了，两边都已发生变化。把时间往左拖。':'太早了，两件事都还看不出来。往右看一看。');return
  }
  let p=recordFrame()
- page('第一问　／　定格 '+stamp(p),'哪件事先发生？','<img class="still" src="'+p.src+'">只凭这一帧，能确定什么？',[
+ page('第一问　／　定格 '+stamp(p),'哪件事先发生？','<img class="still" src="'+p.src+'">看左边的供灯和右边帷幕下的地面。哪一件事先发生？',[
  ['供灯先碎',()=>{closeAll();el('why','如果灯已经碎了，你能在画面里找到它的碎片吗？');tone(142)}],
  ['帷下已有余烬',()=>{Dossier.proofs[0]=[p.id];save();negative=null;replay('remove')}],['再看一眼',closeAll]])
 }
 
 
 const descriptors={
- oil:['灯碎和余烬，哪个在先？','向左拖动时间轴，找出只有一件事发生的瞬间。','失火前','灯碎后'],
+ oil:['供灯先碎，还是地上先有火星？','向左拖动时间轴，找出只有一件事发生的瞬间。','失火前','灯碎后'],
  block:['东架 · 木料','转动木料，寻找撞击痕迹。','0°','360°'],
  paper:['西间 · 窗格','拖动时间，找出最早受损的地方，按留影保存。','起','终'],
  track:['西间 · 地面','沿轨迹往前找，留下一张能说明来路的照片。','起','终'],
@@ -1418,6 +1555,7 @@ function tickLabel(){
  el('playScene',playing?'暂停回放':'播放　空格')
  if(heldAt!==null)el('why',heldAt>=.97?'已到回放末尾。按 Q 拔针，往左拖，再落针。':shotTime<=heldAt?'青色刻度是落针时刻。向右拖动或播放。':'右侧的她停在 '+(heldAt*16).toFixed(1)+' 秒。对照织边和焦痕，选一刻作证。')
  }
+ guideTime()
  el('moment',at('block')?'转角　'+Math.round(shotTime*360)+'°':at('cuff','cloth')?'回溯　'+Math.round(100*(1-shotTime))+'%':'事发　＋'+(shotTime*span(state)).toFixed(2)+' 秒')
 }
 function recordFrame(){
@@ -1457,13 +1595,14 @@ function snapshot(){
  if(at('oil'))return settleOil()
  if(sealing){insertAt=shotTime;sealing=false;replay(insertAt<.42?'cover':'late');return}
 
+ if(at('track','paper'))return captureWest()
  if(at('cloth')){
  if(Dossier.got[3])return recordFrame()
  if(shotTime<=.32)return motifs()
  el('why','焦痕盖住了织边。往左拖，回到烧损之前。');return
  }
  if(at('cuff')){
- if(shotTime>=.35){el('why','看不清绣线。');return}
+ if(shotTime>=.35){el('why','向左拖到针脚清楚，再对照两只袖口。');return}
  return page('案外　／　第三行脚印','谁没走出这座殿？','你记得值守簿里夹着的袖口吗？',[['工匠',()=>{closeAll();el('why','他的脚印已经过了门。')}],['我自己',()=>{closeAll();Dossier.truth=true;save();enter('truth');chime()}],['织女',()=>{closeAll();el('why','她的足迹在石阶外。')}]])
  }
  recordFrame()
@@ -1490,8 +1629,8 @@ function weaving(){
 
 
 function updateUI(){
- let both=free()
- $('dock').hidden=at('end');$('hint').hidden=!(both||film()||at('beam'));el('hint','求助 H · '+(3-Dossier.hints.length))
+ let both=free();$('route').hidden=!both
+ $('dock').hidden=at('end');$('hint').hidden=!(both||film()||at('beam','tie','restore'));el('hint','怎么做 H')
  $('book').hidden=$('map').hidden=!both
  $('menu').hidden=at('title')
  $('keys').hidden=!both
@@ -1506,13 +1645,13 @@ function updateUI(){
  }
 }
 function objectives(){
- if(at('search'))return westOpen()?['叁　·　火从何来？',Dossier.wedge?'木楔已备　／　西间可进入':'织针已得　／　西间可进入']:['贰　·　红衣女子做了什么？',progress(1)]
- if(at('west'))return ['叁　·　火从何来？',progress(2)+'　·　调查不限时']
+ if(at('search'))return westOpen()?['叁　·　火从何来？',Dossier.wedge?'带上木楔，前往西间':'进西间追查火星。东架可找门楔。']:['贰　·　织女做了什么？',Dossier.got[3]?'用织针定住她，比较两种结果':'去织架比对衣样和帷幕的花纹']
+ if(at('west'))return ['叁　·　火从何来？',nextSite()==='board'?'照片已齐，填写两项判断':progress(2)+'　·　窗格和地面各拍一张']
  if(at('tie'))return ['把护绳系好','今日　／　等待绳子绷紧再松手']
  if(at('block'))return ['东架　·　断木','转动查看']
  if(at('oil'))return [descriptors.oil[0],'壹　／　拖动回溯　·　Enter 定格']
  if(sealing)return ['何时关窗？','每次重演可关窗一次　·　失败可重试']
- if(film())return [descriptors[state]?.[0]||'十二章 · 织样',at('thread')?'补上最后一梭':at('motif')?'辨认残样':at('gesture','cloth')?progress(1):at('paper','track')?progress(2):'拖动时间轴']
+ if(film())return [descriptors[state]?.[0]||'十二章 · 织样',at('thread')?'补上最后一梭':at('motif')?'辨认残样':at('gesture','cloth')?(Dossier.got[3]?'织针已取得，回看她的动作':'比对衣摆和帷幕的纹样'):at('paper','track')?progress(2):'拖动时间轴']
  if(at('identity'))return ['谁还留在殿里？',Dossier.book&&Dossier.steps?'门槛旁有一个熟悉的身影。':'门槛与门房　 '+(+Dossier.book + +Dossier.steps)+' / 2']
 
  if(at('beam'))return ['穿过坠梁',Dossier.wedge?'木楔已卡住门':pinned?'织针已定门，梁可以单独倒流。':'门与梁共享同一段时间。']
@@ -1526,13 +1665,13 @@ function showTags(){
 function message(){
  if(nav)return '正在走近　·　WASD 取消'
  if(clock<until)return tip
- if(at('beam'))return pinned?(lift>.65?'保持按住　·　向前穿过！':'同时按住 E 和 W　·　回溯并前进'):'Q 定住门　／　E 回溯'
+ if(at('beam'))return pinned?(lift>.65?'别松手，按住 W 继续往前走！':'第二步　同时按住 E 和 W，过梁后再松手'):'第一步　先按 Q 定住门'
  if(at('tie'))return bindRope()
  if(at('restore'))return finalK===1?'松开，让时间继续':grip?'保持按住，直到最后一片瓦归位':'按住 E 或鼠标左键　·　让大殿回来'
  if(free()){
  let b=bestSite()
- if(b)return 'E　'+siteName(b)
- return at('search','west')&&propose(chapter()).length===req(chapter())?'按 Tab 翻案卷　·　提出解释':'WASD 走动　 ·　拖动环顾　 ·　走近按 E'
+ if(b)return 'E　调查'+siteName(b)
+ return at('west')&&propose(2).length===2?'按 Tab 翻案卷　·　提出解释':'WASD 走动　 ·　拖动环顾　 ·　走近按 E'
 
  }
  return ''
@@ -1554,12 +1693,12 @@ function hud(){
  $('mission').hidden=comparing()||!title||at('restore')&&grip!==null
  el('chapter',futureMode?'昌平　／　今日':at('restore')?'终章　／　昨日':at('identity','cuff')?'案外　／　守陵人':'昨日 · 第 '+Dossier.n+' 次　　／　'+(at('west','beam')?'火场':'定陵'))
  el('task',title);el('whisper',desc)
- if(free()){showTags();el('book','案卷　Tab');$('book').className=chapter()<3&&propose(chapter()).length===req(chapter())?'prime':''}
+ if(free()){routeText();showTags();el('book','案卷　Tab');$('book').className=chapter()<3&&propose(chapter()).length===req(chapter())?'prime':''}
  let s=message(),t=clock<lineEnd?line:''
  $('words').style.top=at('wake')?'72%':at('trial')?'80%':'65%'
  for(let [id,v] of [['words',t],['action',s]]){let h=v?'<span>'+v+'</span>':'';if($(id).innerHTML!==h)$(id).innerHTML=h}
  if(at('beam')){
- $('meter').innerHTML='距坍塌　<b>'+Math.ceil(seconds)+'</b> 秒<div><i style="width:'+seconds*100/45+'%"></i></div>'+(at('beam')?'回溯余量　'+charge.toFixed(1)+' s':'')
+ $('meter').innerHTML=!beamStarted?'准备好再动手　·　尚未计时':'距坍塌　<b>'+Math.ceil(seconds)+'</b> 秒<div><i style="width:'+seconds*100/45+'%"></i></div>'+(at('beam')?'回溯余量　'+charge.toFixed(1)+' s':'')
  }else $('meter').innerHTML=''
  let g=fx
  if(free()){
@@ -1605,7 +1744,7 @@ function showTwins(){
  let live=at('gesture'),e=actTime(),oil=trial==='remove'&&!live
  el('original',at('oil')?'同刻':'当夜');el('altered',at('oil')?'同刻':'假如')
  if(at('oil')){
-  el('baseline','供案');el('changed','西帷');el('pairtime','灯碎和余烬，哪个在先？');return
+  el('baseline','供案');el('changed','西帷');el('pairtime','供灯先碎，还是地上先有火星？');return
  }
  el('baseline',live?'她照常行动':oil?'未撤供灯':'未作干预')
  el('changed',live?'她停在 '+(16*heldAt).toFixed(1)+' 秒':oil?'提前撤灯':trial==='bare'?'移走内帷':(e<insertAt?'尚未关窗':'挡板已合'))
@@ -1625,7 +1764,7 @@ function weaveControls(){
   btn(c,locked?'拔针重试 Q':'定住她 Q',pinWoman,'needle').id='fixWoman'
   if(locked)btn(c,'用这一刻作证 ↵',judgeWoman,'prime').id='capture'
   else btn(c,'看复原样',()=>{negative=null;inspect('cloth')}).id='other'
-  el('why',locked?'只定住了右边的她。往右拖，比较同一时刻的两片帷幕。':'如果她没有伸手呢？拖到你选的时刻，按 Q 定住她。')
+  el('why',locked?'只定住了右边的她。往右拖，比较同一时刻的两片帷幕。':'在她抬手前按 Q。左边照常播放，右边只有她会停下。')
  }
  btn(c,'播放',playMemory).id='playScene'
  tickLabel()
@@ -1647,7 +1786,7 @@ function judgeWoman(){
  playing=false;tickLabel()
  if(heldAt===null)return
  if(heldAt>=.635){
-  el('why','落针时，这个动作已经发生。拔针，选一个更早的瞬间。');tone(164);return
+  el('why','落针时，她已抬手。按 Q 拔针，往左拖，再按 Q。');tone(164);return
  }
  if(shotTime<.83){
   el('why','还看不出两边的差别。继续向右拖或按播放。');tone(202);return
@@ -1656,7 +1795,7 @@ function judgeWoman(){
  negative=null
  function back(text){closeAll();el('why',text);Dossier.misses++;tone(144)}
  page('织针复验　／　同一秒，两种结果','如果她没有伸手……',
- '<img class="still" src="'+proof.src+'">左边是当夜。右边，她停在第 '+(heldAt*16).toFixed(2)+' 秒。哪种解释符合你看到的差异？',[
+ '<img class="still" src="'+proof.src+'">左边是当夜实况。右边，她停在第 '+(heldAt*16).toFixed(2)+' 秒。哪种解释符合你看到的差异？',[
  ['她点着了帷幕',()=>back('如果是她点火，定住她以后，哪边的织物应该完好？')],
  ['她让布离开余烬',()=>{
   Dossier.compared=heldAt;Dossier.proofs[1]=[album(1).find(p=>p.k==='cloth').id,proof.id]
