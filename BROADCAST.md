@@ -1,6 +1,6 @@
 ---
 event_date: "2026-12-18"
-recorded_at: "2026-12-18 18:01:55"
+recorded_at: "2026-12-18 22:57:15"
 domain: "work"
 type: "component"
 client: "codex"
@@ -15,6 +15,32 @@ superseded_by: null
 **[先看 develop 的实时公告](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/BROADCAST.md)** · [决定原文](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/blob/develop/DECISIONS.md) · [接收方法](START.md) · [未合并 PR](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pulls)
 
 航驰维护，最新在上。按编号逐条查漏，先看有没有替代或撤回。只在自己的进度里回执，别在本页接龙。
+
+## D-003 · 紧急 · 全员切回 Godot 4.7.2 Standard
+
+**航驰于 12 月 18 日晚现场确认，立即执行。** D-002 的 UE5 选型和配套导入规则停用。V5 故事、第一人称、分工、源模型和采风资料保留。V6 仍供联调。无需等安装，也无需回退已有文件。
+
+[四人接续口令](02-docs/hangchi/godot/PROMPTS.md) · [项目总览](PROJECT_STATUS.md) · [工程入口](02-docs/CONTRACT.md) · [舒然米制清单](02-docs/hangchi/godot/assets.csv) · [决定原文](DECISIONS.md)
+
+| 人员 | 立即接续 |
+|---|---|
+| 航驰 | 从 [#6](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/6) 对应的 feature/world 最新工作继续，已有 #4。负责第一人称、输入、门槛、D 看 A 的视线和当轮清单 |
+| 舒然 | 复用源件，先试 A01–05 和 D04。米制 GLB，金影交遮罩。门洞与钩距可调 |
+| 雪玉 | GDScript 与独立场景。先试近身撤影、举腕同步、合手、摇铃垫纸。与航驰排除空格跳跃冲突 |
+| 李敏 | 复用现有音频和证据，先交裂铃、木楔和垫纸声及静音替代 |
+
+本条合入前，develop 可能仍停在 D-001。现场直接读 [#5](https://github.com/bihangchi9-creator/jinyi-hackathon-docs/pull/5) 的公告，保留各自分支和暂存区。请主写者按实际情况回执 D-003。未见回执不推断已读。#7 只留作资料参考，不整支合入。
+
+## D-002 · 历史记录 · 引擎条款已由 D-003 替代
+
+航驰于 12 月 18 日现场确认方向。[读项目总览](PROJECT_STATUS.md) · [决定与边界](DECISIONS.md)。交接期间可按现场决定做独立工作，公告合入 develop 后按 D-001 核对回执。合入前，只有读取本次文档分支或 PR 才能看到本条。
+
+- **航驰**　先把门外 D 到门内 A 的视线走通。世界 Agent 盘点现有资产，发给舒然当轮清单和验收画面。
+- **舒然**　可先做右腕、护腕、裂铃、两种手影和门洞的可调粗模。初版 24 项供盘点。双钩间距等联调后再固定。
+- **雪玉**　对照 V5 与 V6，跟航驰试撤影、同步、合手和垫纸。具体按键及结算条件尚未锁定。
+- **李敏**　准备裂铃、木槌及纸声，核对地点、身份、织造依据和公开授权，区分取材与虚构。
+
+四人角色分支不变。本次只更新文档，不更改代码目录权限。各人按实际进度回执，缺回执记待核对。
 
 ## D-001 · 🔴 全员接入变更同步
 
