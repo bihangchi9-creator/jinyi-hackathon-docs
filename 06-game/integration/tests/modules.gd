@@ -1,0 +1,73 @@
+extends "res://integration/tests/safety.gd"
+## Packed scenes exercise the real mount, callbacks and proximity checks.
+var successes := 0
+var starts := 0
+var steps := 0
+
+func _start() -> void:
+	var probe := preload("res://integration/tests/module_probe.gd").new()
+	probe.name = "Fixture"
+	var packed := PackedScene.new()
+	expect(packed.pack(probe)==OK,"pack fixture")
+	probe.free()
+	game = load("res://Main.tscn").instantiate()
+	game.trial_scene = packed
+	game.audio_scene = packed
+	game.detail_scene = packed
+	game.resolved.connect(func(_id,ok): successes+=int(ok))
+	game.state_changed.connect(func(_id,_value): starts+=1)
+	game.footstep.connect(func(_at,_surface,_speed,_landed): steps+=1)
+	screen.add_child(game)
+	player = game.get_node("Player")
+	orbit = player.get_node("Orbit")
+	eye = screen.get_camera_3d()
+	var contact: Node = game.get_node("Contact")
+	var trial: Node3D = game.trial
+	expect(game.memory==null and game.prop==null,"fallback must be exclusive")
+	expect(game.get_node("World/LandmarkSlot/DoorMarks/A")!=null and orbit.first_person,"metric spawn")
+	var modules: Node = game.get_node("Modules")
+	expect(modules.get_child_count()==3,"three mounts")
+	for mod in modules.get_children():
+		expect(mod.player==player and mod.area==game.get_node("World/PlayArea"),"bind_world")
+	game.register_interactable(trial)
+	game.register_interactable(trial)
+	await frames(56)
+	expect(contact.targets.size()==1 and contact.focus==trial and trial.lit,"registered once")
+	key(KEY_E,true)
+	await frames(12)
+	expect(starts==1 and trial.calls.count(&"held")>6,"pressed and held")
+	await menu(KEY_ESCAPE)
+	key(KEY_E,false)
+	await frames(6)
+	expect(trial.calls[-1]==&"canceled" and trial.interrupted==1 and successes==0,"pause cancels")
+	await menu(KEY_ESCAPE)
+	await frames(18)
+	key(KEY_E,true)
+	await frames(18)
+	key(KEY_E,false)
+	await frames(8)
+	expect(successes==1 and trial.calls.count(&"released")==1,"single release")
+	key(KEY_E,true)
+	await frames(6)
+	await look(player.position+Vector3(3,1.5,0))
+	key(KEY_E,false)
+	await frames(12)
+	expect(trial.calls[-1]==&"canceled" and not trial.lit and successes==1,"turn breaks hold")
+	await look(trial.global_position)
+	key(KEY_E,true)
+	key(KEY_S,true)
+	await frames(60)
+	key(KEY_S,false)
+	key(KEY_E,false)
+	await frames(9)
+	expect(successes==1 and steps>0 and trial.calls.count(&"canceled")==3,"leaving cancels")
+	key(KEY_E,true)
+	await frames(8)
+	key(KEY_E,false)
+	await frames(8)
+	expect(starts==4 and successes==1,"cannot operate remotely")
+	trial.queue_free()
+	await frames(4)
+	expect(contact.targets.is_empty(),"unmount")
+	print("MODULES / ",starts," presses / ",successes," release / ",steps," steps / failures ",failures)
+	quit(1 if failures else 0)

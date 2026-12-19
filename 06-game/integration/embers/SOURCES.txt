@@ -1,0 +1,122 @@
+余烬    |    锦衣黑客松 · 文脉新生
+
+主工程、场景与玩家  航驰      故事与原型  雪玉
+人物与手部模型  舒然          团队声音与细节分工  李敏
+
+以崇祯十七年昌平兵火为历史背景。祾恩殿后来重建，又遭损毁。
+人物、循环、具体火因、织房与行动路线均为虚构。织样及展台为创作示意。
+四件衣样依据展陈创作，衣架、木牌、染具和织房陈设为本作设计。除片尾指定的现场照片外，服饰采风和对照图未随游戏分发。
+
+史实与工艺查考
+北京市文物局收录研究，第 96 页
+https://wwj.beijing.gov.cn/bjww/fileDir/resource/cms/article/362762/515616/2018052316154451238.pdf#page=96
+故宫博物院《祾恩殿》（祭祀用途。光照及室内陈设为艺术设计）
+https://www.dpm.org.cn/lemmas/241230.html
+故宫博物院《定陵》
+https://www.dpm.org.cn/court/system/236405.html
+首都博物馆《回望大明——走近万历朝》
+https://www.museum.bj.cn/zlxx/content/2011-08/11/content_31600.htm
+故宫博物院藏刊，缂丝织造与章纹
+https://www.dpm.org.cn/Uploads/pdf/1564/T00022_00.pdf
+https://img.dpm.org.cn/Uploads/File/2023/03/21/u641912908beeb.pdf#page=5
+
+本地制作版
+团队《归安·日月同辉》的日月与织金图样经项目方指定复用。四套衣样的裁片、火章、
+缂丝交互、材质和光照在本作中重新制作。日月与龙纹有 ImageGen 辅助。
+片头、甲申兵火与守陵人折返由游戏内场景实时演出，远景行军为艺术想象。
+封面根据游戏实景由 Antigravity 中的 Gemini 4 Neon 辅助制作。织房原画由 Nano Banana 生成，游戏实时绘制窗外景物。
+片名字标取自志莽行书 Zhi Mang Xing，独立排版。集章册、绣章与两幅舆图以 ImageGen 生成。火章沿用织机原纹。
+山径、拾章位置和舆图为游览设计，图上建筑与地形不作历史复原依据。
+舒然新制的守陵人全身与门内回忆沿用 V2.1 动作，近景手部沿用 v1.1。
+龙首木架、莲花供灯与木织机由舒然提供，保留原纹理，另制降面网格、碎片和可动卷轴。
+工匠和织女采用舒然交付的人物资源，原模型标记 Beijing VAST / Tripo AIGC。
+提水人使用舒然工匠模型的独立实例，另配服色、动作与提桶。两人共用校正后的手掌与腰袋蒙皮。
+五次清晨、遗址旁白和新增对白由 Qwen3-TTS-12Hz-1.7B-VoiceDesign 合成，未使用真人声纹。
+团队资产限项目内使用，未授予单独再分发许可。
+Godot 4.7.2 及第三方许可见 Godot-License.txt 与 Godot-Copyright.txt。
+Zhi Mang Xing（https://github.com/google/fonts/tree/main/ofl/zhimangxing）、Adobe 思源黑体、思源宋体的 SIL OFL 1.1 许可随附于 Fonts。
+
+
+新增奉案、神位造型、器物组合、案围与香烟为艺术设计，并非定陵原陈设考证。
+供案与木桶使用下列 Poly Haven 开放模型，调整了比例、器形、材质和接触位置。
+许可 CC0 1.0　https://polyhaven.com/license
+Amal Kumar　https://polyhaven.com/a/food_pears_asian_01
+Jan Martens　https://polyhaven.com/a/carved_wooden_plate
+Rico Cilliers　https://polyhaven.com/a/brass_vase_03
+James Ray Cock　https://polyhaven.com/a/wooden_bucket_01
+
+
+配乐及录音
+古琴演奏　Charlie Huang，2006 年录于伯明翰。依各录音提供的 CC BY 2.5 选项使用。
+片段经剪辑、均衡、淡入淡出和响度调整。本作采用现代演奏，未据此复原明代祭祀音乐。
+https://creativecommons.org/licenses/by/2.5/
+《平沙落雁》　《蕉庵琴谱》（1868）　封面、最后的清晨和片尾
+https://commons.wikimedia.org/wiki/File:Pingsha_Luoyan.ogg
+《流水》　《天闻阁琴谱》（1876）　兵火与回望
+https://commons.wikimedia.org/wiki/File:Liu_Shui.ogg
+《酒狂》　《神奇秘谱》（1425）　山林游览
+https://commons.wikimedia.org/wiki/File:Jiu_Kuang.ogg
+
+拟音及环境录音
+按游戏里的动作截取、变速、滤波、混合及循环，部分瓷片与风声倒放。机械织机仅取木件短击声。
+Glaneur de sons　Campfire sound ambience　CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg
+https://creativecommons.org/licenses/by/3.0/
+Work With Sounds / Konrad Gutkowski　录音 Konrad Gutkowski、Julian Blaschke　WWS Weavingmachine　CC BY 4.0
+https://commons.wikimedia.org/wiki/File:WWS_Weavingmachine.ogg
+https://creativecommons.org/licenses/by/4.0/
+
+CC0 1.0　https://creativecommons.org/publicdomain/zero/1.0/
+Kenney　Impact Sounds、RPG Audio　脚步、衣料、器物碰撞与开合
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+Joseph SARDIN / BigSoundBank　瓷器、铜铃、涉水、木门与折枝
+https://bigsoundbank.com/broken-plate-3-s1645.html
+https://bigsoundbank.com/small-bell-4-s0295.html
+https://bigsoundbank.com/bronze-bell-2-s2704.html
+https://bigsoundbank.com/bronze-bell-9-s2711.html
+https://bigsoundbank.com/shoes-in-the-water-s0690.html
+https://bigsoundbank.com/creaking-door-2-s3205.html
+https://bigsoundbank.com/brindilles-cassees-2-s1300.html
+dbspin　https://commons.wikimedia.org/wiki/File:245286_dbspin_grunewald.wav
+Stephan　https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant_(short).ogg
+Stephan　https://commons.wikimedia.org/wiki/File:Snapping_twig_(single).ogg
+Dma62　https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav
+Bruno Auzet / Freesound Community　https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg
+Muldoonsamuel55　https://commons.wikimedia.org/wiki/File:GLASS_BELL_TAPPING_SOUND.wav
+
+公有领域录音
+Charlie Huang　https://commons.wikimedia.org/wiki/File:Fanyin.ogg
+Barracuda1983　https://commons.wikimedia.org/wiki/File:Birds_forest.ogg
+ezwa　https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg
+ezwa　https://commons.wikimedia.org/wiki/File:Rain_(1).ogg
+Stephan　https://commons.wikimedia.org/wiki/File:Splinter_of_wood_falls_on_ground.ogg
+
+片尾摄影　按出现顺序
+前五张影像取自 Wikimedia Commons，保留完整取景，仅缩小并转为游戏纹理。近现代照片沿用各自的原许可。
+
+1871–1872　Avenue leading to the Ming Tombs, North of Peking
+John Thomson，Through China with a Camera　公有领域
+https://commons.wikimedia.org/wiki/File:Avenue_leading_to_the_Ming_Tombs,_North_of_Peking.jpg
+
+约 1879　十三陵名叫定陵係明神宗顯皇陵在北京城外約五十里
+Lai Afong，Cornell University Library　公有领域
+https://commons.wikimedia.org/wiki/File:十三陵名叫定陵係明神宗顯皇陵在北京城外約五十里.jpg
+
+2013　明定陵祾恩殿柱础
+Can Zhao　CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:明定陵祾恩殿柱础.JPG
+
+2017　明定陵棂星门
+Antigng　CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:明定陵棂星门.jpg
+
+2022　Dingling Mausoleum after snow2022
+Charlie fong　CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Dingling_Mausoleum_after_snow2022.jpg
+
+仅本地展映版　2026-XXRR（锦衣黑客松）　《第六个清晨》　定陵祾恩殿遗址
+现场实拍，由团队提供，仅供本地展映。
+
+CC BY-SA 3.0　https://creativecommons.org/licenses/by-sa/3.0/
+CC BY-SA 4.0　https://creativecommons.org/licenses/by-sa/4.0/
