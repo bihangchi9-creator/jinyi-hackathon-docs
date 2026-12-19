@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>松风入阙</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#102f32"/><stop offset=".58" stop-color="#376562"/><stop offset="1" stop-color="#091e22"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffefb6"/><stop offset=".61" stop-color="#efac62"/><stop offset="1" stop-color="#c74c2b"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#812623"/><stop offset=".36" stop-color="#dc5835"/><stop offset="1" stop-color="#982a25"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff0b0"/><stop offset=".55" stop-color="#eaaa54"/><stop offset="1" stop-color="#b9652e"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="197" fill="url(#sky)"/>
+  <circle cx="512" cy="437" r="249" fill="url(#sun)"/>
+  <path d="M75 542L171 489 204 495 344 386 395 432 481 377 558 456 692 334 761 397 825 367 954 473V696H75Z" fill="#9b9972" opacity=".7"/>
+  <path d="M66 424L182 467 214 438 307 497 428 432 493 466 569 399 628 452 689 432 800 491 891 417 958 393V725H66Z" fill="#325659"/>
+  <path d="M66 528L175 484 298 580 413 527 616 587 730 480 792 528 900 476 958 486V735H66Z" fill="#153a3c"/>
+  <path d="M65 742L65 674 258 620H760L959 674 959 742 788 819H240Z" fill="#0b282b"/>
+  <path d="M68 724L256 662V780L83 846Q66 799 68 724M956 724L768 662V780L941 846Q958 799 956 724" fill="#ab3828"/>
+  <path d="M65 701L250 644M959 701L774 644" fill="none" stroke="#e5aa55" stroke-width="13"/>
+  <path d="M233 573H791V789H233Z" fill="#0d2427"/>
+  <path d="M239 602H785V791H707V714A33 33 0 0 0 641 714V791H575V700A63 63 0 0 0 449 700V791H383V714A33 33 0 0 0 317 714V791H239Z" fill="url(#wall)"/>
+  <path d="M172 492Q232 518 305 419H719Q792 518 852 492L813 563H211Z" fill="#132a29"/>
+  <path d="M154 471Q225 532 305 411H719Q799 532 870 471Q831 525 774 532H250Q193 525 154 471Z" fill="url(#tile)"/>
+  <path d="M296 382Q293 411 332 411H692Q731 411 728 382M157 477Q202 527 255 529H769Q822 527 867 477" fill="none" stroke="#ffe197" stroke-width="13" stroke-linecap="round"/>
+  <path d="M241 563H783M240 591H784" stroke="#cea24e" stroke-width="8"/>
+  <path d="M268 563V591M340 563V591M416 563V591M608 563V591M684 563V591M756 563V591" stroke="#68a090" stroke-width="14"/>
+  <path d="M511 554L536 577 511 601 486 577Z" fill="#ffc875"/>
+  <path d="M468 788L556 788 738 958H286Z" fill="#c38951"/>
+  <path d="M478 788L546 788 655 958H369Z" fill="#ffe2a5"/>
+  <path d="M244 794H444M580 794H780M421 831H602M379 870H645M330 916H694" stroke="#5a3d2b" stroke-width="7"/>
+  <path d="M351 298Q381 285 412 320Q421 282 453 274Q423 297 416 340Q397 312 351 298M575 235Q594 232 613 254Q622 235 647 235Q625 246 614 270Q595 246 575 235" fill="#492f24"/>
+  <rect x="68" y="68" width="888" height="888" rx="193" stroke="#789680" stroke-width="6" fill="none"/>
+</svg>

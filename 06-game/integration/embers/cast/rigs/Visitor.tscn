@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://integration/embers/cast/rigs/Visitor.glb" id="1_body"]
+
+[node name="Visitor" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_body")]
+
+[node name="Skeleton3D" parent="Visual/Rig/Body/Armature" index="0"]
+bones/26/rotation = Quaternion(0.06725556, -0.000426155, 0.6721104, -0.7373901)
+bones/27/rotation = Quaternion(0.16204642, -6.13518e-05, -0.06841793, 0.98440844)
+bones/34/rotation = Quaternion(-0.003873432, -0.046322063, 0.6632198, 0.74697983)
+bones/37/rotation = Quaternion(0.16372752, -0.0022446902, 0.0645367, 0.98438984)
+
+[editable path="Visual"]

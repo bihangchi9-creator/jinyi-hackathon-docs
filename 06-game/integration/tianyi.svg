@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>五晨</title>
+  <defs>
+    <linearGradient id="cloth" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop stop-color="#425552"/><stop offset=".48" stop-color="#1c3336"/><stop offset="1" stop-color="#0b1a22"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0%" y1="0%" x2="98%" y2="41%">
+      <stop stop-color="#7e4828"/><stop offset=".25" stop-color="#ffd784"/><stop offset=".46" stop-color="#ffebae"/>
+      <stop offset=".75" stop-color="#ca893c"/><stop offset=".88" stop-color="#a5662e"/><stop offset="1" stop-color="#f2c77c"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="10%" y1="0%" x2="77%" y2="100%">
+      <stop stop-color="#ff5c22"/><stop offset=".49" stop-color="#e83e18"/><stop offset="1" stop-color="#9a1411"/>
+    </linearGradient>
+  </defs>
+  <rect x="85" y="85" width="854" height="854" rx="193" fill="url(#cloth)" stroke="#ac976b" stroke-width="6"/>
+  <circle cx="512" cy="518" r="342" stroke="#d7b268" fill="none" opacity=".48" stroke-width="4"/>
+  <circle cx="512" cy="518" r="324" stroke="#ffe998" fill="none" stroke-width="3" stroke-dasharray="4 20" opacity=".64"/>
+  <g transform="rotate(-12 512 482)">
+    <path d="M512 363a59 59 0 1 1 .1 0" fill="none" stroke="url(#bronze)" stroke-width="29"/>
+    <path d="M512 727v45" stroke="#bf7a35" stroke-width="19"/>
+    <circle cx="512" cy="766" r="35" fill="url(#bronze)"/>
+    <path d="M512 320C347 320 374 502 286 635Q252 678 261 713Q512 743 763 713Q772 678 738 635C650 502 677 320 512 320Z" fill="url(#bronze)"/>
+    <path d="M284 651Q507 686 740 651M274 678Q517 710 752 678M393 425Q510 449 631 425" fill="none" stroke="#69411e" stroke-width="10"/>
+    <path d="M493 638C420 627 389 582 423 521L444 542Q452 509 428 461Q522 491 503 546Q539 544 555 480Q584 532 553 563L601 534Q620 608 532 640Q557 603 542 580L516 604L479 562Q445 602 493 638Z" fill="url(#fire)"/>
+    <path d="M616 720l-17-37 22-24-37-43" fill="none" stroke="#422621" stroke-width="10"/>
+    <path d="M453 365l-8 33m61-34-2 36m60-42 17 33" fill="none" stroke="#fff9da" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <path d="M135 417C187 278 321 386 452 280C523 212 506 158 463 169C425 179 405 264 541 249C652 238 713 126 878 280" stroke="#9f2115" stroke-width="34" fill="none" stroke-linecap="round"/>
+  <path d="M134 410C192 274 314 381 449 274C520 211 504 156 464 164C416 176 410 263 542 242C654 230 717 117 881 274" stroke="#f65727" stroke-width="16" fill="none" stroke-linecap="round"/>
+</svg>
