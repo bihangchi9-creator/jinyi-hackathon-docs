@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/shuran_cast/Weaver.glb" id="1_body"]
+
+[node name="Weaver" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_body")]
+
+[node name="Skeleton3D" parent="Visual/Rig/Body/Armature" index="0"]
+bones/26/rotation = Quaternion(-0.045140125, -0.07589722, 0.6301973, -0.77139705)
+bones/27/rotation = Quaternion(0.2739669, 0.03597896, -0.13716698, 0.95122707)
+bones/34/rotation = Quaternion(-0.047204103, -0.03384059, 0.6366845, 0.768934)
+bones/37/rotation = Quaternion(0.28457898, -0.076413855, 0.11378454, 0.94880384)
+
+[editable path="Visual"]
