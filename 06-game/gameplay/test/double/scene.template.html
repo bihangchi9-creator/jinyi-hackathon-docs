@@ -116,11 +116,40 @@ small{color:#f1cf8f;font-size:12px;letter-spacing:.28em}#cover p{color:#f8e9d0;f
 @media(max-width:650px){#dock:has(#book[hidden]){display:flex;top:2vh;bottom:auto}#dock #sound{display:none}#mission:has(#route:not([hidden])){max-width:72vw}#hintbox article{padding:15px}}
 #cover h1{font-size:clamp(48px,min(8.2vw,13vh),126px);letter-spacing:.115em;font-weight:650}
 #cover h1 b{vertical-align:baseline;font-size:1em;font-weight:inherit;padding:0;color:#e9af69;text-shadow:0 1px 26px #ae381f99}
+#duty{position:fixed;inset:0;z-index:6;overflow:auto;touch-action:pan-y;display:flex;align-items:safe center;padding:5vh 6.8vw;background:linear-gradient(90deg,#030d18c9 0%,transparent 93%)}
+#duty *{touch-action:pan-y}
+#duty article{position:relative;width:min(570px,100%);padding:clamp(20px,3.3vw,44px);border:1px solid #bd946080;outline:1px solid #c5995938;outline-offset:-8px;background:linear-gradient(125deg,#13252aef,#08121df7);box-shadow:0 18px 84px #02050a8a;backdrop-filter:blur(9px)}
+.folioTop{display:flex;align-items:center;gap:16px;color:#ddb880;font-size:13px;letter-spacing:.16em}
+.folioTop i{height:1px;flex:1;background:#b78c525c}
+#duty h2{font-size:clamp(24px,3.25vw,45px);color:#ffedcc;margin:18px 0 14px}
+#duty p{color:#e9e0cf;font:clamp(15px,1.35vw,19px)/2 "Songti SC","STSong",serif;letter-spacing:.05em}
+#duty blockquote{margin:22px 0 28px;padding:3px 12px;color:#b0e0d9;font:600 clamp(15px,1.48vw,20px)/1.9 "Songti SC",serif;border-left:2px solid #84bbb7}
+.seal{position:absolute;right:9%;top:19%;padding:6px;color:#ffddad;border:1px solid #e39666;outline:1px solid #ac5136;outline-offset:3px;background:#883627;transform:rotate(5deg);font:16px/1.2 "Songti SC",serif}
+#duty button{font-size:14px}
+@media(max-width:600px){.seal{display:none}#duty .prime{font-size:13px;padding:9px 8px}}
+@media(prefers-reduced-motion:no-preference){#duty article{animation:unfold .5s ease both}@keyframes unfold{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+#sheet .register{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#a68d5b;border-block:1px solid #ac905f;margin:12px 0;color:#322618;text-align:center;font:600 18px/2.2 "Songti SC",serif}
+#sheet .register span{background:#dfcca7}
+#sheet .register small{display:block;color:#853a28;font-size:12px;letter-spacing:.1em}
+#sheet .clothRecord{width:min(250px,50vw);float:left;margin:4px 20px 8px 0;border:1px solid #dfb2747a}
+#sheet .row{clear:both;padding-top:6px}
+#duty p{max-width:31em}
 </style><body>
 <canvas id="world"></canvas><canvas id="fx"></canvas>
 <div id="ui" hidden><div id="mission"><small id="chapter"></small><div id="task"></div><div id="whisper"></div><button id="route" hidden onclick="route()"></button></div><div id="locs"></div><div id="words"></div><div id="action"></div><div id="meter"></div><div id="keys">WASD 行走　·　拖动环顾　·　E 调查　·　Tab 案卷　·　F 方位　·　Esc 暂停</div></div>
 <div id="twins" hidden><div id="seam"></div><div class="variant actual"><span id="original">当夜</span> <b id="baseline">原来的记忆</b></div><div class="variant whatif"><span id="altered">假如</span> <b id="changed"></b></div><div id="pairtime"></div></div><div id="shade"></div><div id="curtain"></div>
-<div id="cover"><div><small>昌平　／　定陵祾恩殿　　失火疑案</small><h1>昨日未<b>烬</b></h1><p class="serif">你是定陵的守陵人。那一夜，祾恩殿起了大火。<br>有人说，点火的是一名红衣织女。<br>你却一次次回到那天清晨。你能查清火从何来吗？</p><div class="row"><button class="prime" id="new">入殿查案　→</button><button id="cont" hidden>续接案卷</button><button id="rules">玩法</button></div><footer>随时按 H 查看免费指引　／　另有三次解谜提示　　　虚构案件，非史实复原</footer></div></div>
+<section id="duty" hidden aria-labelledby="dutyTitle">
+ <article>
+  <div class="folioTop"><span>序　　当值</span><i></i>明代　·　昌平</div>
+  <h2 id="dutyTitle">定陵，祾恩殿</h2>
+  <div class="seal">值<br>守</div>
+  <p>暮色落到殿前。你是今晚当值的守陵人。<br>你的差事是按簿点人。殿内一个人都不能落下。</p>
+  <p>簿上只有三人。木匠在东边收工具，织女在西边补帷幕。最后一个是你。<br>方才她替你补了袖口，一共三针，最后一针歪了。</p>
+  <blockquote>「大哥，明儿来，我给你拆了重缝。」</blockquote>
+  <div class="row"><button class="prime" id="beginDuty">「好，明儿见。」　入殿巡查 →</button><button id="leaveDuty">返回</button></div>
+ </article>
+</section>
+<div id="cover"><div><small>昌平　／　明十三陵　　定陵祾恩殿</small><h1>昨日未<b>烬</b></h1><p class="serif">天色将晚。今夜，轮到你守殿。</p><div class="row"><button class="prime" id="new">开始故事　→</button><button id="cont" hidden>续接案卷</button><button id="rules">玩法</button></div><footer>剧情取材于定陵遗址　／　人物与事件为虚构</footer></div></div>
 <div id="dock" class="dock"><button id="hint" hidden onclick="help()"></button><button id="sound">声音 开</button><button id="map" hidden>方位 F</button><button id="book" hidden></button><button id="menu">暂停</button></div>
 <div id="touch" class="row" hidden><button id="walk">前进</button><button id="press" class="prime">调查 E</button></div>
 <aside id="pinframe" hidden></aside><div id="hintbox" hidden></div><div id="strip" hidden></div>
@@ -571,8 +600,11 @@ limb(arm,night,[-.13,-.37,.31],[-.18,-.27,.59],.16)
 limb(arm,red,[-.17,-.294,.535],[-.18,-.286,.58],.176)
 ball(arm,mask,-.182,-.246,.645,.154,.225,.176)
 ball(arm,gold,-.295,-.31,.558,.074,.089,.074)
-for(let j=0;j<3;j++)box(arm,ice,-.24+j*.046,-.198,.489,.018,.014,.08).rotation.y=j===2?-.6:0
-const loom=group(real,-4.2,0,-5.12),loomBase=group(loom)
+// The three pale repairs face the viewer when the figure lifts his sleeve.
+box(arm,red,-.19,-.365,.58,.213,.13,.128)
+for(let j=0;j<3;j++)box(arm,ice,-.249+j*.06,-.373,.65,.014,.073,.01).rotation.z=j===2?.49:0
+const loom=group(real,-4.2,0,-.67),loomBase=group(loom)
+loom.rotation.y=PI
 for(let s of [-1,1]){
  box(loomBase,lacquer,s*1.32,1.24,0,.155,2.48,.18)
  box(loomBase,bronze,s*1.32,2.377,0,.195,.093,.22)
@@ -582,6 +614,10 @@ for(let s of [-1,1]){
 let weaveMap=paint(1024,640,()=>{}),weaveCtx=weaveMap.image.getContext('2d')
 box(loomBase,material(0xffffff,false,{map:weaveMap}),0,1.42,.012,2.47,1.52,.064)
 batch(loomBase)
+const loomPin=group(loom,-.925,1.51,.083)
+loomPin.rotation.z=-.36
+rod(loomPin,gold,0,0,0,.014,.347,.014)
+ring(loomPin,gold,0,.195,0,.022,.006)
 const shuttle=group(loom)
 ball(shuttle,gilt,.183,0,0,.41,.096,.089);box(shuttle,red,.182,0,.037,.152,.055,.026);glow(shuttle,0,0,0,.58,0xffd478,.7)
 function textile(n,f){
@@ -671,7 +707,7 @@ for(let j=0;j<8;j++)box(shards,j%3?jade:brass,.24*cos(j*2.28),.052,.286*sin(j*2.
 shards.position.set(-.84,0,-3.2)
 const inkPaper=material(0xffffff,false,{map:paint(512,384,g=>{
  g.fillStyle='#e2c597';g.fillRect(0,0,512,384);g.fillStyle='#423020';g.font='bold 53px Songti SC,serif';g.textAlign='center';g.fillText('值　守　簿',250,108)
- g.font='33px Songti SC,serif';g.fillText('东架　　西窗　　殿门',252,195)
+ g.font='33px Songti SC,serif';g.fillText('木匠　　织女　　守陵人',252,195)
  g.fillStyle='#b1412b';g.fillRect(362,239,103,107);g.fillStyle='#ffdfa0';g.fillText('守陵',413,305)
 })})
 box(fixtures,inkPaper,3.8,.91,-1.32,.85,.063,.59)
@@ -737,7 +773,12 @@ function updateDrape(lift,damage,lit,t){
 
 const pathX=-8.11
 for(let [x,w] of [[-10.07,1.02],[-4.49,4.9]]){
- box(fixtures,ink,x,2.81,-6.65,w,5.62,.18)
+ // The toe of the partition is open below the hanging. This is the draft path.
+ if(w>2){
+  box(fixtures,ink,x,2.98,-6.65,w,5.28,.18)
+  for(let [a,b] of [[-6.48,.92],[-3.25,2.42]])box(fixtures,ink,a,.17,-6.65,b,.34,.18)
+  for(let j=0;j<7;j++)box(fixtures,lacquer,-5.97+j*.24,.17,-6.65,.042,.34,.19)
+ }else box(fixtures,ink,x,2.81,-6.65,w,5.62,.18)
  box(fixtures,band,x,3.8,-6.53,w,.52,.09)
 }
 box(fixtures,ink,-2.115,2.87,-8.87,.19,5.76,4.51);box(fixtures,lacquer,pathX,4.67,-6.62,3.1,2.38,.26)
@@ -789,6 +830,11 @@ function sqr(x){return x*x}
 const chipSpot=trajectory(1)
 const chip=group(real,chipSpot.x,.092,chipSpot.z)
 box(chip,soot,0,0,0,.36,.116,.28);box(chip,ember,0,.065,0,.32,.013,.05);glow(chip,0,.12,0,.96,0xff9c51,.85)
+const drift=group(real)
+for(let i=0;i<19;i++){
+ const f=i/18
+ box(drift,i%4?soot:ember,mix(chipSpot.x,-5.23,f)+sin(i*7)*.08,.027,mix(chipSpot.z,-5.87,f),.067,.028,.065).rotation.y=i
+}
 const dustTrail=Array.from({length:14},(_,i)=>ball(chip,i%3?ember:gold,0,0,0,.03,.03,.03))
 
 const scorch=obj(real,plane,material(0xffffff,false,{map:paint(512,256,g=>{
@@ -798,6 +844,7 @@ const scorch=obj(real,plane,material(0xffffff,false,{map:paint(512,256,g=>{
   g.fillStyle=c;g.fillRect(i,top,1,265)
  }
 }),transparent:true,depthWrite:false}),-4.3,1.02,-5.04,1.75,.74,1)
+loom.add(scorch);scorch.position.set(-.1,1.02,.08)
 const glints={}
 for(let [k,x,y,z] of [['lamp',2.59,1.62,-3.32],['block',4.74,1.52,-7],['loom',-4.2,1.53,-5],['book',3.8,1.06,-1.33],['window',windowX,1.8,windowZ+.11],['gate',pathX,1.6,-6.3],['chip',chipSpot.x,.24,chipSpot.z]]){
  glints[k]=glow(real,x,y,z,.89,0xffc86a,.73)
@@ -806,9 +853,15 @@ batch(fixtures);batch(shutter);batch(charFrame)
 const glowFire=torch(-5.28,-5.84,12,2.93)
 const paperFire=torch(-7.67,-9.23,3,.48);paperFire.scale.x=.25
 const footprints=group(real)
-for(let i=0;i<11;i++)for(let k=-1;k<2;k++){
- let a=i/10,x=k===0?.74: k*(.39+1.14*a),z=k===0?-1.24+5*a:-2.88+6*a
- ball(footprints,k===0?gold:soot,x+.105*(i%2?1:-1),.044,z,.155,.023,.33)
+// Two people crossed the threshold. The last trail turns back before the sill.
+for(let i=0;i<11;i++)for(let k of [-1,1]){
+ let x=k*(.42+.086*i)+.079*(i%2?1:-1),z=-2.86+.55*i
+ ball(footprints,soot,x,.044,z,.147,.023,.258)
+ ball(footprints,soot,x,.044,z+.116,.155,.024,.14)
+}
+for(let [i,[x,z,angle]] of [[.06,-2.45,0],[-.07,-2,0],[.075,-1.52,0],[-.052,-1.07,0],[.148,-.62,.23],[.29,-.24,.74],[.58,-.16,1.75],[.74,-.44,2.63],[.94,-.84,2.96],[.96,-1.25,3.14]].entries()){
+ ball(footprints,gold,x,.041,z,.126,.018,.228).rotation.y=angle
+ ball(footprints,gold,x+.107*sin(angle),.046,z+.107*cos(angle),.151,.015,.125).rotation.y=angle
 }
 const exhibit=group(future,0,0,11.1),fence=group(future)
 box(exhibit,stone,0,.526,0,1.48,1.03,.983);box(exhibit,ink,0,1.086,0,1.45,.114,.951)
@@ -845,15 +898,18 @@ function save(){try{localStorage.setItem(cacheKey,JSON.stringify(Dossier))}catch
 function saved(){try{let r=JSON.parse(localStorage.getItem(cacheKey));if(r&&r.n>0&&r.got?.length===6)return r}catch{}}
 const westOpen=()=>Dossier.verified[0]&&Dossier.verified[1],solved=()=>Dossier.verified.every(Boolean),count=()=>Dossier.pictures.length
 const phases=['先后','红衣','飞火']
+const beamOrigin=V()
 let beamStarted=false,sealing=false,heldAt=null,playing=false,alternate=false
 const comparing=()=>at('oil','trial')||at('gesture')&&heldAt!==null
 const replayTime=()=>curve(.46,4.62,age)
-const actTime=()=>at('trial')?replayTime():shotTime
+// The preview, first two investigations and the west window use one incident clock.
+const incident={duration:16,west:5,through:.42,inner:.68,embers:.244,reach:.505,raise:.535,tip:.715,breaks:.849}
+const actTime=()=>at('opening')?clamp(age/incident.duration):at('trial')?replayTime():shotTime
 const chapter=()=>Dossier.verified.filter(Boolean).length
 let caseN=0,negative=null,insertAt=null
 const photoName={oil:'大殿',gesture:'西帷',block:'木料',cloth:'缂丝',track:'地面',paper:'窗格'}
 const lensPair={track:'paper',paper:'track'}
-const span=k=>['track','paper'].includes(k)?5:16
+const span=k=>['track','paper'].includes(k)?incident.west:incident.duration
 const stamp=p=>p.k==='block'?Math.round(p.f*360)+'°':p.k==='cloth'?'复原样':(span(p.k)*p.f).toFixed(2)+' 秒'
 const hasLens=k=>Dossier.views.includes(k)
 function remember(k){if(!hasLens(k)){Dossier.views.push(k);save()}}
@@ -862,16 +918,17 @@ function writeNote(t){if(!Dossier.notes.includes(t)){Dossier.notes.push(t);save(
 const spots={
  lamp:['供桌 · 油灯',2.56,1.35,-3.35,2.56,-1.89],
  block:['东架 · 断木',4.74,1.37,-7.02,4.61,-5.42],
- loom:['织架 · 残样',-4.2,1.39,-5.12,-4.2,-3.18],
+ loom:['织架 · 衣样',-4.2,1.39,-.67,-4.2,-2.39],
+ hem:['西帷 · 织边',-5.24,.87,-6.14,-4.76,-4.28],
  gate:['西间 · 紧闭的门',pathX,1.35,-6.61,pathX,-4.63],
  window:['西窗 · 破口',windowX,1.78,windowZ,-8.69,-8.09],
  chip:['帷幕下 · 焦片',chipSpot.x,.18,chipSpot.z,-6.05,-8.02],
  steps:['门槛 · 脚印',.63,.06,-.18,.03,-1.6],
  book:['门房 · 值守簿',3.8,1.01,-1.32,3.7,-2.55],
- self:['守陵人 · 站位',.78,1.16,-1.39,.51,.51],
- archive:['复原记录',0,1.28,11.1,.05,12.76],
+ self:['梁下 · 最后一枚脚印',.78,1.16,-1.39,.51,.51],
+ archive:['巡查簿',0,1.28,11.1,.05,12.76],
  guard:['松落的护绳',4.68,1.05,10.88,4.45,12.23],
- man:['工匠',5.81,1.37,-8.87,5.3,-8.16],
+ man:['木匠',5.81,1.37,-8.87,5.3,-8.16],
  woman:['织女',-2.86,1.3,-5.79,-2.84,-4.19]
 }
 function loc(k){let r=spots[k];return V(r[1],r[2],r[3])}
@@ -891,11 +948,11 @@ function sites(){
  if(at('protect'))return ['guard']
  if(at('identity'))return ['steps','book',...(Dossier.steps&&Dossier.book?['self']:[])]
  if(at('west'))return ['window','chip']
- if(at('search'))return chapter()===0?['lamp']:['lamp','block','loom','woman','man','gate']
+ if(at('search'))return chapter()===0?['lamp']:['lamp','block','loom','hem','woman','man','gate']
  return []
 }
 function ready(k){let a=loc(k);return distance(a)<2.38&&visible(a)&&clearView(a)}
-function siteName(k){return ({self:'那个人',chip:'焦黑的碎片',gate:'西间',block:'东架',window:'窗格',lamp:'供桌',loom:'织架',steps:'足迹'})[k]||spots[k][0]}
+function siteName(k){return ({self:'梁下的脚印',hem:'西帷',chip:'焦黑的碎片',gate:'西间',block:'东架',window:'窗格',lamp:'供桌',loom:'织架',steps:'足迹'})[k]||spots[k][0]}
 function getCard(i){Dossier.got[i]=true;save()}
 function knock(){note(152,78,.31,.4);note(540,130,.183,.46,.011,.3,true);note(157,61,.31,.43,.01,-.2,false,.24)}
 
@@ -906,29 +963,31 @@ function enter(s){
  if(s!=='track')sealing=false
  state=s;age=0;grip=null;autoLook=null;nav=null;afterWalk='';drag=null;focus='';keys.clear();autoPass=false;tip='';line='';sim=0
  $('strip').hidden=true;$('strip').replaceChildren();$('locs').replaceChildren()
- $('cover').hidden=s!=='title';$('ui').hidden=at('title','end')
+ $('duty').hidden=s!=='duty';$('cover').hidden=s!=='title';$('ui').hidden=at('title','end','duty')
+ if(s==='rise')fade=1
  if(s==='wake'){negative=null;
   spawn(.22,-1.67,V(-.38,1.16,-4.08));fade=1;bridged=pinned=false;lift=0;seconds=45;charge=7;level=0
   tone(523);note(320,1260,.72,.15,.12,0,true)
  }
  if(s==='search'){futureMode=false;bridged=pinned=false;lift=0;seconds=45;charge=7
   }
- if(s==='identity'){face(loc(Dossier.steps&&Dossier.book?'self':Dossier.steps?'book':'steps'));bridged=false;say('案子已经查清。为什么，我还困在昨天？',4.3)}
- if(s==='opening'){say('「守陵的！快看，那织女碰了帷幕！」',3);note(140,28,3,.47)}
- if(s==='fall'){spawn(pathX,-4.36,V(pathX,1.8,-6.6));seconds=45;charge=7;lift=0;pinned=false;say('门被撞开了。梁还横在路上。',2.7);knock()}
+ if(s==='identity'){fade=1;face(loc(Dossier.steps&&Dossier.book?'self':Dossier.steps?'book':'steps'));bridged=false;say('闭殿前，得再点一遍人。',3.5)}
+ if(s==='opening'){note(140,69,3,.25)}
+ if(s==='fall'){fade=.68;beamOrigin.copy(eye);seconds=45;charge=7;lift=0;pinned=false;say('当心头顶！',1.4)}
  if(s==='beam'){
- beamStarted=false
+ eye.set(pathX,1.64,-4.36);beamStarted=false
  face(V(pathX,1.32,-6.55))
  if(Dossier.wedge){pinned=true;tone(733);say('木楔咬住了门。织针可以单独提梁。',2.2)}
  }
  if(s==='west'&&!bridged){bridged=true;say('这里可以慢慢查了。窗纸上和地上都有痕迹。',2.9);face(loc('window'))}
  if(s==='kill'){keys.clear();note(194,28,1.86,.64);jolt=.5}
- if(s==='restore'){futureMode=false;finalK=0;returning=false;fade=1;spawn(0,15.45,V(0,1.1,.4));say('两个人走了出去。我的脚印，停在梁下。',4.3)}
- if(s==='letgo'){chime();note(630,61,1.83,.27,.03,0,true)}
+ if(s==='truth'||s==='cuff')fade=.82
+ if(s==='restore'){futureMode=false;finalK=0;returning=false;fade=1;spawn(0,15.45,V(0,1.1,.4));say('木匠、织女。两个人，都出去了。',4.3)}
+ if(s==='letgo'){say('「不必拆了。这一针，我留着。」',2.65);chime();note(630,61,1.83,.27,.03,0,true)}
  if(s==='today'||s==='protect'){
   futureMode=true;finalK=0
-  if(s==='today'){spawn(0,15.45,V(0,1.26,11.11));say('昌平 · 定陵祾恩殿遗址　　今日',3.45)}
-  else{face(loc('guard'));say('风把围绳吹落了。趁人还没走近，系好它。',3.2)}}
+  if(s==='today'){fade=.9;spawn(0,15.45,V(0,1.26,11.11));say('昌平 · 定陵祾恩殿遗址　　今日',3.45)}
+  else{face(loc('guard'));say('有孩子朝柱础走来，护绳却松了。',3.2)}}
  if(s==='end'){Dossier.modern=3;save();tone(784);finalPage()}
  updateUI()
  if(at('identity','today'))caseBridge()
@@ -950,14 +1009,19 @@ function actSite(k){
  if(!free()||!sites().includes(k)||!ready(k))return
  nav=null;autoLook=null;tip=line='';keys.clear()
  if(k==='woman'||k==='man'){
- let t=k==='woman'?'织女　「我给帷边补过三针。青底，金线，和架上衣样的下摆一样。」':'工匠　「我听见瓷响才回头。东架上的断木能削一块门楔，卡在门缝就落不下来了。」'
+ let t=k==='woman'?'织女　「我拿衣样上剩下的织边补了西帷。青底，金线，针脚还在。」':'工匠　「我听见瓷响才回头。东架上的断木能削一块门楔，卡在门缝就落不下来了。」'
  writeNote(t)
  return page('口供 · 已录入案卷',siteName(k),t,[['告辞',closeAll]])}
  if(k==='lamp'&&chapter()){let p=lookup(Dossier.proofs[0][0]);return page('已核实　／　供灯','灯碎之前',p?'<img style="width:100%" src="'+p.src+'">帷幕下先有了余烬，后来灯才碎裂。':'西帷已先起火。',[['离开',closeAll]])}
  if(k==='loom'){
- remember('gesture')
- if(Dossier.got[3]&&!Dossier.verified[1])return inspect('gesture')
- return page('织架　／　两段记忆','残样旁有焦痕','衣样和西帷用的是同一段织边，连那三针补线都一样。若能补齐残样，也许能看清她当时做了什么。',[[ '回看帷幕',()=>{closeAll();inspect('gesture')}],[Dossier.got[3]?'看复原样':'看织物',()=>{closeAll();inspect('cloth')}],['离开',closeAll]])}
+  if(Dossier.got[3])return inspect('cloth',0)
+  return page('门边　／　织架','一段没织完的金边','衣样的下摆缺了一段。旁边压着织女的针，金线和西帷下摆的颜色一样。<br>回看烧损前的衣样，看看能否接上这段线。',[['检查衣样',()=>{closeAll();inspect('cloth')}],['离开',closeAll]])
+ }
+ if(k==='hem'){
+  if(!Dossier.got[3])return page('西帷　／　金线','这条线从哪儿来？','这段织边的金线看起来很眼熟。门边的织架上也有这样的纹样。',[['去织架查看',()=>navigate('loom')],['留在原地',closeAll]])
+  if(Dossier.verified[1])return page('西帷　／　已核实','帷幕下的风','她拉起帷幕时，金边向殿里飘。帷幕后面就是西间。',[['离开',closeAll]])
+  return page('西帷　／　回看当夜','如果她没伸手呢？','你找到了同样的金边。试着用刚才的针把她定在一瞬间，看看帷幕会怎样。<br>左边保留当晚发生的事。只有右边会随你的选择改变。',[['回看她的动作',()=>{closeAll();inspect('gesture')}],['离开',closeAll]])
+ }
 
  if(k==='block'){
  if(Dossier.wedge)return page('东架　／　物件','木楔已经收好','它会在西间自动卡住门。',[['收起',closeAll]])
@@ -965,16 +1029,16 @@ function actSite(k){
  }
  if(k==='gate'){
  if(!westOpen())return page('西间　／　门闩卡死','得等横梁撞开门','门闩卡住了。我得先弄清织女做了什么，才能回到梁坠下的那一刻。',[['查阅案卷',openBook],['离开',closeAll]])
- return page('西间　／　重入火场','横梁砸开了门，也封死了路',(Dossier.wedge?'木楔会自动定门。':'梁落下后，先按一次 Q 把门定住。')+'等梁落稳，再一起按住 E 和 W，走到另一边再松手。<br>也可按住右下角的过梁按钮。开始操作后限时 45 秒，过梁后不限时。',[['进入火场',()=>{closeAll();enter('fall')}],['再查一查',closeAll]])
+ return page('西间　／　重入火场','门闩卡住了',(Dossier.wedge?'木楔会自动定门。':'回到横梁砸开门的那一刻，按 Q 定住门。')+'等梁落稳，再一起按住 E 和 W，走到另一边再松手。<br>也可按住右下角的过梁按钮。开始操作后限时 45 秒，过梁后不限时。',[['进入火场',()=>{closeAll();enter('fall')}],['再查一查',closeAll]])
  }
 
  if(k==='steps'||k==='book'){
  Dossier[k]=true;save();tone(524);face(loc(Dossier.steps&&Dossier.book?'self':Dossier.steps?'book':'steps'))
- return page('案外遗物　／　'+spots[k][0],k==='steps'?'三行脚印，两行出门':'当晚值守　壹人',k==='steps'?'两个人的鞋印朝外。第三行折回门内，停在了主梁下。鞋尖旁还有三针歪斜的白线。':'名册上只记着一名守陵人。夹页里，一截袖口的补线一长一短，末针斜向右边。',[['记下，回现场',closeAll]])
+ return page('案外遗物　／　'+spots[k][0],k==='steps'?'三行脚印，两行出门':'入殿三人',k==='steps'?'两行脚印越过门槛。第三行到了门边却折了回去，停在主梁下。那人和我一样，听见了门外的呼喊。':'这是我入殿前亲手写的名单。<span class="register"><span>木匠<small>东架</small></span><span>织女<small>西帷</small></span><span>守陵人<small>巡殿</small></span></span>名下再没有第四个人。谁的脚印折了回去？',[['记下，回现场',closeAll]])
  }
- if(k==='self')return inspect('cuff')
+ if(k==='self')return page('门槛内　／　最后一枚脚印','脚印到这里就断了','我站在那个人最后停下的位置。只要把这一刻往回拨，就能看清是谁。',[['回看落梁前的一刻',()=>{closeAll();inspect('cuff')}],['再看一眼现场',closeAll]])
  if(k==='archive')return archive()
- if(k==='guard'){enter('tie');say('还记得织架上的那一梭吗？',2.35);return}
+ if(k==='guard'){enter('tie');say('风又起了。把绳子系紧。',2.35);return}
  inspect(({lamp:'oil',block:'block',loom:'cloth',window:'paper',chip:'track'})[k])
 }
 function replay(t){closeAll();trial=t;enter('trial');reverseChime()}
@@ -982,14 +1046,15 @@ function openScene(){
  if(solved()){enter('identity');return}
  if(!chapter()){inspect('oil');caseBridge();return}
  enter('search')
- face(loc(westOpen()?'gate':'loom'))
+ face(loc(westOpen()?'gate':Dossier.got[3]?'hem':'loom'))
  caseBridge()
- say(westOpen()?'织针还在。若能定住门，就能从梁下穿过。':'织架上有一块烧损的衣样。',3.7)
+ say(westOpen()?'织针还在。去看看西间那扇门。':'门边的织架上，留着她的针。',3.7)
 }
 function home(){closeAll();futureMode=false;fade=0;finalK=0;enter('title');$('cont').hidden=!saved()}
 
 
 function finishTrial(k,msg){
+ reason=''
  Dossier.verified[k]=true;caseN=solved()?2:Dossier.verified.findIndex(v=>!v);selected=[];parts=[0,0];negative=null;bad='';save();chime();result=msg;enter('confirmed')
 }
 function tick(dt){
@@ -1005,19 +1070,26 @@ function tick(dt){
  clock+=dt;age+=dt;flash=max(0,flash-dt*1.4);jolt=max(0,jolt-dt*2);fade=max(0,fade-dt*1.55)
  if(grip)grip.t+=dt
  const t=grip?.t||0
- if(film()&&$('timebar')){
+ if(film()&&$('timebar')&&!$('timebar').disabled){
  let d=+keys.has('ArrowRight')-keys.has('ArrowLeft')
  if(d){playing=false;shotTime=Math.round(clamp(shotTime+dt*d*.34)*1000)/1000;$('timebar').value=shotTime*1000;power=.81;tickLabel()}
  }
  power=mix(power,grip&&!at('tie')?1:0,1-exp(-dt*4.4))
  if(at('wake')){
- if(age>.58&&sim===0){sim=1;say('「大人，又要落雨了。」',2.55)}
+ if(age>.45&&sim===0){sim=1;say('织女　「大哥，又要落雨了。」',2.22)}
  if(age>2.47&&sim===1){sim=2;note(1230,610,.32,.34);note(1746,1422,.88,.125,.01,-.2);note(2500,610,.42,.32,.01,-.2,true)}
  if(age>=3.38){if(Dossier.n===1)enter('opening');else openScene()}
  }
  if(at('opening')){
- if(age>2.85&&!sim){sim=1;knock();say('一声脆响。供案上的灯碎了。',2.35)}
- if(age>5.35){writeNote('初见　有人指认红衣女子。她伸手碰过帷幕，可那时地上已泛着红光。');die('主梁落下，我眼前一黑。')}
+ // Cues follow the visible event. Never identify a culprit during the incident.
+ if(age>=incident.west*incident.through&&sim===0){sim=1;note(1140,240,.29,.33,0,-.8,true);say('西边传来一声轻响。',2.1)}
+ if(age>=5&&sim===1){sim=2;say('木匠　「西边冒烟了！」',2.25)}
+ if(actTime()>=incident.reach&&sim===2){sim=3;say('木匠　「小心，快松手！」',2.16)}
+ if(actTime()>=incident.breaks&&sim===3){sim=4;knock();jolt=.22;say('供灯摔碎了！',1.95)}
+ if(age>=incident.duration){
+  writeNote('入夜　西边一声轻响。木匠喊了两声，接着供灯砸碎在地。梁落下前，我听见「还有一个人没出来」。')
+  die('主梁落下，我眼前一黑。');say('「还有一个人没出来！」',1.6)
+ }
  }
  if(at('kill')){
  if(age>1.53&&!sim){sim=1;thunder();jolt=1}
@@ -1046,12 +1118,16 @@ function tick(dt){
  page('实验记录　／　未能证实','只记下看见的',trial==='bare'?'帷幕不见了。那粒光点还是落进了屋里。':'挡板合上时，火星已经进屋了。回到刚才的时刻，再往前找。',[['重选关窗时机',()=>beginSeal(trial==='late'?insertAt:1)],['重看案卷',()=>{closeAll();openBook()}],['返回现场',closeAll]])
  }else if(trial==='remove')finishTrial(0,'移走供灯，余烬仍在。灯不是源头。')
 
- else finishTrial(2,'飞火由窗外而来。重演能证明来路，改不了那一天。')
+ else finishTrial(2,'窗外的火星被挡住了。这次，屋里没有起火。')
  }}
 
- if(at('confirmed')&&age>3.7)die(solved()?'起火之谜已解　·　循环却没有结束':'昨日重来　·　已核实的记忆不会消失')
+ if(at('confirmed')&&age>3.7){
+  // A deduction advances the investigation. Only an actual accident plays the impact.
+  Dossier.n++;save();enter('rise');reverseChime()
+ }
  if(at('fall')){
- if(age>1.45&&!sim){sim=1;thunder();jolt=.62}
+ eye.lerpVectors(beamOrigin,V(pathX,1.64,-4.36),curve(0,1.04,age))
+ if(age>1.85&&!sim){sim=1;thunder();jolt=.62;say('门开了，梁却挡住了路。',1.3)}
  if(age>3.16)enter('beam')
  }
  if(at('beam')){
@@ -1070,8 +1146,8 @@ function tick(dt){
  if(!charge&&!holding&&lift===0&&eye.z>=-5.66){die('回溯耗尽　·　先用织针定门，再一起按住 E 和 W');return}
  }
  if(at('truth')){
- if(age<2.7)say('「别回去！大哥，里面已经没人了！」',.35)
- else if(age<5.1)say('那个回去查火源的人……是我。',.35)
+ if(age<2.3)say('织女　「还有一个人没出来！」',.35)
+ else if(age<5.28)say('织女　「守陵的大哥！我说的是你！」',.35)
  if(age>5.36&&!sim){sim=1;thunder();jolt=1}
  if(age>5.42)fade=curve(5.42,5.67,age)
  if(age>7.76)enter('restore')
@@ -1080,12 +1156,12 @@ function tick(dt){
  if(grip){
  finalK=clamp(t/5.2);returning=false
  let n=Math.floor(finalK*8);if(n!==grip.tone){grip.tone=n;tone([98,131,147,196,262,294,392,523,784][n]);note(150,46,.31,.165);jolt=.073
- if(n===8){flash=.54;chime();say('只要不松手，我就能留在昨天。',8)}}
+ if(n===8){flash=.54;chime();say('「大哥，明儿来，我给你拆了重缝。」',8)}}
  }else if(returning){finalK=max(0,finalK-dt*1.38);if(!finalK)returning=false}
  }
- if(at('letgo')){finalK=1-curve(0,1.68,age);flash=sin(PI*curve(.52,1.95,age))*.81;if(age>2.1){Dossier.modern=1;save();enter('today')}}
+ if(at('letgo')){finalK=1-curve(0,1.68,age);flash=sin(PI*curve(.52,1.95,age))*.81;if(age>2.85){Dossier.modern=1;save();enter('today')}}
  if(at('tomorrow')){
- if(age>1.12&&!sim){sim=1;say('这一次，松手后，它留住了。',3.58);tone(660)}
+ if(age>1.12&&!sim){sim=1;say('手松开了。这一次，绳子还在。',3.58);tone(660)}
  if(age>4.5)fade=curve(4.5,5.48,age)
  if(age>5.67){fade=0;enter('end')}
  }
@@ -1101,10 +1177,10 @@ function worldStep(dt){
  const paperStudy=at('paper','track')||west&&at('trial')
  const lampStudy=at('oil')||at('trial')&&['remove','keep'].includes(trial)
  const reenact=at('gesture')
- const first=at('opening'),relight=at('rise','restore','letgo')
- const fire=at('kill','truth','confirmed','beam','fall','west','opening','trial','oil','gesture','track','paper')
+ const first=at('opening'),relight=at('restore','letgo')
+ const fire=at('kill','truth','beam','fall','west','trial','oil','gesture','track','paper')||first&&age>incident.west*incident.inner
  let m=relight?finalK:futureMode?0:1
- construct(m);inside.visible=m>.9;real.visible=!futureMode&&!relight&&!at('title');echo.visible=at('truth','cuff')||at('identity')&&Dossier.steps&&Dossier.book;burn.visible=fire
+ construct(m);inside.visible=m>.9;real.visible=!futureMode&&!relight&&!at('title','duty');echo.visible=at('truth','cuff');burn.visible=fire
  cut.visible=at('kill','truth');future.visible=futureMode;relic.visible=at('restore')&&m<.45
  let flashback=relight&&m>.001
  create.visible=flashback
@@ -1114,10 +1190,10 @@ function worldStep(dt){
  S.fog.color.set(fire?0x963f25:relight?0x2b5365:0x987563);S.fog.density=fire?.042:.018
  sunset.intensity=fire?1.35:2.16;chill.intensity=flashback?2.64:1.02;windowMat.color.set(fire?0xff9735:0xffdbab)
  amber.position.set(-2.5,3.4,-2.73);amber.intensity=fire?13:22
- const girlT=first?curve(0,5.34,age):reenact?uGirl:lampStudy?r:0
- const reachT=curve(.24,.505,girlT),liftCloth=curve(.535,.79,girlT)
+ const girlT=first||reenact||lampStudy?uGirl:0
+ const reachT=curve(.24,incident.reach,girlT),liftCloth=curve(incident.raise,.79,girlT)
  const timeInHall=first?girlT:r
- const lit=(first||reenact||lampStudy)?curve(.225,.254,timeInHall):0
+ const lit=(first||reenact||lampStudy)?curve(incident.embers-.004,incident.embers+.01,timeInHall):0
  const charred=reenact&&alternate&&heldAt<.635?curve(.57,.94,timeInHall):0
  updateDrape(liftCloth,charred,lit,timeInHall)
  const westGlow=paperStudy?0:reenact||lampStudy||first?lit*(.14+.17*charred):1
@@ -1131,7 +1207,7 @@ function worldStep(dt){
  else if(lampStudy||reenact||paperStudy)u=0
  else if(west&&g.position.x< -5&&g.position.z< -5)u=0
  else if(at('beam','fall')&&g.position.x< -5)u=0
- else if(first)u=curve(1.9,5,age)*.86
+ else if(first)u=curve(11.9,16,age)*.79
  else if(j<3)u=.64
  g.visible=u>.01;g.scale.y=max(.001,u)
  if(!g.visible)continue
@@ -1142,6 +1218,7 @@ function worldStep(dt){
  const nearWest=west||at('beam','fall')
  for(let [k,g] of Object.entries(glints))g.visible=false
  footprints.visible=at('identity','cuff','truth')
+ arm.rotation.x=at('cuff')?-.29+.77*r:0
  charFrame.visible=paperStudy?r>=.42&&!blocked:west
  paperPatch.visible=paperStudy?r<.42||blocked:!west
  coverHole.visible=nearWest
@@ -1155,6 +1232,7 @@ function worldStep(dt){
  cinder.position.copy(trajectory(u));cinder.rotation.set(u*9,u*5,u)
  sparks.forEach((p,i)=>{let v=u-(i+1)*.012;p.position.copy(trajectory(max(v,0)));p.visible=v>=0})
  }
+ drift.visible=at('west','beam','fall')
  chip.visible=at('west')
  if(chip.visible){
   dustTrail.forEach((q,i)=>{
@@ -1164,22 +1242,25 @@ function worldStep(dt){
   })
  }
  curtain.visible=!noDrape
- const a=at('wake')?curve(1.44,2.55,age):1
+ const a=at('wake')?curve(1.44,2.55,age):at('rise')?1-curve(.58,2.86,age):1
  tea.position.set(.03-1.07*a,.846-.81*curve(.644,1,a),-3.2);tea.rotation.z=a*1.63
  tea.visible=a<.99;shards.visible=a>=.99&&!lampStudy
- let e=lampStudy?r:first?curve(0,3.54,age):0
- let hit=curve(.715,.849,e),removed=alternate&&at('trial')&&trial==='remove'
+ let e=lampStudy||first?r:0
+ let hit=curve(incident.tip,incident.breaks,e),removed=alternate&&at('trial')&&trial==='remove'
  lamp.visible=!removed&&hit<.99;glass.visible=!removed&&hit>=.99
  lamp.position.set(2.56+.38*hit,1.02-.91*hit,-3.27+.74*hit);lamp.rotation.z=-hit*1.6
  glass.position.set(2.94,0,-2.51);wick.scale.y=1+.036*sin(clock*17)
  splinter.visible=lampStudy||first;splinter.position.set(2.56,4.66-3.6*curve(.51,.742,e),-3.34);splinter.rotation.z=.38*sin(e*12)
  specimen.rotation.y=at('block')?TAU*shotTime:0
- loom.visible=!first&&!reenact&&!lampStudy
+ loom.visible=true;loomPin.visible=!Dossier.got[3]&&!at('thread','motif')
  girl.visible=!nearWest&&!at('thread','motif','cloth','block')
  girl.rotation.y=0;girl.scale.y=1
  girl.position.set(-2.86,0,-5.79);artisan.position.set(5.81,0,-8.87);artisan.rotation.y=-.6
- if(at('wake')){girl.position.set(mix(-1.7,-2.86,curve(.49,3.84,age)),0,mix(-3.45,-5.79,curve(.52,3.81,age)));girl.rotation.y=.46}
- if(first||reenact||at('oil')){
+ if(at('wake','rise')){
+  let f=at('rise')?0:curve(.49,3.35,age)
+  girl.position.set(mix(-1.7,-3.28,f),0,mix(-3.45,-5.39,f));girl.rotation.y=.46*(1-f)
+ }
+ if(first||reenact||lampStudy){
  let kneel=reachT*(1-liftCloth)
  girl.position.set(-3.28-.99*reachT,-.22*kneel,-5.39-.22*reachT)
  girl.scale.y=1-.34*kneel;girl.rotation.y=-.73*reachT
@@ -1187,10 +1268,11 @@ function worldStep(dt){
  reach(mix(-.35,handGoal.x,reachT),mix(.745,handGoal.y,reachT),mix(.2,handGoal.z,reachT))
  }else reach(-.35,.745,.2)
 
- if(at('truth')){girl.position.set(-1.31,0,2.35);girl.rotation.y=2.6;artisan.position.set(1.39,0,2.48);artisan.rotation.y=-2.92}
- if(at('trial')&&lampStudy)girl.visible=false
+ if(at('truth')){girl.position.set(-.56,0,1.57);girl.rotation.y=2.6;artisan.position.set(.55,0,1.89);artisan.rotation.y=3.03}
+
+ if(at('identity','cuff'))girl.visible=artisan.visible=false;else artisan.visible=true
  let damage=at('cloth')?curve(.15,.87,r):.49
- scorch.visible=(at('cloth')||at('search')&&Dossier.n>1)&&!Dossier.got[3]&&damage>.005
+ scorch.visible=at('cloth')&&!Dossier.got[3]&&damage>.005
  scorch.scale.set(1.93*damage,.74*damage,1)
  scorch.position.y=.69+.37*damage
  let high=at('fall')?curve(1.3,1.96,age):nearWest?(pinned||bridged?1:1-lift):0
@@ -1215,7 +1297,15 @@ function worldStep(dt){
  let a=at('tie')?(grip?.load||0):at('tomorrow','end')?1:0
  link(guardLine,V(1.9,1.04,10.88),V(4.68,.084+.955*a,10.88),.054)
  guidePoint.visible=at('protect')
- visitor.position.z=12.98-1.15*curve(1.24,3.46,age);archiveScreen.material=Dossier.modern>=2?emblem:inkPaper
+ visitor.visible=at('protect','tie','tomorrow','end')
+ let t=at('protect')?curve(0,2.8,age):1
+ visitor.position.set(4.96-t*1.48,0,13.5-1.47*t)
+ visitor.rotation.y=-2.7;visitor.scale.setScalar(.72)
+ if(at('tomorrow','end')){
+  let q=at('end')?1:curve(.35,2.75,age)
+  visitor.position.z-=q*.72;visitor.position.x-=q*.22
+ }
+ archiveScreen.material=emblem
  }
  if(!alternate)particles(dt,m,flashback||!!grip||power>.4)
 }
@@ -1239,16 +1329,20 @@ function page(tag,title,body,actions){
  actions.forEach(([t,f],i)=>btn($('options'),t,f,i===0?'prime':''))
 }
 function pauseMenu(){
- page('昨日未烬　／　'+(at('title')?'操作说明':'记忆暂停'),'看见的，未必是起因',
- '先跟随守陵人经历失火。醒来后，往左拖动时间轴回看当晚。之后用 WASD 走动，拖动鼠标看四周，走近按 E，F 看方位。<br>留影按 Enter，Tab 翻案卷。修复织样后，Q 定住织女，拖动时间或按空格播放。两边共享时钟，只有右边的人会停下。时间轴上的金点是拍过的时刻。<br>第三问发现两个机位后，可按 R 同刻换位，验证时按 Q 关窗。过梁后计时停止。<br>操作说明和回梭辅助免费。H 随时查看当前目标和操作。另有三次解谜提示，主动领取才扣次数。<br><small>定陵遗址、十二章与缂丝工艺为灵感，案件虚构。</small>',
+ page('昨日未烬　／　'+(at('title')?'操作说明':'暂停'),'巡殿须知',
+ at('title','opening')||at('wake')&&Dossier.n===1?'先读序章，准备好再入殿。留意你看见的动作和听见的声音。<br>调查时按 H 可反复查看当前目标，另有三次解谜提示。':
+ '拖动时间轴回看，空格播放或暂停。WASD 走动，拖动鼠标环顾。按 E 调查，Tab 打开案卷。<br>调查时按 H 查看目标和本步操作，另有三次解谜提示。<br><small>案件为虚构，取材于定陵遗址和传统服饰纹样。</small>',
  [['继续',closeAll],['回梭辅助 '+(assistant?'开':'关'),()=>{assistant=!assistant;pauseMenu()}],['画质 '+(quality===1?'自动':quality===.66?'流畅':'高清'),()=>{quality=quality===1?.66:quality===.66?.99:1;rendered=false;resize();pauseMenu()}],...(at('title')?[]:[['回标题 · 保留案卷',home]])])
 }
 function finalPage(){
- page('定陵　／　翌日','明日','晨风再起。没有重摔的茶碗，也没有那句重复了无数次的问候。<br>护绳还在。孩子停在石阶外，指着昨日归档的那道山纹。<br><br><b>过去无法重来。今天守住的，会留到明天。</b><br>'+(Dossier.wedge?'东架的断木也有了下落。<br>':'')+'重历 '+(Dossier.n-1)+' 次　·　用去提示 '+Dossier.hints.length+' / 3　·　已验证 3 / 3<br><small>人物和案件为虚构，殿外飞火仅为游戏内结论。</small>',
- [['重看大殿复原',()=>{closeAll();enter('restore')}],['回到标题',home],['重新查案',()=>newRun(false)]])
+ page('定陵　／　翌日','明日','晨检时，昨天系好的护绳还在。孩子停在绳外，指着那排柱础。<br>「这里以前，是一座多大的殿啊？」<br><br><b>大殿没能留到今天。今天守住的，还能留给明天。</b><br>' + '回溯 '+(Dossier.n-1)+' 次　·　用去提示 '+Dossier.hints.length+' / 3　·　已验证 3 / 3<br><small>人物和案件为虚构，殿外飞火仅为游戏内结论。</small>',
+ [['重看大殿复原',()=>{closeAll();enter('restore')}],['回到标题',home],['从序章重来',readDuty]])
 }
 function archive(){
- page('遗址记录　／　今日','把残样和复原图一并归档','今天的档案中，原件和推测必须分开。给从回忆中补出的十二章山纹选择合适的登记说明。',[['出土原件实拍',()=>{tone(127);page('归档提醒','织样曾经烧损','你曾亲手补过最后一梭。复原图能帮助人理解残样，却不能成为原件照片。',[['重新登记',archive]])}],['依据残样绘制的复原示意',()=>{closeAll();Dossier.modern=2;save();tone(658);enter('protect')}],['再想想',closeAll]])
+ const sample=album(1).find(p=>p.k==='cloth')
+ const photo=sample?'<img class="clothRecord" alt="衣样山纹复原示意" src="'+sample.src+'">':''
+ page('今日　／　遗址巡查簿','开园巡查　·　石阶旁',photo+'展牌上是按残样复原的十二章山纹。昨夜风大，展牌旁的柱础护绳松了一头。<br>有孩子正往那边走。',[
+  ['去检查护绳',()=>{closeAll();Dossier.modern=2;save();tone(658);enter('protect')}],['再看看四周',closeAll]])
 }
 function mapOpen(){
  if(!free()||modal)return
@@ -1266,14 +1360,14 @@ function help(){
 
 // One objective at a time. Routing helps with orientation, never supplies a deduction.
 function nextSite(){
- if(at('search'))return westOpen()?'gate':'loom'
+ if(at('search'))return westOpen()?'gate':Dossier.got[3]?'hem':'loom'
  if(at('west'))return !album(2).some(p=>p.k==='paper')?'window':!album(2).some(p=>p.k==='track')?'chip':'board'
  if(at('identity'))return !Dossier.steps?'steps':!Dossier.book?'book':'self'
  if(at('today'))return 'archive'
  if(at('protect'))return 'guard'
  return ''
 }
-const placeNames={loom:'织架',gate:'西间门口',window:'窗格',chip:'地上的焦片',board:'案卷',steps:'门槛的脚印',book:'门房值守簿',self:'门槛边的人影',archive:'记录台',guard:'护绳'}
+const placeNames={loom:'门边的织架',hem:'西帷',gate:'西间门口',window:'窗格',chip:'地上的焦片',board:'案卷',steps:'门槛的脚印',book:'门房值守簿',self:'梁下的脚印',archive:'记录台',guard:'护绳'}
 function route(){
  let k=nextSite()
  if(!k)return
@@ -1289,12 +1383,12 @@ function routeText(){
  el('route',nav?'正在走近 · WASD 可取消':k==='board'?'打开案卷，提交推理　Tab':bestSite()===k?'调查'+placeNames[k]+'　E':'带我去'+placeNames[k]+'　→')
 }
 function situation(){
- if(at('identity','cuff'))return ['余案　·　门槛','火源查清了，我却又听见了昨天的雨声。三个人进殿，有几个人出来？']
+ if(at('identity','cuff'))return ['余案　·　门槛','门外喊「还有一个人没出来」。照入殿名单，数一遍走出去的人。']
  if(at('restore'))return ['终章　·　松手','你已知道谁留在梁下。最后一次回溯，看看记忆中的祾恩殿。']
  if(futureMode)return ['今日　·　定陵遗址','记忆能让大殿重现片刻。回到今天，留下记录，守住还在的东西。']
  return [
-  ['第一问　·　先后','你是定陵的守陵人。昨夜大殿起火，众人指认织女。现在你回到了失火前，先查另一种可能，供灯摔碎引起了火吗？'],
-  ['第二问　·　织女','供灯已经排除。有人看见织女伸手碰过西帷。她碰了什么，做完这个动作又发生了什么？'],
+  ['第一问　·　先后','我想在火起之前拦住它，让所有人都能出去。先查那盏摔碎的供灯。'],
+  ['第二问　·　织女','供灯已经排除。有人看见织女伸手碰过西帷。要是她没伸手，火还会烧起来吗？'],
   ['第三问　·　飞火','织女拉起了帷幕，地上的余烬却早已出现。回到更早的西间，查清火星从哪边来。']
  ][Math.min(2,chapter())]
 }
@@ -1303,20 +1397,20 @@ function instruction(inBook=false){
  if(inBook&&chapter()===2)return '每处选一张，金框表示已选。先看照片的时间，再填「最先受损」和「光点来路」。要换时刻，点照片上的「查看」再回到那一帧。'
  if(dest==='board')return '两处都已拍到。按 Tab 打开案卷，选好两张照片，填写两项判断。'
  if(dest)return ({
-  loom:Dossier.got[3]?'去织架，选「回看帷幕」，用织针验证织女的动作。':'去织架，看看她碰过的帷幕和架上的衣样。东架的断木是可选线索。',
+  loom:'到门边看烧损的衣样，补好织边，取回织针。',hem:'从织架转身，走到西帷。靠近按 E，验证织女的动作。',
   gate:'去西间。门和梁会一起倒流，用织针把门留在原地。东架的木楔也能帮忙。',
   window:'靠近窗格按 E。回放窗纸刚刚破损的瞬间，按「留影」保存。',
   chip:'找窗边地上冒着细小火星的焦片。从那里观察火星，留下能说明来路的照片。',
-  steps:'检查门槛的三行脚印，沿鞋尖的方向看。',book:'去门房读值守簿，记住夹页里的补线。',self:'回到门槛，检查人影和自己袖口的针脚。',
-  archive:'走到石阶前的记录台，给补好的织样选择档案说明。',guard:'去右边的柱础旁，系好垂落的护绳。'
+  steps:'检查门槛的三行脚印，沿鞋尖的方向看。',book:'去门房查值守簿，对照入殿人数和出门的脚印。',self:'走到折返的脚印尽头，按 E 回看那个人的最后一刻。',
+  archive:'查看记录台的巡查簿，确认今天要检查哪一处。',guard:'去右边的柱础旁，系好垂落的护绳。'
  })[dest]
  if(sealing)return '点时间轴上的金色刻度回到拍照那一秒。选好时刻，按 Q 关窗。关晚了可以重试。'
  if(at('gesture')){
   if(!Dossier.got[3])return '按空格看一遍，留意帷幕底边。点「检查织架残样」去找相同的纹样。'
-  if(heldAt===null)return '拖动时间轴，选她还没有碰到帷幕的那一刻，按 Q。左边照常播放，右边只有她停住。'
+  if(heldAt===null)return '拖到她还没抬起帷幕的时候，按 Q。左边照常播放，右边只有她停住。'
   return heldAt>=.635?'这次落针晚了。按 Q 拔针，往左拖到她伸手前，再按一次 Q。':'等播放到最后，比较两边下摆的高度和颜色。点「用这一刻作证」判断她在做什么。'
  }
- if(at('cloth'))return Dossier.got[3]?'织针可以把一个人定在过去。点「带织针回西帷」试一试。':'把滑块往左拖，直到焦黑的地方消退。点「辨认残样」，看衣摆缺口两边重复的纹样。'
+ if(at('cloth'))return Dossier.got[3]?'已取得织针。走到西帷，按 E 看她当时的动作。':'把滑块往左拖，直到焦黑的地方消退。点「辨认残样」，看衣摆缺口两边重复的纹样。'
  if(at('beam'))return pinned?'门已固定。一起按住 E 和 W，穿过梁再松手。也可以按住右下角的过梁按钮。':'先松开所有按键，再按 Q 固定门。随后一起按住 E 和 W，直到走过横梁。'
  return ({
   oil:'左边看桌上的灯，右边看帷幕脚下。把下方圆点从右往左拖，找到只有一边发生变化的画面，点「定格这一刻」。',
@@ -1333,11 +1427,11 @@ function caseBridge(){
  Dossier.read??=[];Dossier.read.push(label);save()
  const [tag]=situation()
  const [title,story,how,start]={
-  oil:['我怎么又回到了昨天？','又是那句话，又是那只摔碎的茶碗。昨夜梁从头顶砸下来，一睁眼，我又站在了殿里。<br>有人指认织女放火。可我也听见供灯摔碎的声音。','左右是同一秒的两个地方。左看供灯，右看帷幕下的余烬。往左拖动时间轴，找出哪件事先发生。','回看失火时的 16 秒'],
-  loom:['她伸手，是为了什么？','移走供灯，余烬依然出现。昨天又重来了一次，第一张照片还在我的案卷里。<br>织女说，她给西边的帷幕补过三针。','去织架比对衣样和帷幕的织边。可以自由走动，也可以点左上角的「带我去」。到达后按 E 调查。','去找织女留下的线索'],
-  gate:['火星从哪儿来？','如果织女没有拉起帷幕，下摆早就烧着了。她在阻止火势蔓延。<br>我想起火光亮起前，西间传来一声窗纸撕裂的轻响。','去西间，先通过倒下的横梁。随后在窗格和地面各留一张照片，推断火星的来路。','查一查西间'],
-  self:['火源查清了，为什么还是昨天？','我试过关上窗，记忆里的火星确实进不来了。可不管怎么重演，醒来时，茶碗还是会碎。','去门槛看脚印，再去门房查值守簿。那天，到底谁没走出大殿？','回到门槛'],
-  today:['这一次，天亮了','手松开时，大殿也随记忆消散。脚下是今天的定陵遗址。','把复原的织样交到记录台，看看遗址旁还有什么需要你照看。','走上石阶']
+  oil:['这只碗，怎么又碎了一次？','「还有一个人没出来！」我一回头，主梁就砸了下来。<br>再睁眼，茶碗又碎了，火还没起。只要找到最先起火的地方，我就能赶在那之前拦住它，让所有人走出去。<br>我先想到的，是那盏摔碎的灯。','回看刚才的 16 秒。左边是供灯，右边是帷幕，两边时间相同。往左拖，比较灯碎和地上出现火星的先后。','回看失火时的 16 秒'],
+  loom:['她伸手，是为了什么？','供灯还在桌上，帷幕底下就有了火星。把灯拿走，火星也没有消失。<br>木匠冲织女喊过「快松手」。她的手就在那道金边上。要是她不碰帷幕，火会不会停下来？','先去门边的织架找织女留下的针，再到西帷试一试。点左上角「带我去」可自动走近，按 E 调查。','去找织女留下的线索'],
+  gate:['火星从哪儿来？','定住她，下摆反而烧黑了。她拉开帷幕，是想拦住火。<br>再往前想。火星从隔墙底下吹来。墙后就是西间。那声轻响，也是从那边传来的。','先走到西间门口，回到门被撞开的那一刻。过梁后再回看最初的 5 秒，追查火星的来路。','查一查西间'],
+  self:['火源查清了，为什么还是昨天？','挡板关上了。没有火，没有烟。可我又听见茶碗摔碎了。<br>能改动的，只有脑海里那十六秒。我一直在追那颗火星，却忘了自己为什么回头。<br>「还有一个人没出来。」','做完当晚最后一件差事。到门槛数脚印，去门房核对入殿名单。','回到门槛'],
+  today:['今天，轮到你当值','守陵人的记忆停在那一晚。<br>几百年后的清晨，殿宇已经不在，脚下的石阶还在。新一天的巡查从这里开始。','现在由你接班。先去记录台查看今天的巡查簿。','接班　·　走上石阶']
  }[label]
  page(tag,title,story+'<span class="lesson">'+how+'</span>',[[start,closeAll]])
  $('options').firstChild.id='understand'
@@ -1350,7 +1444,7 @@ function drawHints(){
  at('block')?'把木头转到 180°，检查背面的青釉。':
  at('identity','cuff')?'看第三行脚印，再把袖口拉回到最左端。比对末针的方向，想一想自己是谁。':
  at('restore')?'等最后一片瓦归位，按提示松手。':
- futureMode?at('today')?'补过的山纹属于复原示意。':'绳子的进度条满了才松手。':
+ futureMode?at('today')?'走到正前方的记录台，翻开巡查簿。':'绳子的进度条满了才松手。':
  chapter()===1?d.got[3]?'定在第 5 秒附近，等回放结束。想一想，少了她的动作，哪一边反而焦黑了？':'回到织物烧损之前，观察织边重复的三座山峰。选山纹，按住 E 等金环闭合。':
  at('beam','search')?'按 Q 后再同时按 E 和 W。也可先去东架找断木的背面，得到能自动定门的木楔。':
  sealing?'关窗必须比穿窗早。试试回到 1 秒附近，再按 Q。':
@@ -1394,7 +1488,7 @@ function captureWest(){
 const questions=[
  ['瓷响与火光','在同一帧里看清供灯和西帷。','移去供灯，西帷脚下仍有余烬。'],
  ['她碰了帷幕，后来呢？','在织架上找到她补过的纹样，再回到西帷验证她做了什么。','她拉起帷幕，下摆离开了余烬。'],
- ['第一颗火星从哪里来？','拍下火星穿窗前的位置和窗纸破损的瞬间。用这两张照片推断来路。','在火星到达前关上挡板，窗内没有起火。']
+ ['火星是从哪一边过来的？','拍下火星穿窗前的位置和窗纸破损的瞬间。用这两张照片推断来路。','在火星到达前关上挡板，窗内没有起火。']
 ]
 const claims=[null,
  null,
@@ -1411,7 +1505,7 @@ function propose(i){
 }
 function progress(i){
  let a=album(i)
- if(i===1)return Dossier.verified[1]?'已核实':Dossier.got[3]?'已获得织针　·　可定住人影':'织架旁还有残样'
+ if(i===1)return Dossier.verified[1]?'已核实':Dossier.got[3]?'已获得织针　·　可定住人影':'先到门边的织架补好衣样'
  return '已留影的机位　'+new Set(a.map(p=>p.k)).size+' / 2'
 }
 function openBook(){
@@ -1431,7 +1525,7 @@ function drawBook(){
  if(i===1&&!done){
  let n=document.createElement('div');n.className='note'
  n.textContent=progress(1);r.append(n)
- if(hasLens('gesture'))btn(r,Dossier.got[3]?'回到西帷':'回到织架',()=>{closeAll();inspect(Dossier.got[3]?'gesture':'cloth')},'prime')
+ if(free())btn(r,Dossier.got[3]?'去西帷':'去织架',()=>navigate(nextSite()),'prime')
  }else if(!done){
  let a=document.createElement('div');a.className='row';r.append(a)
  for(let n=0;n<2;n++){
@@ -1507,7 +1601,7 @@ const descriptors={
  track:['西间 · 地面','沿轨迹往前找，留下一张能说明来路的照片。','起','终'],
  gesture:['西帷 · 人影','观察她的手和帷幕。','动作前','动作后'],
  cloth:['织架 · 残样','把时间往左拖，查看焦痕下面的织边。','烧损前','烧损后'],
- cuff:['门槛 · 人影','还有一处细节不曾看清。','入殿之前','坍塌之后']
+ cuff:['门槛 · 人影','还有一处细节不曾看清。','梁落下前','烟尘遮住后']
 }
 function inspectionExit(){if(!film())return;if(sealing){sealing=false;inspect('track',shotTime);openBook();return}negative=null;enter(at('cuff')?'identity':bridged?'west':'search')}
 function swapLens(){
@@ -1535,6 +1629,7 @@ function bookmarks(){
 function inspect(s,f=null){
  remember(s);enter(s);shotTime=f??(s==='gesture'?.2:s==='block'||s==='cloth'&&Dossier.got[3]?0:1);reverseChime()
  if(s==='cloth')textile(loomN,1)
+ if(s!=='oil'&&!sealing)fade=.46
  const a=sealing?['西间 · 封窗','选一刻关上木挡板。点金色刻度可回到你拍照的那一秒。','起','终']:descriptors[s];$('strip').hidden=false
  $('strip').innerHTML='<div class="ticks"><span>'+a[2]+'</span><strong id="moment"></strong><span>'+a[3]+'</span></div><div id="ticksSaved" hidden></div><input id="timebar" aria-label="回看时间" type="range" min="0" max="1000" value="'+shotTime*1000+'"><p id="why">'+a[1]+'</p><div id="controls"></div>'
  $('timebar').oninput=e=>{playing=false;shotTime=+e.target.value/1000;if(!at('gesture'))el('why',a[1]);power=.51;tickLabel()}
@@ -1544,8 +1639,12 @@ function inspect(s,f=null){
  let k=lensPair[s],b=btn($('controls'),hasLens(k)?'同刻换位 · '+photoName[k]+' R':'另一机位未发现',swapLens)
  b.disabled=!hasLens(k);b.id='switch'
  }
- if(!(s==='cloth'&&Dossier.got[3]&&Dossier.pictures.some(p=>p.k==='cloth')))btn($('controls'),sealing?'此刻关窗　Q':s==='block'?'检查这一面　↵':s==='oil'?'定格这一刻　↵':s==='cloth'?'辨认残样':s==='cuff'?'对照':'留影　↵',snapshot,'prime').id='capture'
- if(s==='cloth')btn($('controls'),Dossier.got[3]?'带织针回西帷':'回看帷幕',()=>{negative=null;inspect('gesture')},Dossier.got[3]?'prime':'').id='other'
+ if(!(s==='cloth'&&Dossier.got[3]))btn($('controls'),sealing?'此刻关窗　Q':s==='block'?'检查这一面　↵':s==='oil'?'定格这一刻　↵':s==='cloth'?'辨认残样':s==='cuff'?'对照':'留影　↵',snapshot,'prime').id='capture'
+ if(s==='cloth'&&Dossier.got[3]){
+   $('timebar').disabled=true
+   el('why',Dossier.verified[1]?'衣样已复原，留影保存在案卷里。':'已取回织针。带它去西帷，看看织女当时在做什么。')
+  }
+ if(s==='cloth'&&Dossier.got[3]&&!Dossier.verified[1])btn($('controls'),'带上织针，走到西帷',()=>{inspectionExit();navigate('hem')},'prime').id='other'
  if(['oil','track','paper'].includes(s))btn($('controls'),'播放　空格',playMemory).id='playScene'
  if(s!=='cuff'&&s!=='oil'&&!sealing)btn($('controls'),'案卷 Tab',openBook).id='folio'
  bookmarks();tickLabel()
@@ -1556,7 +1655,7 @@ function tickLabel(){
  if(heldAt!==null)el('why',heldAt>=.97?'已到回放末尾。按 Q 拔针，往左拖，再落针。':shotTime<=heldAt?'青色刻度是落针时刻。向右拖动或播放。':'右侧的她停在 '+(heldAt*16).toFixed(1)+' 秒。对照织边和焦痕，选一刻作证。')
  }
  guideTime()
- el('moment',at('block')?'转角　'+Math.round(shotTime*360)+'°':at('cuff','cloth')?'回溯　'+Math.round(100*(1-shotTime))+'%':'事发　＋'+(shotTime*span(state)).toFixed(2)+' 秒')
+ el('moment',at('block')?'转角　'+Math.round(shotTime*360)+'°':at('cuff','cloth')?'回溯　'+Math.round(100*(1-shotTime))+'%':(at('paper','track')?'当夜前 5 秒　＋':'当夜　＋')+(shotTime*span(state)).toFixed(2)+' 秒')
 }
 function recordFrame(){
  let d=Dossier,p=d.pictures.find(x=>x.k===state&&(state!=='gesture'||x.pin===heldAt)&&Math.abs(x.f-shotTime)<.0001)
@@ -1574,7 +1673,7 @@ function recordFrame(){
  }
  negative=p;bookmarks();flash=.18;tone(524);bad=''
  $('pinframe').innerHTML='<img src="'+p.src+'"><span>上次留影　'+photoName[p.k]+'　'+stamp(p)+'</span>'
- if(at('cloth')){negative=null;el('why','最后一梭归位。用这根织针，可以把人的动作定在某一刻。');return p}
+ if(at('cloth')){negative=null;el('why','金边接上了。针尖压住的那一段，时间停住了。把针带回帷幕试试。');return p}
  if(at('gesture'))return p
  if(phaseFor(state)===chapter()&&chapter()>0){
  let bank=album(chapter())
@@ -1603,7 +1702,7 @@ function snapshot(){
  }
  if(at('cuff')){
  if(shotTime>=.35){el('why','向左拖到针脚清楚，再对照两只袖口。');return}
- return page('案外　／　第三行脚印','谁没走出这座殿？','你记得值守簿里夹着的袖口吗？',[['工匠',()=>{closeAll();el('why','他的脚印已经过了门。')}],['我自己',()=>{closeAll();Dossier.truth=true;save();enter('truth');chime()}],['织女',()=>{closeAll();el('why','她的足迹在石阶外。')}]])
+ return page('案外　／　第三行脚印','谁没走出这座殿？','门外那句话，究竟是在叫谁？看看两只袖口的末针。',[['工匠',()=>{closeAll();el('why','再比一比袖口。织女给谁补过末针？')}],['我自己',()=>{closeAll();Dossier.truth=true;save();enter('truth');chime()}],['织女',()=>{closeAll();el('why','她替谁缝过这一针？')}]])
  }
  recordFrame()
 }
@@ -1630,7 +1729,7 @@ function weaving(){
 
 function updateUI(){
  let both=free();$('route').hidden=!both
- $('dock').hidden=at('end');$('hint').hidden=!(both||film()||at('beam','tie','restore'));el('hint','怎么做 H')
+ $('dock').hidden=at('end','duty');$('hint').hidden=!(both||film()||at('beam','tie','restore'));el('hint','怎么做 H')
  $('book').hidden=$('map').hidden=!both
  $('menu').hidden=at('title')
  $('keys').hidden=!both
@@ -1645,17 +1744,17 @@ function updateUI(){
  }
 }
 function objectives(){
- if(at('search'))return westOpen()?['叁　·　火从何来？',Dossier.wedge?'带上木楔，前往西间':'进西间追查火星。东架可找门楔。']:['贰　·　织女做了什么？',Dossier.got[3]?'用织针定住她，比较两种结果':'去织架比对衣样和帷幕的花纹']
- if(at('west'))return ['叁　·　火从何来？',nextSite()==='board'?'照片已齐，填写两项判断':progress(2)+'　·　窗格和地面各拍一张']
+ if(at('search'))return westOpen()?['叁　沿风口追查火源',Dossier.wedge?'木楔已备，进入西间':'先到西间门口，查看门闩。']:['贰　查清织女的动作',Dossier.got[3]?'织针已拿到。去西帷重看她伸手的一刻。':'先到门边补好衣样，取回织针。']
+ if(at('west'))return ['叁　查清火星的来路',nextSite()==='board'?'照片已齐，填写两项判断':progress(2)+'　·　窗格和地面各拍一张']
  if(at('tie'))return ['把护绳系好','今日　／　等待绳子绷紧再松手']
  if(at('block'))return ['东架　·　断木','转动查看']
  if(at('oil'))return [descriptors.oil[0],'壹　／　拖动回溯　·　Enter 定格']
  if(sealing)return ['何时关窗？','每次重演可关窗一次　·　失败可重试']
  if(film())return [descriptors[state]?.[0]||'十二章 · 织样',at('thread')?'补上最后一梭':at('motif')?'辨认残样':at('gesture','cloth')?(Dossier.got[3]?'织针已取得，回看她的动作':'比对衣摆和帷幕的纹样'):at('paper','track')?progress(2):'拖动时间轴']
- if(at('identity'))return ['谁还留在殿里？',Dossier.book&&Dossier.steps?'门槛旁有一个熟悉的身影。':'门槛与门房　 '+(+Dossier.book + +Dossier.steps)+' / 2']
+ if(at('identity'))return ['谁还留在殿里？',Dossier.book&&Dossier.steps?'沿着折返的脚印，回看最后一刻。':Dossier.steps?'两行出门，再去看值守簿。':'先到门槛，数一数鞋印。']
 
- if(at('beam'))return ['穿过坠梁',Dossier.wedge?'木楔已卡住门':pinned?'织针已定门，梁可以单独倒流。':'门与梁共享同一段时间。']
- return ({opening:['查明殿内的火光',''],fall:['西间 · 失火后',''],trial:['现场验证','只改变一个条件，再观察结果。'],today:['为织样建立档案','走到记录台，区分原件和复原图。'],protect:['保护现存柱础','走到右侧，把围绳固定好。'],restore:['再看一眼昨天',''],tomorrow:['','']})[state]||['','']
+ if(at('beam'))return ['叁　穿过西间的横梁',Dossier.wedge?'木楔已卡住门':pinned?'织针已定门，梁可以单独倒流。':'门与梁共享同一段时间。']
+ return ({opening:['',''],fall:['西间 · 失火后',''],trial:['现场验证','只改变一个条件，再观察结果。'],today:['今日巡查','去记录台查看巡查簿。'],protect:['保护现存柱础','走到右侧，把围绳固定好。'],restore:['再看一眼昨天',''],tomorrow:['','']})[state]||['','']
 }
 function showTags(){
  let k=bestSite()
@@ -1680,22 +1779,22 @@ function hud(){
  showTwins()
  fx.clearRect(0,0,W,H);$('pinframe').hidden=!negative||at('oil')||!at('oil','track','paper','gesture','block','cloth');$('shade').style.opacity=fade
  let head='',sub='',info='',dark=0
- if(at('wake')){head='昨日　·　第 '+Dossier.n+' 次';sub=Dossier.n===1?'定陵祾恩殿　／　失火前':'失火前　·　同一清晨　　　保留影像 '+count()+' 张';dark=.26}
- if(at('rise')){head='重 生';sub='时辰倒退　　／　　案卷保留 '+count()+' 张留影';dark=.21}
- if(at('kill')&&age>1.87){head='这一日，终了';sub=reason}
- if(at('truth')&&age>5.7){head='我没能走出那场火';sub='留下查火源的守陵人，是我。'}
+ if(at('wake')&&Dossier.n>1&&age<1.48){head='落锁前';sub=Dossier.n===2?'定陵祾恩殿　／　同一句话':'同一刻　／　已核实 '+chapter()+' 问';dark=.16}
+ if(at('rise')&&age>2.36){head=Dossier.n===2?'回 溯':reason?'重 生':'再回当夜';sub=reason?(Dossier.n===2?'刚才摔碎的茶碗，回到了桌上。':'留影已存，重回落锁前。'):'留影已存　／　已核实 '+chapter()+' 问';dark=.21}
+ if(at('kill')&&age>1.87&&Dossier.n>1){head='这一日，终了';sub=reason}
+ if(at('truth')&&age>5.7){head='我没能走出那场火';sub='她喊的是我。我却回去找别人了。'}
  if(at('confirmed')){head=solved()?'失火案　·　结案':chapter()===1?'第一问　·　已核实':'第二问　·　已核实';sub=result;dark=.64}
  if(at('tomorrow')&&age>3.32){head='明日';sub='这一天，终于过去了。'}
  let cu=$('curtain');cu.hidden=!head
  if(head){cu.style.background='rgba(1,9,16,'+dark+')';let h='<div><h2>'+head+'</h2><p>'+sub+'</p></div>';if(cu.innerHTML!==h)cu.innerHTML=h}
- if(at('title','end'))return
+ if(at('title','end','duty'))return
  let [title,desc]=objectives()
  $('mission').hidden=comparing()||!title||at('restore')&&grip!==null
- el('chapter',futureMode?'昌平　／　今日':at('restore')?'终章　／　昨日':at('identity','cuff')?'案外　／　守陵人':'昨日 · 第 '+Dossier.n+' 次　　／　'+(at('west','beam')?'火场':'定陵'))
+ el('chapter',futureMode?'今日　／　遗址巡查':at('restore')?'殿前　／　最后的记忆':at('identity','cuff')?'最后一件差事　／　点人':sealing?'假设　／　关上挡板':at('west')?'现场　／　西间':at('fall','beam')?'回看　／　西间门口':film()?'回看　／　'+(at('track','paper')?'西间 · 最初五秒':'失火当晚'):'主线　／　找到火源，让三人平安离殿')
  el('task',title);el('whisper',desc)
  if(free()){routeText();showTags();el('book','案卷　Tab');$('book').className=chapter()<3&&propose(chapter()).length===req(chapter())?'prime':''}
  let s=message(),t=clock<lineEnd?line:''
- $('words').style.top=at('wake')?'72%':at('trial')?'80%':'65%'
+ $('words').style.top=at('wake')?'72%':at('trial','opening','kill','truth','tomorrow')?'83%':'65%'
  for(let [id,v] of [['words',t],['action',s]]){let h=v?'<span>'+v+'</span>':'';if($(id).innerHTML!==h)$(id).innerHTML=h}
  if(at('beam')){
  $('meter').innerHTML=!beamStarted?'准备好再动手　·　尚未计时':'距坍塌　<b>'+Math.ceil(seconds)+'</b> 秒<div><i style="width:'+seconds*100/45+'%"></i></div>'+(at('beam')?'回溯余量　'+charge.toFixed(1)+' s':'')
@@ -1705,9 +1804,9 @@ function hud(){
  g.fillStyle='#fffbe4';g.beginPath();g.arc(W/2,H/2,2.3,0,TAU);g.fill()
  }
  if(at('cuff')){
- wrist=1;g.save();g.globalAlpha=1-shotTime*.91;g.translate(-W*.196,-H*.033);drawWrist();g.restore()
+ wrist=1;g.save();g.globalAlpha=1-shotTime*.91;g.translate(-W*.026,-H*.185);drawWrist();g.restore()
  }
- if(at('search','identity','wake','west','beam')){wrist=grip?.49:0;drawWrist()}
+ if(at('search','identity','wake','west','beam')){wrist=at('wake')?1-curve(.8,2.12,age):grip?.49:0;drawWrist()}
  if(power>.08||at('rise')){
  g.save();g.translate(W/2,H/2);g.rotate(clock*.29);g.globalAlpha=at('rise')?.96:power;let r=min(H,W)*.45
  g.strokeStyle='#b2f8fa4d';g.beginPath();g.arc(0,0,r,0,TAU);g.stroke()
@@ -1718,7 +1817,7 @@ function hud(){
 
 function drawWrist(){
  let stitches=Dossier.verified.filter(Boolean).length
- let g=fx,s=min(H/760,W/1130),v=at('cuff')?1.68:.63
+ let g=fx,s=min(H/760,W/1130),v=at('cuff')?1.68:at('wake')?.63+wrist*.73:.63
  g.save();g.translate(W-(155+120*wrist)*s,H+(30-142*wrist-48*v-37*power)*s);g.scale(s*v,s*v);g.rotate(-.58+.32*wrist+.055*sin(walk)*step)
  let grad=g.createLinearGradient(-54,0,54,0);grad.addColorStop(0,'#80552b');grad.addColorStop(.2,'#335465');grad.addColorStop(.92,'#101e2a')
  g.fillStyle=grad;g.fillRect(-53,-46,106,320);g.fillStyle='#a5663b';g.fillRect(-39,-99,78,55)
@@ -1744,7 +1843,7 @@ function showTwins(){
  let live=at('gesture'),e=actTime(),oil=trial==='remove'&&!live
  el('original',at('oil')?'同刻':'当夜');el('altered',at('oil')?'同刻':'假如')
  if(at('oil')){
-  el('baseline','供案');el('changed','西帷');el('pairtime','供灯先碎，还是地上先有火星？');return
+  el('baseline','供案');el('changed','西帷');el('pairtime','壹　供灯先碎，还是先有火星？');return
  }
  el('baseline',live?'她照常行动':oil?'未撤供灯':'未作干预')
  el('changed',live?'她停在 '+(16*heldAt).toFixed(1)+' 秒':oil?'提前撤灯':trial==='bare'?'移走内帷':(e<insertAt?'尚未关窗':'挡板已合'))
@@ -1758,12 +1857,12 @@ function weaveControls(){
   btn(c,'案卷 Tab',openBook);el('why','这段往事已经核实。');return
  }
  if(!Dossier.got[3]){
-  btn(c,'检查织架残样',()=>{negative=null;inspect('cloth')},'prime').id='other'
+  btn(c,'走到织架',()=>{inspectionExit();navigate('loom')},'prime').id='other'
   el('why','按空格看她的动作。留意下摆的纹样，再与织架残样比一比。')
  }else{
   btn(c,locked?'拔针重试 Q':'定住她 Q',pinWoman,'needle').id='fixWoman'
   if(locked)btn(c,'用这一刻作证 ↵',judgeWoman,'prime').id='capture'
-  else btn(c,'看复原样',()=>{negative=null;inspect('cloth')}).id='other'
+  else btn(c,'查看案卷',openBook).id='other'
   el('why',locked?'只定住了右边的她。往右拖，比较同一时刻的两片帷幕。':'在她抬手前按 Q。左边照常播放，右边只有她会停下。')
  }
  btn(c,'播放',playMemory).id='playScene'
@@ -1833,7 +1932,7 @@ function valid(x,z){
  if(abs(z)<.46&&abs(x)>1.45)return false
  if(bridged)return x< -2.58&&z< -7.21&&!(x< -6.11&&z< -9.27)
  if(x< -1.76&&z< -6.13)return false
- if(abs(x+4.2)<1.645&&abs(z+5.12)<.56)return false
+ if(abs(x+4.2)<1.645&&abs(z+.67)<.56)return false
  for(let [u,v,w] of [[2.56,-3.35,1.35],[.13,-3.53,1.14],[3.8,-1.32,1.1],[4.74,-7.2,1.61]])if(abs(x-u)<w&&abs(z-v)<.684)return false
  return true
 }
@@ -1932,13 +2031,20 @@ world.onpointercancel=()=>{drag=null;cancelGrip()}
 function audioToggle(){audible=!audible;el('sound',audible?'声音 开':'声音 关');mixAudio()}
 $('sound').onclick=audioToggle;$('menu').onclick=pauseMenu;$('map').onclick=mapOpen;$('book').onclick=openBook;$('closeBook').onclick=closeAll
 $('rules').onclick=pauseMenu;$('cont').onclick=()=>newRun(true)
-$('new').onclick=()=>{if(saved())page('已有案卷','重新开始调查？','新的一局会替换本机已有的查案进度。',[['重新开始',()=>newRun()],['续接案卷',()=>newRun(true)],['返回',closeAll]]);else newRun()}
+// The duty entry is untimed. Even a restart leaves the old case intact until the player enters.
+function readDuty(){
+ closeAll();enter('duty')
+}
+$('new').onclick=()=>{if(saved())page('已有案卷','重新开始故事？','入殿巡查后，本机的旧进度才会被替换。',[['从序章开始',readDuty],['续接案卷',()=>newRun(true)],['返回',closeAll]]);else readDuty()}
+$('beginDuty').onclick=()=>newRun(false)
+$('leaveDuty').onclick=home
 document.oncontextmenu=e=>e.preventDefault()
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return
  let k=e.code
  if(k==='Tab'||k==='Space'||k.startsWith('Arrow'))e.preventDefault()
  if(e.repeat)return
+ if(at('duty')){if(k==='Escape')home();else if(k==='Enter'){e.preventDefault();newRun(false)}return}
  if(k==='KeyH'&&(!paused||modal==='book'||modal==='help')){help();return}
  if(k==='Escape'){if(modal==='help'){hideHelp();return}if(at('end'))home();else if(paused)closeAll();else if(at('oil'))pauseMenu();else if(film())inspectionExit();else pauseMenu();return}
  if(k==='KeyM')return audioToggle()
@@ -1954,7 +2060,7 @@ addEventListener('keydown',e=>{
  if(k==='Enter'&&at('gesture')&&!$('capture'))pinWoman();else if(k==='Enter'&&film()&&!$('strip').hidden&&$('capture'))snapshot()
 })
 addEventListener('keyup',e=>{keys.delete(e.code);if(!paused)release(e.code)})
-function lost(){keys.clear();drag=null;if(!paused&&!at('title','end'))pauseMenu()}
+function lost(){keys.clear();drag=null;if(!paused&&!at('title','end','duty'))pauseMenu()}
 addEventListener('blur',lost);document.addEventListener('visibilitychange',()=>{if(document.hidden)lost();mixAudio()})
 
 
@@ -1973,23 +2079,40 @@ function view(){
  function aim(x,y,z,u,v,w,fov=60){cam.position.set(x,y,z);cam.lookAt(u,v,w);f=fov}
  cam.position.copy(eye);cam.rotation.set(pitch+step*.006*sin(walk),yaw,0,'YXZ')
  if(at('title'))aim(4.72+sin(clock*.154)*1.84,2.14+.48*sin(clock*.23),17.6,-6.8,4.39,-1.6,53)
+ if(at('duty'))aim(2.47+sin(clock*.18)*.48,1.83,14.9,-5.97,3.94,-.54,53)
  if(at('wake'))aim(.22,1.64,-1.67,-.49,1.19,-4.08,72)
- if(at('opening')){let k=curve(0,4.88,aa);aim(.22-k*2.19,1.67+.091*sin(aa*3),-1.67,-3.76,1.24,-5.12,69)}
+ if(at('opening')){
+  // Follow the sound west, then cut to the lamp as the wood above it gives way.
+  if(aa<10.65){
+   let k=curve(.8,7.3,aa)
+   aim(.22-k*2.96,1.64+.024*sin(aa*3),-1.67-.88*k,mix(-.49,-4.75,k),mix(1.19,1.03,k),mix(-4.08,-5.73,k),72-k*21)
+  }else{
+   let h=curve(11.45,14.08,aa)
+   aim(2.12,1.9,-1.16,2.56+.32*h,1.32-1.19*h,-3.2+.62*h,61)
+  }
+ }
  if(at('kill')){cam.position.set(0,1.64,-1.74);cam.rotation.set(.58-.49*curve(.81,1.97,age),0,0,'YXZ');shock+=.03*curve(.55,1.75,age);f=79}
  if(at('block'))aim(4.74,1.49,-5.24,4.74,1.1,-7,45)
- if(at('motif','cloth','thread'))aim(-4.2,1.43,-2.82,-4.2,1.13,-5.1,56)
+ if(at('motif','cloth','thread'))aim(-4.2,1.43,-2.97,-4.2,1.13,-.69,56)
  if(at('gesture'))aim(-4.01,1.77,-2.79,-4.77,.69,-5.59,52)
  if(at('paper','track')||at('trial')&&['cover','bare','late'].includes(trial)){
  let u=at('paper')?0:1
  aim(windowX-2.09*u,2.18,-7.12,windowX+.18*u,1.02,windowZ,58)
  }
  if(at('beam','fall')){cam.position.set(eye.x,1.56,eye.z);cam.rotation.set(at('fall')?.34*(1-curve(0,2,age)):.069,0,0,'YXZ');f=77}
- if(at('cuff'))aim(.024,1.58,.56,1.29,1.24,-1.328,48)
- if(at('truth')){let k=curve(0,4,age);aim(1.56+1.64*k,1.51+1.4*k,1.62-5.44*k,.82,1.3,-1.25,67)}
- if(at('restore','letgo','rise')){
+ if(at('cuff'))aim(.77,1.31,.47,.972,.866,-1.23,46)
+ if(at('truth')){let k=curve(.2,4,age);aim(1.47+.72*sin(PI*k)-1.52*k,1.6+.73*k,1.11-5.1*k,.76-.39*k,1.25,-1.21+1.22*k,64)}
+ if(at('rise')){
+  let f=curve(0,3.54,age)
+  aim(.37,1.73,-1.9,mix(-.95,-.07,f),mix(.09,.83,f),-3.2,52)
+ }
+ if(at('restore','letgo')){
  let k=curve(0,.59,finalK);aim(1.12*sin(finalK*TAU),1.61+k*1.67,15.45+k*1.07,0,.56+4.98*k,-.9,67-10*k)
  }
- if(at('tie','tomorrow','end'))aim(4.02,1.47,13.84,3.21,1.08,10.71,62)
+ if(at('tie','tomorrow','end')){
+  let k=at('tie')?curve(0,1,age):1
+  aim(mix(eye.x,4.02,k),mix(eye.y,1.47,k),mix(eye.z,13.84,k),mix(4.68,3.21,k),1.08,10.71,62)
+ }
  cam.position.y+=step*.031*sin(walk)+shock*sin(clock*64)
  cam.position.x+=shock*cos(clock*75)
  cam.aspect=W/H
@@ -2043,7 +2166,11 @@ function frame(ms){
  let raw=(ms-last)/1000,dt=clamp(raw,0,.105);last=ms
  if(!paused||!rendered){
  if(!at('title')){tick(dt);move(dt)}else clock+=dt
- worldStep(dt);view();score();hud();render();rendered=true
+ if(at('confirmed')){
+  // Keep the actual evidence on the last frame under the finding.
+  hud()
+ }else{worldStep(dt);view();score();hud();render()}
+ rendered=true
  if(quality===1&&frames>7&&raw>.047)slow++
  if(quality===1&&slow>13&&autoQ>.57){autoQ*=.8;slow=0;resize()}
  frames++
