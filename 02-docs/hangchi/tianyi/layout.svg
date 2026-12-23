@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="944" viewBox="0 0 1140 944" role="img" aria-labelledby="title desc">
+<title id="title">天衣·昨日｜门槛与回望</title>
+<desc id="desc">主殿在北，月台在南。门槛中点为原点，净宽280厘米。正X向上，正Y向右。D（−350，0）望向A（60，90）的视线经过门槛右侧77厘米处。B（420，−180）为织架，C（420，260）为斜架。</desc>
+<defs>
+  <pattern id="grid" x="414" y="550" width="60" height="60" patternUnits="userSpaceOnUse">
+    <path d="M0 60V0H60" stroke="#838778" stroke-opacity=".31" stroke-width="1.5" fill="none"/>
+  </pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <path d="M0 0V6" stroke="#3c504a" stroke-width="2.1" opacity=".6"/>
+  </pattern>
+  <g id="post" stroke="#344942" fill="#efe4cb" stroke-linejoin="round">
+    <path d="M-13 -13L13 -12L13 13L-13 12Z" stroke-width="1.6"/>
+    <path d="M-10 -10L10 -9L10 10L-10 9Z" fill="url(#hatch)"/>
+    <circle r="6" stroke-width="2" fill="#e9d4a9"/>
+  </g>
+  <g id="cut" stroke="#596a61" stroke-width="2.3"><path d="M-5 6L5 -6"/></g>
+  <style>
+    text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei","Source Han Sans SC",sans-serif;fill:#263e39}
+    .title,.major{font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-weight:700}
+    .title{font-size:38px}.major{font-size:25px}.name{font-size:21px;font-weight:650}.note{font-size:19px}
+    .dim{font-size:17px;fill:#435a51}.code{font-family:Menlo,Consolas,monospace;font-size:18px;fill:#355b58}
+    .ochre{fill:#9d3d25}.pine{fill:#166357}.white{fill:#fff8df;font-size:20px;font-weight:700}
+    .hair{fill:none;stroke:#53675d;stroke-width:1.5}.ink{stroke:#304e46;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+    .wall{stroke:#364b43;stroke-width:2;fill:url(#hatch)}.rule{stroke:#9e9981;stroke-width:1;fill:none}
+  </style>
+</defs>
+<rect width="1140" height="944" fill="#f8f3e6"/>
+<path d="M36 82Q570 80 1104 82" class="ink" stroke-width="2"/>
+<text x="36" y="56" class="title">天衣 · 昨日</text>
+<text x="281" y="54" class="major">门槛与回望</text>
+<text x="1102" y="53" text-anchor="end" class="note">建模定位稿　/　俯视　·　UE5　·　厘米</text>
+<!-- Plot frame. Screen u = 414 + .6 Y, v = 550 − .6 X. -->
+<rect x="84" y="130" width="660" height="420" fill="#f3e4c4"/>
+<rect x="84" y="550" width="660" height="330" fill="#e2eadd"/>
+<rect x="84" y="130" width="660" height="750" fill="url(#grid)"/>
+<path d="M84 880V130H744V880Z" class="hair"/>
+<path d="M414 133V878" stroke="#788b80" stroke-width="1.7" stroke-dasharray="11 5 2 5" opacity=".75"/>
+<!-- Dimensions -->
+<g class="hair"><path d="M84 124V99M744 124V99M84 109H321M507 109H744M77 130H46M77 550H46M77 880H46M57 130V273M57 405V550V657M57 773V880"/></g>
+<use href="#cut" x="84" y="109"/><use href="#cut" x="744" y="109"/><use href="#cut" x="57" y="130"/><use href="#cut" x="57" y="550"/><use href="#cut" x="57" y="880"/>
+<text x="414" y="115" class="dim" text-anchor="middle">1,100　·　Y ±550</text>
+<text transform="translate(63 340) rotate(-90)" text-anchor="middle" class="dim">主殿深 700</text>
+<text transform="translate(63 715) rotate(-90)" text-anchor="middle" class="dim">月台深 550</text>
+<!-- Wall ends and threshold -->
+<path d="M77 550V123H751V550H737V137H91V550Z" class="wall"/>
+<path d="M84 543H330V557H84ZM498 543H744V557H498Z" class="wall"/>
+<path d="M330 541V559M498 541V559" stroke="#243f37" stroke-width="4"/>
+<path d="M330 550H498" stroke="#735736" stroke-width="2.3"/>
+<path d="M330 567V610M498 567V610M330 600H498" class="hair" stroke-dasharray="3 2"/>
+<use href="#cut" x="330" y="600"/><use href="#cut" x="498" y="600"/>
+<text x="387" y="628" text-anchor="middle" class="name">净宽 280</text>
+<path d="M334 508Q390 515 442 504" class="hair" stroke-dasharray="4 6" opacity=".55"/>
+<text x="357" y="490" text-anchor="middle" class="major">殿门</text>
+<path d="M410 550L297 577L251 578" class="hair"/>
+<circle cx="414" cy="550" r="6.2" fill="#f7f2de" stroke="#263e39" stroke-width="2"/>
+<path d="M404 550H424M414 540V560" class="hair"/>
+<text x="106" y="586" class="note">门槛 (0, 0)</text>
+<!-- Pillars -->
+<use href="#post" x="144" y="204"/><use href="#post" x="684" y="204"/>
+<use href="#post" x="144" y="406"/><use href="#post" x="684" y="406"/>
+<use href="#post" x="144" y="525"/><use href="#post" x="684" y="525"/>
+<text x="414" y="173" class="major" text-anchor="middle">主 殿</text>
+<!-- Loom -->
+<g transform="translate(306 247)" class="ink">
+ <path d="M-40 -27L41 -25L40 23L-42 22Z" fill="#dfb57d"/>
+ <path d="M-35 -19H34V15H-35Z" stroke-width="1.5" fill="#f7eccc"/>
+ <path d="M-27 -19L-28 15M-20 -19L-21 15M-13 -19L-12 15M-6 -19L-5 15M2 -19L3 15M10 -19L11 15M18 -19L19 15M26 -19L27 15" stroke-width="1.4"/>
+ <path d="M-19 11L-11 -6L-4 3L7 -13L17 10Z" stroke-width="1.3" fill="#b54125" stroke="#9f361a"/>
+ <path d="M-48 -30L49 -28M-47 25H47M-44 -34L-45 29M45 -33L44 29"/>
+</g>
+<!-- Fallen rack -->
+<g transform="translate(570 246) rotate(-7)" class="ink">
+ <path d="M-42 -26L41 -26V-17H-42ZM-42 15L42 15V24H-42Z" fill="#c89560"/>
+ <path d="M-36 -30H-27V30H-36ZM27 -30H35V30H27Z" fill="#ddb179"/>
+ <path d="M-39 15L33 -29L39 -21L-33 23Z" fill="#b67d42"/>
+ <path d="M-14 2L-29 -18L-19 -22Z" fill="#9e432d" stroke-width="1.5"/>
+</g>
+<!-- Location labels -->
+<g text-anchor="middle">
+ <circle cx="306" cy="298" r="17" fill="#196158"/><text x="306" y="305" class="white">B</text>
+ <text x="306" y="343" class="name">织架 · 织女</text>
+ <text x="306" y="369" class="code">(420, −180)</text>
+ <circle cx="570" cy="298" r="17" fill="#196158"/><text x="570" y="305" class="white">C</text>
+ <text x="570" y="343" class="name">斜架 · 工匠</text>
+ <text x="570" y="369" class="code">(420, 260)</text>
+</g>
+<!-- Beam above A -->
+<path d="M342 412L594 411L593 429L342 428Z" fill="#dbaf6c" stroke="#6c5433" stroke-width="2.1" stroke-dasharray="8 4"/>
+<path d="M355 420Q430 416 457 420T581 420" stroke="#996a3d" stroke-width="1.4" fill="none"/>
+<text x="319" y="428" class="dim" text-anchor="end">落梁示意</text>
+<path d="M461 455Q475 465 461 479Q451 493 467 504M467 454Q481 464 467 481Q456 493 472 503" stroke="#8c5736" stroke-width="2.5" fill="none"/>
+<ellipse cx="464" cy="473" rx="11" ry="6" fill="none" stroke="#a46720" stroke-width="3"/>
+<text x="508" y="493" class="name ochre">撑门 · 绳位</text>
+<text x="508" y="520" class="code">(60, 90)</text>
+<!-- The sightline exactly follows D to A. -->
+<path d="M414 760L468 514" stroke="#faf3dc" stroke-width="9"/>
+<path d="M414 760L468 514" stroke="#b13e22" stroke-width="3.6" stroke-dasharray="10 5"/>
+<path d="M0 -10L-8 10L0 5L8 10Z" transform="translate(453 582.3333) rotate(12.38)" fill="#af3d22"/>
+<circle cx="460.09756" cy="550" r="5.2" fill="#a2321b" stroke="#fff5dc" stroke-width="1.5"/>
+<circle cx="468" cy="514" r="17.5" fill="#a73520"/><text x="468" y="521" class="white" text-anchor="middle">A</text>
+<circle cx="414" cy="760" r="17.5" fill="#a73520"/><text x="414" y="767" class="white" text-anchor="middle">D</text>
+<text x="375" y="749" class="name ochre" text-anchor="end">回望 · 摇铃</text>
+<text x="375" y="775" text-anchor="end" class="code">(−350, 0)</text>
+<path d="M450 670Q480 669 504 658H555" stroke="#a73520" fill="none" stroke-width="1.6"/>
+<text x="475" y="694" class="name ochre">回望视线</text>
+<text x="414" y="850" text-anchor="middle" class="major">月 台</text>
+<!-- Orientation and ruler -->
+<g class="ink" stroke-width="2"><path d="M627 790V730L622 740M627 730L632 740M627 790H689L679 785M689 790L679 795"/></g>
+<text x="627" y="714" text-anchor="middle" class="dim">+X 北</text>
+<text x="684" y="818" text-anchor="middle" class="dim">+Y 东</text>
+<path d="M84 898H144V907H84ZM144 898H204V907H144Z" fill="#314d44" stroke="#314d44"/>
+<rect x="145" y="899" width="58" height="7" fill="#f8f3e6"/>
+<g class="dim" text-anchor="middle"><text x="84" y="930">0</text><text x="144" y="930">100</text><text x="204" y="930">200</text></g>
+<text x="249" y="919" class="dim">一格 100 cm　·　四点均在 Z = 0</text>
+<!-- Production notes -->
+<path d="M778 113V910" class="rule"/>
+<g transform="translate(805 0)">
+<text y="144" class="major">先把这条视线留出来</text>
+<path d="M0 160L296 159" class="rule"/>
+<text y="196" class="name ochre">D → A　约 420 cm</text>
+<text y="232" class="note">视线穿过门槛时，落在</text>
+<text y="262" class="note">中点右侧约 77 cm，距</text>
+<text y="292" class="note">右门框约 63 cm。</text>
+<text y="331" class="note">第三轮撤掉金影后，应</text>
+<text y="361" class="note">看清人影、右腕和裂铃。</text>
+<path d="M0 390L296 391" class="rule"/>
+<text y="430" class="major">前两轮如何遮挡</text>
+<text y="470" class="name pine">B　织架 · 卷布</text>
+<text y="502" class="note">第一轮让布幅延至门侧。</text>
+<text y="532" class="note">卷起后露出下一层线索。</text>
+<text y="574" class="name pine">C　斜架 · 木楔</text>
+<text y="606" class="note">第二轮让斜架伸向门内。</text>
+<text y="636" class="note">抽楔侧翻，放开视线。</text>
+<path d="M0 665L296 666" class="rule"/>
+<text y="703" class="major">粗模验收</text>
+<text y="742" class="note">从 D 自由摇铃，中途停住。</text>
+<text y="772" class="note">门里的人也要同时停住。</text>
+<text y="802" class="note">再靠近 A，检查两腕重合。</text>
+<path d="M0 831L296 832" class="rule"/>
+<text y="866" class="dim">点位按比例，器物为示意。</text>
+<text y="895" class="dim">尺寸仅供关卡联调。</text>
+</g>
+</svg>
